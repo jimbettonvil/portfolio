@@ -298,7 +298,7 @@
 
   var ctl = null, ready = false, wantPlay = false, loading = false;
   var playing = false, pos = 0, dur = 0, stamp = 0, curUri = "", held = false;
-  var titles = {}, arts = {}, artUrl = "", min = false;
+  var titles = {}, arts = {}, artUrl = "", min = false, meta = {}, curArtist = "", lastDur = 0;
   try { min = sessionStorage.getItem("mini-min") === "1"; } catch (e) {}
   root.classList.toggle("is-min", min);
 
@@ -312,7 +312,7 @@
     if (!url) { elIcon.style.backgroundImage = ""; root.classList.remove("has-art"); return; }
     // probeer de hoes via de eerste link, en anders via het klassieke Spotify-beeldadres
     var hash = url.split("?")[0].split("/").pop();
-    var list = [url, "https://i.scdn.co/image/" + hash];
+    var list = ["https://i.scdn.co/image/" + hash, "https://image-cdn-ak.spotifycdn.com/image/" + hash, url];
     var tryNext = function (i) {
       if (i >= list.length || artUrl !== url) return;
       var im = new Image();
@@ -337,6 +337,8 @@
 
   var lookupTitle = function (uri) {
     var id = (uri || "").split(":")[2];
+    curArtist = "";
+    if (id && meta[id]) { curArtist = meta[id].artist; setTitle(meta[id].title); setArt(meta[id].art); status(); return; }
     setArt(id ? arts[id] || "" : "");
     if (!id || (uri.split(":")[1] !== "track")) return;
     if (titles[id]) { setTitle(titles[id]); return; }
@@ -351,16 +353,36 @@
           if (j.title) { titles[id] = j.title; if (curUri === uri) setTitle(j.title); }
           if (curUri === uri && arts[id]) setArt(arts[id]);
         })
-        .catch(function () {});
+        .catch(function () { if (curUri === uri && elTitle.textContent === "…") setTitle("swag - jim"); });
     } catch (e) {}
   };
+
+  // titels, artiesten en hoezen staan op de eigen site (data/playlist.json), zodat blokkades bij Spotify dit niet kunnen verstoren
+  var status = function () {
+    var pv = dur && dur <= 31000;
+    elNote.textContent = (pv ? "Preview · " : "") + (curArtist || (playing ? "swag - jim" : "Gepauzeerd"));
+  };
+  var guess = function (ms) {
+    var best = "", bd = 1600;
+    for (var k in meta) { var dd = Math.abs(meta[k].sec * 1000 - ms); if (dd < bd) { bd = dd; best = k; } }
+    return best;
+  };
+  try {
+    fetch("/data/playlist.json").then(function (r) { return r.json(); }).then(function (j) {
+      (j.t || []).forEach(function (t) { meta[t[0]] = { title: t[1], artist: t[2], art: "https://i.scdn.co/image/" + j.i + t[3], sec: t[4] }; });
+      if (curUri) lookupTitle(curUri);
+    }).catch(function () {});
+  } catch (e) {}
 
   var onUpdate = function (e) {
     var d = (e && e.data) || {};
     pos = d.position || 0; dur = d.duration || dur; stamp = Date.now();
     playing = !d.isPaused;
-    if (d.playingURI && d.playingURI !== curUri) { curUri = d.playingURI; setTitle("…"); lookupTitle(curUri); }
-    elNote.textContent = dur && dur <= 31000 ? "Voorbeeld van 30 sec" : (playing ? "swag - jim" : "Gepauzeerd");
+    var u = d.playingURI;
+    if (!u && d.duration && d.duration !== lastDur) { var g = guess(d.duration); if (g) u = "spotify:track:" + g; }
+    if (d.duration) lastDur = d.duration;
+    if (u && u !== curUri) { curUri = u; setTitle("…"); lookupTitle(curUri); }
+    status();
     render();
   };
 
