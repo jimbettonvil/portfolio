@@ -3,10 +3,10 @@
    voor je e-mailadres en je sociale links.
    ========================================================== */
 window.SITE_CONFIG = {
-  email: "jouw-email@voorbeeld.nl",   // <- vul hier je eigen e-mailadres in
+  email: "jimbettonvil@gmail.com",
   social: {
-    Instagram: "https://www.instagram.com/",   // <- vul je eigen profiel-URL in
-    LinkedIn: "https://www.linkedin.com/",
-    Behance: "https://www.behance.net/"
+    Instagram: "https://www.instagram.com/jimbettonvil",
+    LinkedIn: "https://www.linkedin.com/in/jimbettonvil",
+    Behance: "https://www.behance.net/jimbettonvil"
   }
 };
