@@ -362,3 +362,15 @@ body.no-scroll{overflow:hidden}
 @media (max-width:899px){
   .pfoot .knop.left{left:16px;bottom:max(16px,env(safe-area-inset-bottom))}
 }
+
+/* ---------- mobiel: intro- en over-mij-tekst op de homepage ---------- */
+@media (max-width:899px){
+  /* tekst loopt als gewone alinea door, in plaats van vaste regels die ongelukkig afbreken */
+  .home__intro,.home__intro.t-h64{display:block;padding:64px 16px 0;line-height:1.42;margin-left:0!important;margin-right:0!important}
+  .home__intro .line{display:inline;white-space:normal}
+  .home__intro .line>span:not(:last-child){margin-right:.25em}
+  .home__intro .line::after{content:" "}
+  .home__intro .swap{vertical-align:top;height:1.42em}
+  /* kleine tekst eronder: ruimer en op dezelfde lijn als de rest */
+  .home__small{padding:32px 16px 8px;margin-left:0!important;margin-right:0!important;font-size:16px;line-height:1.5;letter-spacing:-.01em}
+}
