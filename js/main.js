@@ -478,3 +478,26 @@
   if (document.readyState === "complete") setTimeout(warm, 600);
   else window.addEventListener("load", function () { setTimeout(warm, 600); });
 })();
+
+/* liquid glass header: lichtbreking aan de randen (Chromium: Chrome, Edge) */
+(function () {
+  try {
+    var b = navigator.userAgentData && navigator.userAgentData.brands;
+    var ok = b && b.some(function (x) { return x.brand === "Chromium"; });
+    if (!ok || matchMedia("(prefers-reduced-transparency: reduce)").matches) return;
+    var map = '<svg xmlns="http://www.w3.org/2000/svg" width="560" height="54" viewBox="0 0 560 54" preserveAspectRatio="none"><defs>' +
+      '<linearGradient id="r" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#f00"/><stop offset=".05" stop-color="#800"/><stop offset=".95" stop-color="#800"/><stop offset="1" stop-color="#000"/></linearGradient>' +
+      '<linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0f0"/><stop offset=".2" stop-color="#080"/><stop offset=".8" stop-color="#080"/><stop offset="1" stop-color="#000"/></linearGradient></defs>' +
+      '<rect width="560" height="54" fill="#000"/><rect width="560" height="54" fill="url(#r)"/><rect width="560" height="54" fill="url(#g)" style="mix-blend-mode:screen"/></svg>';
+    var NS = "http://www.w3.org/2000/svg";
+    var s = document.createElementNS(NS, "svg");
+    s.setAttribute("width", "0"); s.setAttribute("height", "0"); s.setAttribute("aria-hidden", "true");
+    s.style.cssText = "position:absolute;pointer-events:none";
+    s.innerHTML = '<defs><filter id="lg" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">' +
+      '<feImage href="data:image/svg+xml;utf8,' + encodeURIComponent(map) + '" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map"/>' +
+      '<feDisplacementMap in="SourceGraphic" in2="map" scale="14" xChannelSelector="R" yChannelSelector="G" result="d"/>' +
+      '<feGaussianBlur in="d" stdDeviation="1"/></filter></defs>';
+    document.body.appendChild(s);
+    document.documentElement.classList.add("lg");
+  } catch (e) {}
+})();
