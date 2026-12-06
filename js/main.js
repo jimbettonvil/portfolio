@@ -281,3 +281,33 @@
     document.documentElement.classList.add("lg");
   } catch (e) {}
 })();
+
+/* ---------- smooth scroll (zachte, uitlopende scroll met het muiswiel) ---------- */
+(function () {
+  var mq = function (q) { return window.matchMedia && window.matchMedia(q).matches; };
+  if (mq("(prefers-reduced-motion: reduce)") || !mq("(hover: hover) and (pointer: fine)")) return;
+  if (document.body.classList.contains("page-archive")) return;
+  var root = document.documentElement;
+  var cur = window.scrollY, target = cur, raf = 0, last = 0;
+  var max = function () { return Math.max(0, root.scrollHeight - window.innerHeight); };
+  var stop = function () { raf = 0; root.style.scrollBehavior = ""; };
+  var frame = function (now) {
+    var dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
+    last = now;
+    cur += (target - cur) * (1 - Math.exp(-dt * 8));
+    if (Math.abs(target - cur) < 0.5) cur = target;
+    window.scrollTo({ top: cur, behavior: "instant" });
+    if (cur === target) stop(); else raf = requestAnimationFrame(frame);
+  };
+  window.addEventListener("wheel", function (e) {
+    if (e.defaultPrevented || e.ctrlKey || e.shiftKey || e.altKey || e.metaKey) return;
+    if (document.body.classList.contains("no-scroll")) return;
+    if (!e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    var d = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1);
+    if (!raf) { cur = target = window.scrollY; }
+    target = Math.min(max(), Math.max(0, target + d));
+    if (!raf) { last = performance.now(); root.style.scrollBehavior = "auto"; raf = requestAnimationFrame(frame); }
+  }, { passive: false });
+  window.addEventListener("scroll", function () { if (!raf) { cur = target = window.scrollY; } }, { passive: true });
+})();
