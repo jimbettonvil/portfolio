@@ -460,7 +460,7 @@ body.no-scroll .footer{z-index:auto}
 /* ---------- mini-speler (homepage, linksonder) ---------- */
 .mini{font-size:clamp(10px,.83vw,16px);position:fixed;left:1.25rem;bottom:1.25rem;z-index:150;font-family:var(--stack,system-ui,sans-serif);-webkit-tap-highlight-color:transparent;user-select:none;color:#fff}
 :where(.mini) :is(button,a){font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-decoration:none}
-.mini__pill{position:relative;display:flex;align-items:center;gap:.8em;width:26em;height:4.4em;padding:0 1em 0 .85em;box-sizing:border-box;border-radius:1em;background:linear-gradient(180deg,#1f1f21,#0d0d0e);box-shadow:0 .6em 1.6em rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.07);overflow:hidden;transition:width .5s var(--ease),height .5s var(--ease),border-radius .5s var(--ease),padding .5s var(--ease)}
+.mini__pill{position:relative;display:flex;align-items:center;gap:.8em;width:29em;height:4.4em;padding:0 1em 0 .85em;box-sizing:border-box;border-radius:1em;background:linear-gradient(180deg,#1f1f21,#0d0d0e);box-shadow:0 .6em 1.6em rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.07);overflow:hidden;transition:width .5s var(--ease),height .5s var(--ease),border-radius .5s var(--ease),padding .5s var(--ease)}
 .mini__pill>*{transition:opacity .3s .15s,visibility 0s}
 .mini.is-min .mini__pill{width:3.6em;height:3.6em;border-radius:50%;padding:0}
 .mini.is-min .mini__pill>*{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .12s,visibility 0s .12s}
