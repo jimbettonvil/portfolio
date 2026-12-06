@@ -303,7 +303,8 @@
 
   var ctl = null, ready = false, wantPlay = false, loading = false;
   var playing = false, pos = 0, dur = 0, stamp = 0, curUri = "", held = false;
-  var titles = {}, closed = false;
+  var titles = {}, closed = false, arts = {}, artUrl = "";
+  var elIcon = $(".mp3__icon");
 
   var fmt = function (ms) { var s = Math.max(0, Math.floor(ms / 1000)); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); };
   var tickClock = function () { var d = new Date(); elClock.textContent = ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); };
@@ -313,6 +314,17 @@
     elTitle.textContent = t;
     elTitleBox.classList.remove("is-long");
     if (elTitle.offsetWidth > elTitleBox.clientWidth + 2) elTitleBox.classList.add("is-long");
+  };
+  var setArt = function (url) {
+    artUrl = url || "";
+    if (!url) { elIcon.style.backgroundImage = ""; root.classList.remove("has-art"); return; }
+    var im = new Image();
+    im.onload = function () {
+      if (artUrl !== url) return;
+      elIcon.style.backgroundImage = 'url("' + url + '")';
+      root.classList.add("has-art");
+    };
+    im.src = url;
   };
   var render = function () {
     var p = playing ? pos + (Date.now() - stamp) : pos;
@@ -326,12 +338,18 @@
 
   var lookupTitle = function (uri) {
     var id = (uri || "").split(":")[2];
+    setArt(id ? arts[id] || "" : "");
     if (!id || (uri.split(":")[1] !== "track")) return;
     if (titles[id]) { setTitle(titles[id]); return; }
     try {
       fetch("https://open.spotify.com/oembed?url=" + encodeURIComponent("https://open.spotify.com/track/" + id))
         .then(function (r) { return r.json(); })
-        .then(function (j) { if (j && j.title) { titles[id] = j.title; if (curUri === uri) setTitle(j.title); } })
+        .then(function (j) {
+          if (!j) return;
+          if (j.thumbnail_url) arts[id] = j.thumbnail_url;
+          if (j.title) { titles[id] = j.title; if (curUri === uri) setTitle(j.title); }
+          if (curUri === uri && arts[id]) setArt(arts[id]);
+        })
         .catch(function () {});
     } catch (e) {}
   };
