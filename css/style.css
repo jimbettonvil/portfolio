@@ -494,3 +494,6 @@ body.no-scroll{overflow:hidden}
   .home__row[href="/culture-college"]::before{top:calc(4552 / 16 * 1rem)}
   .home__row[href="/culture-college-zine"]::before{top:calc(5435 / 16 * 1rem)}
 }
+
+/* golvende streep: golf loopt door buiten het tegeltje, zodat er geen onderbrekingen zitten */
+.hl::after,.swap::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='8' viewBox='0 0 20 8'%3E%3Cpath d='M-10 4 Q-5 8 0 4 Q5 0 10 4 T20 4 T30 4' fill='none' stroke='%23e8452b' stroke-width='1.6'/%3E%3C/svg%3E")}
