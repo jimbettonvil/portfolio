@@ -179,17 +179,26 @@
   var arch = $("[data-archive]");
   if (arch) {
     var canvas = $(".archive__canvas", arch);
-    var rem = function () { return parseFloat(getComputedStyle(document.documentElement).fontSize); };
-    var cw = function () { return 12600 / 16 * rem(); };
-    var ch = function () { return 14000 / 16 * rem(); };
+    /* oneindig: het canvas wordt 2x2 herhaald en de positie loopt rond */
+    var tiles = [canvas]; canvas._o = [0, 0];
+    [[1, 0], [0, 1], [1, 1]].forEach(function (o) {
+      var c = canvas.cloneNode(true); c.setAttribute("aria-hidden", "true"); c._o = o;
+      arch.appendChild(c); tiles.push(c);
+    });
+    var cw = function () { return canvas.offsetWidth; };
+    var ch = function () { return canvas.offsetHeight; };
     var x = 0, y = 0, vx = 0, vy = 0, dragging = false, lx = 0, ly = 0, raf = 0;
-    var clamp = function () {
-      var minX = Math.min(0, window.innerWidth - cw()), minY = Math.min(0, window.innerHeight - ch());
-      x = Math.max(minX, Math.min(0, x)); y = Math.max(minY, Math.min(0, y));
+    var wrap = function () {
+      var w = cw(), h = ch(); if (!w || !h) return;
+      x = x % w; if (x > 0) x -= w;
+      y = y % h; if (y > 0) y -= h;
     };
-    var paint = function () { clamp(); canvas.style.transform = "translate3d(" + x + "px," + y + "px,0)"; };
+    var paint = function () {
+      wrap(); var w = cw(), h = ch();
+      tiles.forEach(function (t) { t.style.transform = "translate3d(" + (x + t._o[0] * w) + "px," + (y + t._o[1] * h) + "px,0)"; });
+    };
     // startpositie: midden van het canvas
-    x = -(6300 / 16 * rem()); y = -(7000 / 16 * rem()); paint();
+    x = -cw() / 2; y = -ch() / 2; paint();
     window.addEventListener("resize", paint);
     var loop = function () {
       if (dragging) return;
