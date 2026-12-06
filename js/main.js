@@ -207,3 +207,5 @@
     if (hint) setTimeout(function () { hint.style.transition = "opacity 1s"; hint.style.opacity = "0"; }, 4500);
   }
 })();
+/* Vercel Web Analytics */
+(function(){window.va=window.va||function(){(window.va.q=window.va.q||[]).push(arguments);};var s=document.createElement("script");s.defer=true;s.src="/_vercel/insights/script.js";document.head.appendChild(s);})();
