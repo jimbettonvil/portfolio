@@ -68,15 +68,22 @@
     rv.forEach(function (el) { io.observe(el); });
   } else { rv.forEach(function (el) { el.classList.add("in"); }); }
 
-  /* ---------- footer: beeld bij hover op link ---------- */
+  /* ---------- footer: beelden komen om de beurt tevoorschijn ---------- */
   var fp = $$(".footer__pics > div");
   if (fp.length) {
-    var def = 3;
-    var show = function (i) { fp.forEach(function (d, k) { d.classList.toggle("on", k === i); }); };
-    show(def);
+    var fcur = 0, fhover = false, ftimer = null;
+    var show = function (i) { fcur = i; fp.forEach(function (d, k) { d.classList.toggle("on", k === i); }); };
+    show(0);
+    var ftick = function () { if (!fhover) show((fcur + 1) % fp.length); };
+    var fstart = function () { if (!ftimer) ftimer = setInterval(ftick, 1800); };
+    var fstop = function () { clearInterval(ftimer); ftimer = null; };
+    var ffoot = $(".footer");
+    if ("IntersectionObserver" in window && ffoot) {
+      new IntersectionObserver(function (es) { if (es[0].isIntersecting) fstart(); else fstop(); }, { threshold: 0.1 }).observe(ffoot);
+    } else { fstart(); }
     $$("[data-fimg]").forEach(function (a) {
-      a.addEventListener("mouseenter", function () { show(parseInt(a.getAttribute("data-fimg"), 10)); });
-      a.addEventListener("mouseleave", function () { show(def); });
+      a.addEventListener("mouseenter", function () { fhover = true; show(parseInt(a.getAttribute("data-fimg"), 10)); });
+      a.addEventListener("mouseleave", function () { fhover = false; });
     });
   }
 
