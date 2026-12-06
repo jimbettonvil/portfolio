@@ -255,11 +255,10 @@
 /* Vercel Web Analytics */
 (function(){window.va=window.va||function(){(window.va.q=window.va.q||[]).push(arguments);};var s=document.createElement("script");s.defer=true;s.src="/_vercel/insights/script.js";document.head.appendChild(s);})();
 
-/* ---------- mp3-speler (homepage): bestuurt de Spotify-embed ---------- */
+/* ---------- mini-speler (homepage, linksonder): bestuurt de Spotify-embed ---------- */
 (function () {
   "use strict";
   if (!document.querySelector(".home__hero")) return;
-  try { if (sessionStorage.getItem("mp3-closed") === "1") return; } catch (e) {}
   var PLAYLIST = "1NJTCuY3qobs1vjkfDzCPF";
   var URI = "spotify:playlist:" + PLAYLIST;
   var LINK = "https://open.spotify.com/playlist/" + PLAYLIST;
@@ -268,47 +267,40 @@
     prev: '<svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM20 6v12L9.5 12z"/></svg>',
     next: '<svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM4 6l10.5 6L4 18z"/></svg>',
     play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
-    pause: '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>'
+    pause: '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>',
+    vol: '<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4H4zm11.2-1.6a5 5 0 0 1 0 8.2l-1-1.4a3.3 3.3 0 0 0 0-5.4l1-1.4zm2.2-2.2a8 8 0 0 1 0 12.6l-1-1.5a6.2 6.2 0 0 0 0-9.6l1-1.5z"/></svg>',
+    x: '<svg viewBox="0 0 12 12"><path d="M3.2 3.2l5.6 5.6M8.8 3.2L3.2 8.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"/></svg>'
   };
   var root = document.createElement("div");
-  root.className = "mp3";
+  root.className = "mini";
   root.setAttribute("role", "group");
-  root.setAttribute("aria-label", "MP3-speler");
+  root.setAttribute("aria-label", "Mini-speler");
   root.innerHTML =
-    '<div class="mp3__body">' +
-      '<button type="button" class="mp3__x" data-a="close" aria-label="Speler sluiten en muziek stoppen" title="Sluiten en muziek stoppen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></button>' +
-      '<button type="button" class="mp3__screen" data-a="play" aria-label="Muziek afspelen of pauzeren">' +
-        '<span class="mp3__lcd">' +
-          '<span class="mp3__top"><span data-clock>08:00</span><span class="mp3__bat"></span></span>' +
-          '<span class="mp3__mid"><span class="mp3__icon">' + I.note + '</span>' +
-            '<span class="mp3__title" data-titlebox><span data-title>Music</span></span></span>' +
-          '<span class="mp3__prog"><span class="mp3__bar"><i data-bar></i></span><span class="mp3__time" data-time>0:00</span></span>' +
-          '<span class="mp3__note" data-note>Klik om af te spelen</span>' +
-        '</span>' +
-      '</button>' +
-      '<div class="mp3__wheel">' +
-        '<a class="mp3__w mp3__w--menu" href="' + LINK + '" target="_blank" rel="noopener" aria-label="Open de playlist in Spotify" title="Open in Spotify (daar kun je ook het volume regelen)">MENU</a>' +
-        '<button type="button" class="mp3__w mp3__w--prev" data-a="prev" aria-label="Terug naar begin van het nummer, ingedrukt houden om terug te spoelen" title="Begin van nummer / ingedrukt houden = terugspoelen">' + I.prev + '</button>' +
-        '<button type="button" class="mp3__w mp3__w--next" data-a="next" aria-label="Volgend nummer, ingedrukt houden om vooruit te spoelen" title="Volgend nummer / ingedrukt houden = vooruitspoelen">' + I.next + '</button>' +
-        '<button type="button" class="mp3__w mp3__w--play" data-a="play" aria-label="Afspelen of pauzeren" data-pp>' + I.play + '</button>' +
-        '<button type="button" class="mp3__c" data-a="play" aria-label="Afspelen of pauzeren"></button>' +
+    '<div class="mini__pill">' +
+      '<button type="button" class="mini__x" data-a="close" aria-label="Speler sluiten (wordt klein in het hoekje)" title="Sluiten">' + I.x + '</button>' +
+      '<button type="button" class="mini__cover" data-a="play" aria-label="Afspelen of pauzeren"><span class="mini__icon">' + I.note + '</span></button>' +
+      '<div class="mini__txt"><span class="mini__title" data-titlebox><span data-title>swag - jim</span></span><span class="mini__sub" data-note>Klik om af te spelen</span></div>' +
+      '<div class="mini__ctl">' +
+        '<button type="button" class="mini__b" data-a="prev" aria-label="Terug naar begin van het nummer, ingedrukt houden om terug te spoelen" title="Begin van nummer / ingedrukt houden = terugspoelen">' + I.prev + '</button>' +
+        '<button type="button" class="mini__b mini__b--play" data-a="play" data-pp aria-label="Afspelen of pauzeren">' + I.play + '</button>' +
+        '<button type="button" class="mini__b" data-a="next" aria-label="Volgend nummer, ingedrukt houden om vooruit te spoelen" title="Volgend nummer / ingedrukt houden = vooruitspoelen">' + I.next + '</button>' +
+        '<a class="mini__b" href="' + LINK + '" target="_blank" rel="noopener" aria-label="Open de playlist in Spotify" title="Open in Spotify (daar kun je ook het volume regelen)">' + I.vol + '</a>' +
       '</div>' +
+      '<button type="button" class="mini__seek" data-seek aria-label="Spoel naar een andere plek in het nummer"><span class="mini__bar"><i data-bar></i></span></button>' +
     '</div>' +
-    '<div class="mp3__embed" aria-hidden="true"><div data-embed></div></div>';
+    '<button type="button" class="mini__fab" data-a="open" aria-label="Speler openen" title="Muziek">' + I.note + '</button>' +
+    '<div class="mini__embed" aria-hidden="true"><div data-embed></div></div>';
   document.body.appendChild(root);
 
   var $ = function (s) { return root.querySelector(s); };
-  var elClock = $("[data-clock]"), elTitle = $("[data-title]"), elTitleBox = $("[data-titlebox]");
-  var elBar = $("[data-bar]"), elTime = $("[data-time]"), elNote = $("[data-note]"), elPP = $("[data-pp]");
+  var elTitle = $("[data-title]"), elTitleBox = $("[data-titlebox]");
+  var elBar = $("[data-bar]"), elNote = $("[data-note]"), elPP = $("[data-pp]"), elSeek = $("[data-seek]"), elIcon = $(".mini__icon");
 
   var ctl = null, ready = false, wantPlay = false, loading = false;
   var playing = false, pos = 0, dur = 0, stamp = 0, curUri = "", held = false;
-  var titles = {}, closed = false, arts = {}, artUrl = "";
-  var elIcon = $(".mp3__icon");
-
-  var fmt = function (ms) { var s = Math.max(0, Math.floor(ms / 1000)); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); };
-  var tickClock = function () { var d = new Date(); elClock.textContent = ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); };
-  tickClock(); var tClock = setInterval(tickClock, 15000);
+  var titles = {}, arts = {}, artUrl = "", min = false;
+  try { min = sessionStorage.getItem("mini-min") === "1"; } catch (e) {}
+  root.classList.toggle("is-min", min);
 
   var setTitle = function (t) {
     elTitle.textContent = t;
@@ -338,11 +330,10 @@
     var p = playing ? pos + (Date.now() - stamp) : pos;
     if (dur && p > dur) p = dur;
     elBar.style.width = dur ? Math.min(100, p / dur * 100) + "%" : "0%";
-    elTime.textContent = fmt(p);
     root.classList.toggle("is-playing", playing);
     elPP.innerHTML = playing ? I.pause : I.play;
   };
-  var tRender = setInterval(render, 250);
+  setInterval(render, 250);
 
   var lookupTitle = function (uri) {
     var id = (uri || "").split(":")[2];
@@ -376,7 +367,6 @@
   var load = function () {
     if (loading) return; loading = true;
     window.onSpotifyIframeApiReady = function (api) {
-      if (closed) return;
       api.createController($("[data-embed]"), { uri: URI, width: 300, height: 152 }, function (c) {
         ctl = c;
         c.addListener("ready", function () { ready = true; if (wantPlay) { wantPlay = false; c.play(); } });
@@ -390,6 +380,19 @@
     var s = document.createElement("script");
     s.src = "https://open.spotify.com/embed/iframe-api/v1"; s.async = true;
     document.body.appendChild(s);
+  };
+
+  // kruisje = muziek stoppen en de speler klein maken in het hoekje; klik op het bolletje = weer open
+  var setMin = function (v) {
+    min = v;
+    root.classList.toggle("is-min", v);
+    try { sessionStorage.setItem("mini-min", v ? "1" : "0"); } catch (e) {}
+    if (v) {
+      wantPlay = false;
+      if (ctl && ready && playing) ctl.pause();
+    } else {
+      load();
+    }
   };
 
   var act = {
@@ -406,13 +409,8 @@
       if (!ctl || !ready) { act.play(); return; }
       ctl.seek(0); if (!playing) ctl.resume();
     },
-    close: function () {
-      closed = true; wantPlay = false; stopHold(); clearInterval(tClock); clearInterval(tRender);
-      try { if (ctl) { ctl.pause(); ctl.destroy(); } } catch (e) {}
-      ctl = null;
-      if (root.parentNode) root.parentNode.removeChild(root);
-      try { sessionStorage.setItem("mp3-closed", "1"); } catch (e) {}
-    }
+    close: function () { setMin(true); },
+    open: function () { setMin(false); }
   };
 
   // klik = actie, ingedrukt houden op vorige/volgende = spoelen
@@ -442,8 +440,19 @@
     if (act[a]) act[a]();
   });
 
-  // alvast laden zodat de eerste klik meteen muziek geeft
-  var warm = function () { if (!closed) load(); };
+  // klikken op de voortgangsbalk = naar die plek in het nummer springen
+  elSeek.addEventListener("click", function (e) {
+    if (!ctl || !ready || !dur) return;
+    var r = elSeek.getBoundingClientRect();
+    var f = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    var s = Math.min(Math.floor(dur / 1000) - 1, Math.floor(dur * f / 1000));
+    pos = s * 1000; stamp = Date.now();
+    ctl.seek(Math.max(0, s)); if (!playing) ctl.resume();
+    render();
+  });
+
+  // alvast laden zodat de eerste klik meteen muziek geeft (niet als de speler klein staat)
+  var warm = function () { if (!min) load(); };
   if (document.readyState === "complete") setTimeout(warm, 600);
   else window.addEventListener("load", function () { setTimeout(warm, 600); });
 })();
