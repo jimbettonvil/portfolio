@@ -107,7 +107,7 @@
       cur = (cur + 1) % words.length;
       apply();
       words[cur].classList.add("on");
-    }, 2600);
+    }, 2300);
   }
 
   /* ---------- works: filter ---------- */
