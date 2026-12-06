@@ -461,3 +461,11 @@ body.no-scroll{overflow:hidden}
 .mp3 .mp3__x svg{width:55%;height:55%}
 .mp3 .mp3__x::after{content:"";position:absolute;inset:-.6em}
 .mp3 .mp3__x:hover{background:#e8452b;transform:scale(1.12)}
+
+/* menu: naam links onder, sociale links erboven */
+.nav__copy{top:auto;bottom:.75rem}
+.nav__social{position:absolute;left:.75rem;bottom:2.9rem;display:flex;gap:1.125rem;font-size:.875rem;font-weight:500;line-height:1.3}
+@media (max-width:899px){
+  .nav__copy{left:12px;top:auto;bottom:12px;font-size:14px}
+  .nav__social{left:12px;bottom:40px;gap:16px;font-size:14px}
+}
