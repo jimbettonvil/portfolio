@@ -385,3 +385,21 @@ body.no-scroll{overflow:hidden}
   .footer{top:auto!important}
   .page{padding-bottom:0}
 }
+
+/* ---------- mobiel v4: about-pagina spacing ---------- */
+@media (max-width:899px){
+  .page .intro-p{padding:0!important}
+  .page .t-14.grey:has(+ .intro-p),.page .t-14.grey:has(+ .listline),.page .t-14.grey:has(+ .dienst){margin-top:44px}
+  .page .hero-swap + .t-14.grey{margin-top:28px}
+  .page .listline + :not(.listline){margin-top:44px}
+  .page .dienst + :not(.dienst){margin-top:44px}
+  .page .abs.img + .t-14{margin-top:12px}
+  .page .werk + .t-kop{margin-top:56px}
+  .page .t-kop + .knop{margin-top:24px}
+  .page .knop + .img,.page .knop + .strip{margin-top:32px}
+  .page .strip + .knop--chip{margin-top:28px}
+  .werk__txt{height:240px}
+  .werk__txt .pane{height:240px}
+  .werk__txt .pane ul{top:118px}
+  .page .listline{line-height:22px}
+}
