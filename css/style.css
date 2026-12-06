@@ -403,3 +403,9 @@ body.no-scroll{overflow:hidden}
   .werk__txt .pane ul{top:118px}
   .page .listline{line-height:22px}
 }
+
+/* ---------- mobiel v5: footer-beelden om de beurt ---------- */
+@media (max-width:899px){
+  .footer__pics{display:block!important;position:relative;width:100%;aspect-ratio:4 / 5;max-height:70vh;overflow:hidden;border-radius:2px}
+  .footer__pics>div{left:0!important;top:0;width:100%;height:100%}
+}
