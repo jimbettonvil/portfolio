@@ -1,0 +1,209 @@
+/* Jim Bettonvil – portfolio: kleine interacties, geen afhankelijkheden */
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ---------- instellingen (e-mail + sociale links) uit js/config.js ---------- */
+  var cfg = window.SITE_CONFIG || {};
+  var PLACEHOLDER = "jouw-email@voorbeeld.nl";
+  if (cfg.email && cfg.email !== PLACEHOLDER) {
+    $$("a[href*='" + PLACEHOLDER + "']").forEach(function (a) {
+      a.setAttribute("href", a.getAttribute("href").split(PLACEHOLDER).join(cfg.email));
+      $$(".roll__in", a).forEach(function (r) { r.textContent = cfg.email; r.setAttribute("data-t", cfg.email); });
+      if (!$(".roll__in", a) && a.textContent.indexOf(PLACEHOLDER) > -1) a.textContent = cfg.email;
+    });
+  }
+  if (cfg.social) {
+    $$("a[data-social]").forEach(function (a) {
+      var u = cfg.social[a.getAttribute("data-social")];
+      if (u) a.setAttribute("href", u);
+    });
+  }
+
+  /* ---------- menu ---------- */
+  var nav = $("[data-nav]");
+  if (nav) {
+    var plus = $(".nav__plus", nav);
+    var setOpen = function (open) {
+      nav.classList.toggle("is-open", open);
+      plus.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+    plus.addEventListener("click", function () { setOpen(!nav.classList.contains("is-open")); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
+    document.addEventListener("click", function (e) { if (!nav.contains(e.target)) setOpen(false); });
+  }
+
+  /* ---------- laadscherm projectpagina ---------- */
+  var loader = $("[data-loader]");
+  if (loader) {
+    document.body.classList.add("no-scroll");
+    setTimeout(function () {
+      loader.classList.add("done");
+      document.body.classList.remove("no-scroll");
+    }, 1900);
+    setTimeout(function () { loader.style.display = "none"; }, 3100);
+  }
+
+  /* ---------- about-overlay projectpagina ---------- */
+  var ov = $("[data-about]");
+  if (ov) {
+    var openBtn = $("[data-about-open]");
+    var closeBtn = $("[data-about-close]");
+    var toggle = function (open) {
+      ov.classList.toggle("open", open);
+      document.body.classList.toggle("no-scroll", open);
+    };
+    if (openBtn) openBtn.addEventListener("click", function () { toggle(true); });
+    if (closeBtn) closeBtn.addEventListener("click", function () { toggle(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") toggle(false); });
+  }
+
+  /* ---------- scroll-reveal ---------- */
+  var rv = $$(".rv");
+  if (rv.length && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.08 });
+    rv.forEach(function (el) { io.observe(el); });
+  } else { rv.forEach(function (el) { el.classList.add("in"); }); }
+
+  /* ---------- footer: beeld bij hover op link ---------- */
+  var fp = $$(".footer__pics > div");
+  if (fp.length) {
+    var def = 3;
+    var show = function (i) { fp.forEach(function (d, k) { d.classList.toggle("on", k === i); }); };
+    show(def);
+    $$("[data-fimg]").forEach(function (a) {
+      a.addEventListener("mouseenter", function () { show(parseInt(a.getAttribute("data-fimg"), 10)); });
+      a.addEventListener("mouseleave", function () { show(def); });
+    });
+  }
+
+  /* ---------- home: wisselwoord ---------- */
+  var swap = $("[data-swap]");
+  if (swap) {
+    var words = $$("span", swap);
+    var cur = 0;
+    var fit = function () {
+      var w = words[cur].getBoundingClientRect().width;
+      swap.style.width = w + "px";
+    };
+    words.forEach(function (w) { w.style.position = "absolute"; });
+    // meet breedtes via tijdelijke inline weergave
+    var measure = function () {
+      words.forEach(function (w) { w.style.position = "static"; w.style.display = "inline-block"; });
+      var ws = words.map(function (w) { return w.getBoundingClientRect().width; });
+      words.forEach(function (w) { w.style.position = ""; w.style.display = ""; });
+      return ws;
+    };
+    var widths = measure();
+    var apply = function () { swap.style.width = widths[cur] + "px"; };
+    words[0].classList.add("on"); apply();
+    window.addEventListener("resize", function () { widths = measure(); apply(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { widths = measure(); apply(); });
+    setInterval(function () {
+      words[cur].classList.remove("on");
+      cur = (cur + 1) % words.length;
+      apply();
+      words[cur].classList.add("on");
+    }, 2600);
+  }
+
+  /* ---------- works: filter ---------- */
+  var filters = $$("[data-filter]");
+  if (filters.length) {
+    var items = $$("[data-cat]");
+    filters.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var f = b.getAttribute("data-filter");
+        filters.forEach(function (x) { x.classList.toggle("on", x === b); });
+        items.forEach(function (it) {
+          var show = f === "all" || it.getAttribute("data-cat") === f;
+          it.classList.toggle("is-hidden", !show);
+        });
+      });
+    });
+  }
+
+  /* ---------- about ---------- */
+  var heroSwap = $("[data-hero-swap]");
+  if (heroSwap) {
+    var its = $$(".it", heroSwap), hi = 0;
+    its[0].classList.add("on");
+    setInterval(function () {
+      its[hi].classList.remove("on"); hi = (hi + 1) % its.length; its[hi].classList.add("on");
+    }, 2600);
+  }
+
+  var werk = $("[data-werk]");
+  if (werk) {
+    var steps = $$("[data-step]", werk), pics = $$("[data-pic]", werk), panes = $$("[data-pane]", werk);
+    var go = function (i) {
+      steps.forEach(function (s, k) { s.classList.toggle("on", k === i); });
+      pics.forEach(function (s, k) { s.classList.toggle("on", k === i); });
+      panes.forEach(function (s, k) { s.classList.toggle("on", k === i); });
+    };
+    steps.forEach(function (s, k) { s.addEventListener("click", function () { go(k); }); });
+    go(0);
+  }
+
+  var ankers = $("[data-ankers]");
+  if (ankers) {
+    var links = $$("a[data-anchor]", ankers);
+    var targets = links.map(function (a) { return document.getElementById(a.getAttribute("data-anchor")); });
+    var footer = $(".footer");
+    var onScroll = function () {
+      var y = window.innerHeight * 0.5, active = 0;
+      targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top < y) active = i; });
+      links.forEach(function (a, i) { a.classList.toggle("on", i === active); });
+      if (footer) ankers.classList.toggle("is-off", footer.getBoundingClientRect().top < window.innerHeight - 80);
+    };
+    links.forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        var t = document.getElementById(a.getAttribute("data-anchor"));
+        if (t) { e.preventDefault(); window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 60, behavior: "smooth" }); }
+      });
+    });
+    window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  }
+
+  /* ---------- archive: sleepbaar canvas ---------- */
+  var arch = $("[data-archive]");
+  if (arch) {
+    var canvas = $(".archive__canvas", arch);
+    var rem = function () { return parseFloat(getComputedStyle(document.documentElement).fontSize); };
+    var cw = function () { return 12600 / 16 * rem(); };
+    var ch = function () { return 14000 / 16 * rem(); };
+    var x = 0, y = 0, vx = 0, vy = 0, dragging = false, lx = 0, ly = 0, raf = 0;
+    var clamp = function () {
+      var minX = Math.min(0, window.innerWidth - cw()), minY = Math.min(0, window.innerHeight - ch());
+      x = Math.max(minX, Math.min(0, x)); y = Math.max(minY, Math.min(0, y));
+    };
+    var paint = function () { clamp(); canvas.style.transform = "translate3d(" + x + "px," + y + "px,0)"; };
+    // startpositie: midden van het canvas
+    x = -(6300 / 16 * rem()); y = -(7000 / 16 * rem()); paint();
+    window.addEventListener("resize", paint);
+    var loop = function () {
+      if (dragging) return;
+      x += vx; y += vy; vx *= 0.93; vy *= 0.93; paint();
+      if (Math.abs(vx) > 0.05 || Math.abs(vy) > 0.05) raf = requestAnimationFrame(loop);
+    };
+    arch.addEventListener("pointerdown", function (e) {
+      dragging = true; arch.classList.add("drag"); lx = e.clientX; ly = e.clientY; vx = vy = 0;
+      cancelAnimationFrame(raf); arch.setPointerCapture(e.pointerId);
+    });
+    arch.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - lx, dy = e.clientY - ly; lx = e.clientX; ly = e.clientY;
+      x += dx; y += dy; vx = dx; vy = dy; paint();
+    });
+    var end = function () { if (!dragging) return; dragging = false; arch.classList.remove("drag"); raf = requestAnimationFrame(loop); };
+    arch.addEventListener("pointerup", end); arch.addEventListener("pointercancel", end);
+    arch.addEventListener("wheel", function (e) {
+      e.preventDefault(); cancelAnimationFrame(raf); x -= e.deltaX; y -= e.deltaY; paint();
+    }, { passive: false });
+    var hint = $(".archive__hint");
+    if (hint) setTimeout(function () { hint.style.transition = "opacity 1s"; hint.style.opacity = "0"; }, 4500);
+  }
+})();

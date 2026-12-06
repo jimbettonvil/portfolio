@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jimbettonvil.nl/sitemap.xml
