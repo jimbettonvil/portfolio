@@ -230,6 +230,7 @@
 (function () {
   "use strict";
   if (!document.querySelector(".home__hero")) return;
+  try { if (sessionStorage.getItem("mp3-closed") === "1") return; } catch (e) {}
   var PLAYLIST = "1NJTCuY3qobs1vjkfDzCPF";
   var URI = "spotify:playlist:" + PLAYLIST;
   var LINK = "https://open.spotify.com/playlist/" + PLAYLIST;
@@ -246,6 +247,7 @@
   root.setAttribute("aria-label", "MP3-speler");
   root.innerHTML =
     '<div class="mp3__body">' +
+      '<button type="button" class="mp3__x" data-a="close" aria-label="Speler sluiten en muziek stoppen" title="Sluiten en muziek stoppen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></button>' +
       '<button type="button" class="mp3__screen" data-a="play" aria-label="Muziek afspelen of pauzeren">' +
         '<span class="mp3__lcd">' +
           '<span class="mp3__top"><span data-clock>08:00</span><span class="mp3__bat"></span></span>' +
@@ -272,11 +274,11 @@
 
   var ctl = null, ready = false, wantPlay = false, loading = false;
   var playing = false, pos = 0, dur = 0, stamp = 0, curUri = "", held = false;
-  var titles = {};
+  var titles = {}, closed = false;
 
   var fmt = function (ms) { var s = Math.max(0, Math.floor(ms / 1000)); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); };
   var tickClock = function () { var d = new Date(); elClock.textContent = ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); };
-  tickClock(); setInterval(tickClock, 15000);
+  tickClock(); var tClock = setInterval(tickClock, 15000);
 
   var setTitle = function (t) {
     elTitle.textContent = t;
@@ -291,7 +293,7 @@
     root.classList.toggle("is-playing", playing);
     elPP.innerHTML = playing ? I.pause : I.play;
   };
-  setInterval(render, 250);
+  var tRender = setInterval(render, 250);
 
   var lookupTitle = function (uri) {
     var id = (uri || "").split(":")[2];
@@ -317,6 +319,7 @@
   var load = function () {
     if (loading) return; loading = true;
     window.onSpotifyIframeApiReady = function (api) {
+      if (closed) return;
       api.createController($("[data-embed]"), { uri: URI, width: 300, height: 152 }, function (c) {
         ctl = c;
         c.addListener("ready", function () { ready = true; if (wantPlay) { wantPlay = false; c.play(); } });
@@ -345,6 +348,13 @@
     prev: function () {
       if (!ctl || !ready) { act.play(); return; }
       ctl.seek(0); if (!playing) ctl.resume();
+    },
+    close: function () {
+      closed = true; wantPlay = false; stopHold(); clearInterval(tClock); clearInterval(tRender);
+      try { if (ctl) { ctl.pause(); ctl.destroy(); } } catch (e) {}
+      ctl = null;
+      if (root.parentNode) root.parentNode.removeChild(root);
+      try { sessionStorage.setItem("mp3-closed", "1"); } catch (e) {}
     }
   };
 
@@ -376,7 +386,7 @@
   });
 
   // alvast laden zodat de eerste klik meteen muziek geeft
-  var warm = function () { load(); };
+  var warm = function () { if (!closed) load(); };
   if (document.readyState === "complete") setTimeout(warm, 600);
   else window.addEventListener("load", function () { setTimeout(warm, 600); });
 })();
