@@ -497,3 +497,9 @@ body.no-scroll{overflow:hidden}
 
 /* golvende streep: golf loopt door buiten het tegeltje, zodat er geen onderbrekingen zitten */
 .hl::after,.swap::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='8' viewBox='0 0 20 8'%3E%3Cpath d='M-10 4 Q-5 8 0 4 Q5 0 10 4 T20 4 T30 4' fill='none' stroke='%23e8452b' stroke-width='1.6'/%3E%3C/svg%3E")}
+
+/* mp3-speler: albumhoes van het huidige nummer op het scherm */
+.mp3__icon{background-size:cover;background-position:center}
+.mp3.has-art .mp3__icon{width:5.6em;height:5.6em;border-radius:.3em;background-color:#222;box-shadow:0 .2em .7em rgba(0,0,0,.65)}
+.mp3.has-art .mp3__icon svg{display:none}
+.mp3.has-art.is-playing .mp3__icon{animation:none}
