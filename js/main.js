@@ -318,13 +318,21 @@
   var setArt = function (url) {
     artUrl = url || "";
     if (!url) { elIcon.style.backgroundImage = ""; root.classList.remove("has-art"); return; }
-    var im = new Image();
-    im.onload = function () {
-      if (artUrl !== url) return;
-      elIcon.style.backgroundImage = 'url("' + url + '")';
-      root.classList.add("has-art");
+    // probeer de hoes via de eerste link, en anders via het klassieke Spotify-beeldadres
+    var hash = url.split("?")[0].split("/").pop();
+    var list = [url, "https://i.scdn.co/image/" + hash];
+    var tryNext = function (i) {
+      if (i >= list.length || artUrl !== url) return;
+      var im = new Image();
+      im.onload = function () {
+        if (artUrl !== url) return;
+        elIcon.style.backgroundImage = 'url("' + list[i] + '")';
+        root.classList.add("has-art");
+      };
+      im.onerror = function () { tryNext(i + 1); };
+      im.src = list[i];
     };
-    im.src = url;
+    tryNext(0);
   };
   var render = function () {
     var p = playing ? pos + (Date.now() - stamp) : pos;
@@ -342,8 +350,10 @@
     if (!id || (uri.split(":")[1] !== "track")) return;
     if (titles[id]) { setTitle(titles[id]); return; }
     try {
-      fetch("https://open.spotify.com/oembed?url=" + encodeURIComponent("https://open.spotify.com/track/" + id))
-        .then(function (r) { return r.json(); })
+      var q = "?url=" + encodeURIComponent("https://open.spotify.com/track/" + id);
+      fetch("https://open.spotify.com/oembed" + q)
+        .then(function (r) { if (!r.ok) throw new Error("oembed"); return r.json(); })
+        .catch(function () { return fetch("https://embed.spotify.com/oembed/" + q).then(function (r) { return r.json(); }); })
         .then(function (j) {
           if (!j) return;
           if (j.thumbnail_url) arts[id] = j.thumbnail_url;
