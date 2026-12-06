@@ -60,9 +60,9 @@ a:hover>.roll>.roll__in,button:hover>.roll>.roll__in,.pill:hover .roll__in,.knop
 .nav__brand{font-family:var(--sauce);font-weight:600;font-size:0.875rem;letter-spacing:-.03em;line-height:1.5}
 .nav__plus{position:relative;width:3.28rem;height:2.4631rem;border-radius:1.2312rem;background:rgba(0,0,0,.5);transition:background .3s}
 .nav__plus:hover{background:rgba(0,0,0,.7)}
-.nav__plus span{position:absolute;left:50%;top:50%;width:0.875rem;height:1px;background:#fff;transform:translate(-50%,-50%);transition:transform .5s var(--ease)}
+.nav__plus span{position:absolute;left:50%;top:50%;width:0.875rem;height:1px;background:#fff;transform:translate(-50%,-50%) rotate(0deg);transition:transform 1.15s cubic-bezier(.16,1,.2,1)}
 .nav__plus span+span{transform:translate(-50%,-50%) rotate(90deg)}
-.nav.is-open .nav__plus span+span{transform:translate(-50%,-50%) rotate(0deg)}
+.nav.is-open .nav__plus span{transform:translate(-50%,-50%) rotate(180deg)}
 .nav__panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
 .nav.is-open .nav__panel{grid-template-rows:1fr}
 .nav.is-open{border-radius:1.75rem}
