@@ -469,3 +469,14 @@ body.no-scroll{overflow:hidden}
   .nav__copy{left:12px;top:auto;bottom:12px;font-size:14px}
   .nav__social{left:12px;bottom:40px;gap:16px;font-size:14px}
 }
+
+/* projectpagina: tekst + Next-knop vast onderaan, projectnaam #7A7A7A */
+.pfoot .info{position:fixed;left:8.75rem;bottom:2rem;z-index:150}
+.pfoot .knop.right{position:fixed;right:2rem;bottom:1.875rem;z-index:150}
+.roll__in.nx::after{content:none}
+.roll__in.nx .nx-b{position:absolute;left:0;top:100%;white-space:nowrap}
+.roll__in.nx .nx-n{color:#7A7A7A}
+@media (max-width:899px){
+  .pfoot .info{position:fixed;left:16px;right:16px;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 48px);width:auto;padding:0}
+  .pfoot .knop.right{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:150}
+}
