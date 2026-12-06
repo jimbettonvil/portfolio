@@ -484,3 +484,13 @@ body.no-scroll{overflow:hidden}
 /* footer: groot logo weer op Figma-formaat (64px ontwerp; .footer .abs overschreef het) */
 .footer .footer__logo{font-size:4rem;font-weight:600;line-height:.8;letter-spacing:-.08em}
 @media (max-width:899px){.footer .footer__logo{font-size:56px}}
+
+/* homepage: ook het witte veld naast een projectafbeelding is klikbaar (desktop) */
+@media (min-width:900px){
+  .home__row::before{content:"";position:absolute;left:0;width:100%;height:calc(883 / 16 * 1rem);cursor:pointer}
+  .home__row[href="/nioi-branding"]::before{top:calc(1903 / 16 * 1rem)}
+  .home__row[href="/culture-college-2"]::before{top:calc(2786 / 16 * 1rem)}
+  .home__row[href="/nioi-website"]::before{top:calc(3669 / 16 * 1rem)}
+  .home__row[href="/culture-college"]::before{top:calc(4552 / 16 * 1rem)}
+  .home__row[href="/culture-college-zine"]::before{top:calc(5435 / 16 * 1rem)}
+}
