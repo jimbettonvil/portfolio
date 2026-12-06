@@ -503,3 +503,12 @@ body.no-scroll{overflow:hidden}
 .mp3.has-art .mp3__icon{width:5.6em;height:5.6em;border-radius:.3em;background-color:#222;box-shadow:0 .2em .7em rgba(0,0,0,.65)}
 .mp3.has-art .mp3__icon svg{display:none}
 .mp3.has-art.is-playing .mp3__icon{animation:none}
+
+/* footer als laag boven het menu: bij helemaal naar beneden scrollen verdwijnt het menu eronder */
+@media (min-width:900px){
+  .footer{z-index:210;height:max(67.5rem,100vh)}
+  .page{height:calc(var(--H) / 16 * 1rem + max(0px, 100vh - 67.5rem))}
+  .footer .abs[style*="--t:1041"]{top:auto;bottom:1.375rem}
+  .footer__socials{top:auto!important;bottom:1.25rem}
+}
+body.no-scroll .footer{z-index:auto}
