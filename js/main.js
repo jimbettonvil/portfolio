@@ -255,259 +255,28 @@
 /* Vercel Web Analytics */
 (function(){window.va=window.va||function(){(window.va.q=window.va.q||[]).push(arguments);};var s=document.createElement("script");s.defer=true;s.src="/_vercel/insights/script.js";document.head.appendChild(s);})();
 
-/* ---------- muziekspeler in het dropdown-menu (homepage): bestuurt de Spotify-embed ---------- */
-(function () {
-  "use strict";
-  var nav = document.querySelector("[data-nav]");
-  var row = nav && nav.querySelector(".nav__row");
-  if (!row || !document.querySelector(".home__hero")) return;
-  var PLAYLIST = "1NJTCuY3qobs1vjkfDzCPF";
-  var URI = "spotify:playlist:" + PLAYLIST;
-  var I = {
-    note: '<svg viewBox="0 0 24 24"><path d="M9 17.5V6.2l9-2v11.3a2.7 2.7 0 1 1-1.6-2.5V7.3L10.6 8.6v8.9A2.7 2.7 0 1 1 9 17.5z"/></svg>',
-    prev: '<svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM20 6v12L9.5 12z"/></svg>',
-    next: '<svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM4 6l10.5 6L4 18z"/></svg>',
-    play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
-    pause: '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>'
-  };
-
-  // album cover met drie knoppen in het midden (rechtsonder in het menu)
-  var root = document.createElement("div");
-  root.className = "np";
-  root.setAttribute("role", "group");
-  root.setAttribute("aria-label", "Muziekspeler");
-  root.innerHTML =
-    '<span class="np__icon">' + I.note + '</span>' +
-    '<div class="np__ctl">' +
-      '<button type="button" class="np__b" data-a="prev" aria-label="Vorig nummer" title="Vorig nummer">' + I.prev + '</button>' +
-      '<button type="button" class="np__b" data-a="play" data-pp aria-label="Afspelen of pauzeren" title="Afspelen / pauzeren">' + I.play + '</button>' +
-      '<button type="button" class="np__b" data-a="next" aria-label="Volgend nummer" title="Volgend nummer">' + I.next + '</button>' +
-    '</div>';
-
-  // titel en artiest links van de cover
-  var info = document.createElement("div");
-  info.className = "np__txt";
-  info.setAttribute("aria-live", "polite");
-  info.innerHTML = '<span class="np__title" data-title>swag - jim</span><span class="np__sub" data-note>Druk op play</span>';
-
-  row.appendChild(info);
-  row.appendChild(root);
-  nav.classList.add("has-np");
-
-  // kleine equalizer naast de plusknop zolang er muziek speelt
-  var eq = document.createElement("span");
-  eq.className = "nav__eq";
-  eq.setAttribute("aria-hidden", "true");
-  eq.innerHTML = "<i></i><i></i><i></i>";
-  var plus = nav.querySelector(".nav__plus");
-  if (plus && plus.parentNode) plus.parentNode.insertBefore(eq, plus);
-
-  // verborgen houder voor de Spotify-embed
-  var holder = document.createElement("div");
-  holder.className = "np__embed";
-  holder.setAttribute("aria-hidden", "true");
-  holder.style.cssText = "position:fixed;left:-640px;top:0;width:300px;height:152px;opacity:0;pointer-events:none";
-  holder.innerHTML = "<div data-embed></div>";
-  document.body.appendChild(holder);
-
-  var elTitle = info.querySelector("[data-title]"), elNote = info.querySelector("[data-note]");
-  var elPP = root.querySelector("[data-pp]"), elIcon = root.querySelector(".np__icon");
-
-  var ctl = null, ready = false, wantPlay = false, loading = false;
-  var playing = false, pos = 0, dur = 0, stamp = 0, held = false;
-  var meta = {}, order = [], idx = -1, curId = "", curArtist = "";
-  var seen = false, lastDur = 0, ignoreUntil = 0, artUrl = "", shownPlaying = null;
-
-  var setTitle = function (t) { elTitle.textContent = t; };
-  var setArt = function (url) {
-    artUrl = url || "";
-    if (!url) { elIcon.style.backgroundImage = ""; root.classList.remove("has-art"); return; }
-    // probeer de hoes via de eerste link, en anders via het klassieke Spotify-beeldadres
-    var hash = url.split("?")[0].split("/").pop();
-    var list = ["https://i.scdn.co/image/" + hash, "https://image-cdn-ak.spotifycdn.com/image/" + hash, url];
-    var tryNext = function (i) {
-      if (i >= list.length || artUrl !== url) return;
-      var im = new Image();
-      im.onload = function () {
-        if (artUrl !== url) return;
-        elIcon.style.backgroundImage = 'url("' + list[i] + '")';
-        root.classList.add("has-art");
-      };
-      im.onerror = function () { tryNext(i + 1); };
-      im.src = list[i];
-    };
-    tryNext(0);
-  };
-  var status = function () {
-    var pv = dur && dur <= 31000;
-    elNote.textContent = (pv ? "Preview · " : "") + (curArtist || (playing ? "swag - jim" : "Gepauzeerd"));
-  };
-  var render = function () {
-    root.classList.toggle("is-playing", playing);
-    nav.classList.toggle("is-playing", playing);
-    if (shownPlaying !== playing) { shownPlaying = playing; elPP.innerHTML = playing ? I.pause : I.play; }
-  };
-  setInterval(render, 250);
-
-  // titels, artiesten en hoezen staan op de eigen site (data/playlist.json), zodat blokkades bij Spotify dit niet kunnen verstoren
-  var showMeta = function (id) {
-    var m = meta[id]; if (!m) return false;
-    curId = id; idx = order.indexOf(id);
-    curArtist = m.artist; setTitle(m.title); setArt(m.art); status();
-    return true;
-  };
-  // onbekend nummer: titel bij Spotify opvragen, en anders de naam van de playlist laten staan
-  var lookupRemote = function (id) {
-    curId = id; curArtist = ""; setArt("");
-    setTitle("swag - jim"); status();
-    try {
-      var q = "?url=" + encodeURIComponent("https://open.spotify.com/track/" + id);
-      fetch("https://open.spotify.com/oembed" + q)
-        .then(function (r) { if (!r.ok) throw new Error("oembed"); return r.json(); })
-        .catch(function () { return fetch("https://embed.spotify.com/oembed/" + q).then(function (r) { return r.json(); }); })
-        .then(function (j) {
-          if (!j || curId !== id) return;
-          if (j.title) setTitle(j.title);
-          if (j.thumbnail_url) setArt(j.thumbnail_url);
-        })
-        .catch(function () {});
-    } catch (e) {}
-  };
-  var pickId = function (id) { if (!showMeta(id)) lookupRemote(id); };
-
-  // welk nummer speelt er als Spotify de naam niet doorgeeft? Op duur en op de volgorde van de playlist
-  var findNext = function (durMs, first) {
-    var n = order.length; if (!n) return -1;
-    var fits = function (i) { return !durMs || Math.abs(meta[order[i]].sec * 1000 - durMs) <= 1200; };
-    if (first) {
-      var start = idx < 0 ? 0 : idx;
-      if (fits(start)) return start;
-      for (var i = 0; i < n; i++) if (fits(i)) return i;
-      return start;
-    }
-    var nx = (idx + 1) % n;
-    if (fits(nx)) return nx;
-    for (var s = 2; s < n; s++) { var k = (idx + s) % n; if (fits(k)) return k; }
-    return nx;
-  };
-
-  try {
-    fetch("/data/playlist.json").then(function (r) { return r.json(); }).then(function (j) {
-      (j.t || []).forEach(function (t) {
-        if (meta[t[0]]) return;
-        meta[t[0]] = { title: t[1], artist: t[2], art: "https://i.scdn.co/image/" + j.i + t[3], sec: t[4] };
-        order.push(t[0]);
-      });
-      // vooraf alvast de cover en titel van het eerste nummer tonen
-      if (!curId && order.length) showMeta(order[0]);
-      else if (curId && !meta[curId]) {} else if (curId) showMeta(curId);
-    }).catch(function () {});
-  } catch (e) {}
-
-  var onUpdate = function (e) {
-    var d = (e && e.data) || {};
-    var prevPos = pos;
-    pos = d.position || 0; if (d.duration) dur = d.duration; stamp = Date.now(); playing = !d.isPaused;
-    var u = d.playingURI || "";
-    var id = u.split(":")[1] === "track" ? u.split(":")[2] : "";
-    var first = !seen; seen = true;
-    var changed = first || (d.duration && lastDur && d.duration !== lastDur) ||
-      (playing && prevPos > 4000 && pos < 1500 && Date.now() > ignoreUntil);
-    if (d.duration) lastDur = d.duration;
-    if (id) { if (id !== curId) pickId(id); }
-    else if (changed && order.length) { var i = findNext(dur, first); if (i >= 0) pickId(order[i]); }
-    status();
-    render();
-  };
-
-  var load = function () {
-    if (loading) return; loading = true;
-    window.onSpotifyIframeApiReady = function (api) {
-      api.createController(holder.querySelector("[data-embed]"), { uri: URI, width: 300, height: 152 }, function (c) {
-        ctl = c;
-        c.addListener("ready", function () { ready = true; if (wantPlay) { wantPlay = false; c.play(); } });
-        c.addListener("playback_update", onUpdate);
-        c.addListener("playback_started", function (e) {
-          var u = e && e.data && e.data.playingURI;
-          var id = u && u.split(":")[1] === "track" ? u.split(":")[2] : "";
-          if (id && id !== curId) pickId(id);
-        });
-      });
-    };
-    var s = document.createElement("script");
-    s.src = "https://open.spotify.com/embed/iframe-api/v1"; s.async = true;
-    document.body.appendChild(s);
-  };
-
-  var act = {
-    play: function () {
-      if (!ctl || !ready) { wantPlay = true; elNote.textContent = "Laden…"; load(); return; }
-      ctl.togglePlay();
-    },
-    next: function () {
-      if (!ctl || !ready) { act.play(); return; }
-      if (dur > 1500) { ctl.seek(Math.max(0, Math.floor(dur / 1000) - 1)); if (!playing) ctl.resume(); }
-      else ctl.resume();
-    },
-    prev: function () {
-      if (!ctl || !ready) { act.play(); return; }
-      ignoreUntil = Date.now() + 3000;
-      ctl.seek(0); if (!playing) ctl.resume();
-    }
-  };
-
-  // klik = actie, ingedrukt houden op vorige/volgende = spoelen
-  var holdTimer = null, holdInt = null;
-  var stopHold = function () { clearTimeout(holdTimer); clearInterval(holdInt); holdTimer = holdInt = null; };
-  root.addEventListener("pointerdown", function (e) {
-    var b = e.target.closest("[data-a='prev'],[data-a='next']");
-    if (!b || !ctl || !ready) return;
-    held = false;
-    var dir = b.getAttribute("data-a") === "next" ? 1 : -1;
-    holdTimer = setTimeout(function () {
-      held = true;
-      holdInt = setInterval(function () {
-        ignoreUntil = Date.now() + 3000;
-        var p = playing ? pos + (Date.now() - stamp) : pos;
-        var np = Math.max(0, Math.min(dur - 1500, p + dir * 7000));
-        pos = np; stamp = Date.now();
-        ctl.seek(Math.floor(np / 1000));
-      }, 450);
-    }, 450);
-  });
-  ["pointerup", "pointercancel", "pointerleave"].forEach(function (n) { root.addEventListener(n, stopHold); });
-  root.addEventListener("click", function (e) {
-    var b = e.target.closest("[data-a]");
-    if (!b) return;
-    if (held) { held = false; return; }
-    var a = b.getAttribute("data-a");
-    if (act[a]) act[a]();
-  });
-
-  // alvast laden zodat de eerste klik meteen muziek geeft
-  var warm = function () { load(); };
-  if (document.readyState === "complete") setTimeout(warm, 600);
-  else window.addEventListener("load", function () { setTimeout(warm, 600); });
-})();
-
-/* liquid glass header: lichtbreking aan de randen (Chromium: Chrome, Edge) */
+/* liquid glass: lichtbreking aan de randen van de balk en het dropdown-paneel (Chromium: Chrome, Edge) */
 (function () {
   try {
     var b = navigator.userAgentData && navigator.userAgentData.brands;
     var ok = b && b.some(function (x) { return x.brand === "Chromium"; });
     if (!ok || matchMedia("(prefers-reduced-transparency: reduce)").matches) return;
-    var map = '<svg xmlns="http://www.w3.org/2000/svg" width="560" height="54" viewBox="0 0 560 54" preserveAspectRatio="none"><defs>' +
-      '<linearGradient id="r" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#f00"/><stop offset=".05" stop-color="#800"/><stop offset=".95" stop-color="#800"/><stop offset="1" stop-color="#000"/></linearGradient>' +
-      '<linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0f0"/><stop offset=".2" stop-color="#080"/><stop offset=".8" stop-color="#080"/><stop offset="1" stop-color="#000"/></linearGradient></defs>' +
-      '<rect width="560" height="54" fill="#000"/><rect width="560" height="54" fill="url(#r)"/><rect width="560" height="54" fill="url(#g)" style="mix-blend-mode:screen"/></svg>';
-    var NS = "http://www.w3.org/2000/svg";
-    var s = document.createElementNS(NS, "svg");
+    var map = function (h, v) {
+      return '<svg xmlns="http://www.w3.org/2000/svg" width="560" height="54" viewBox="0 0 560 54" preserveAspectRatio="none"><defs>' +
+        '<linearGradient id="r" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#f00"/><stop offset="' + h + '" stop-color="#800"/><stop offset="' + (1 - h) + '" stop-color="#800"/><stop offset="1" stop-color="#000"/></linearGradient>' +
+        '<linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0f0"/><stop offset="' + v + '" stop-color="#080"/><stop offset="' + (1 - v) + '" stop-color="#080"/><stop offset="1" stop-color="#000"/></linearGradient></defs>' +
+        '<rect width="560" height="54" fill="#000"/><rect width="560" height="54" fill="url(#r)"/><rect width="560" height="54" fill="url(#g)" style="mix-blend-mode:screen"/></svg>';
+    };
+    var filter = function (id, h, v) {
+      return '<filter id="' + id + '" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">' +
+        '<feImage href="data:image/svg+xml;utf8,' + encodeURIComponent(map(h, v)) + '" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map"/>' +
+        '<feDisplacementMap in="SourceGraphic" in2="map" scale="14" xChannelSelector="R" yChannelSelector="G" result="d"/>' +
+        '<feGaussianBlur in="d" stdDeviation="1"/></filter>';
+    };
+    var s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     s.setAttribute("width", "0"); s.setAttribute("height", "0"); s.setAttribute("aria-hidden", "true");
     s.style.cssText = "position:absolute;pointer-events:none";
-    s.innerHTML = '<defs><filter id="lg" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">' +
-      '<feImage href="data:image/svg+xml;utf8,' + encodeURIComponent(map) + '" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map"/>' +
-      '<feDisplacementMap in="SourceGraphic" in2="map" scale="14" xChannelSelector="R" yChannelSelector="G" result="d"/>' +
-      '<feGaussianBlur in="d" stdDeviation="1"/></filter></defs>';
+    s.innerHTML = "<defs>" + filter("lg", 0.05, 0.2) + filter("lgp", 0.035, 0.09) + "</defs>";
     document.body.appendChild(s);
     document.documentElement.classList.add("lg");
   } catch (e) {}
