@@ -4,6 +4,19 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
+  /* ---------- menu: sociale links boven de naam ---------- */
+  $$(".nav__row").forEach(function (row) {
+    if (row.querySelector(".nav__social")) return;
+    var box = document.createElement("div"); box.className = "nav__social";
+    [["Instagram", "https://www.instagram.com/"], ["LinkedIn", "https://www.linkedin.com/"]].forEach(function (s) {
+      var a = document.createElement("a"); a.className = "rolllink"; a.href = s[1];
+      a.setAttribute("data-social", s[0]); a.target = "_blank"; a.rel = "noopener";
+      a.innerHTML = '<span class="roll"><span class="roll__in" data-t="' + s[0] + '">' + s[0] + '</span></span>';
+      box.appendChild(a);
+    });
+    row.appendChild(box);
+  });
+
   /* ---------- instellingen (e-mail + sociale links) uit js/config.js ---------- */
   var cfg = window.SITE_CONFIG || {};
   var PLACEHOLDER = "jouw-email@voorbeeld.nl";
