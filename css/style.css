@@ -480,3 +480,7 @@ body.no-scroll{overflow:hidden}
   .pfoot .info{position:fixed;left:16px;right:16px;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 48px);width:auto;padding:0}
   .pfoot .knop.right{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:150}
 }
+
+/* footer: groot logo weer op Figma-formaat (64px ontwerp; .footer .abs overschreef het) */
+.footer .footer__logo{font-size:4rem;font-weight:600;line-height:.8;letter-spacing:-.08em}
+@media (max-width:899px){.footer .footer__logo{font-size:56px}}
