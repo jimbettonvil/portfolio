@@ -4,6 +4,22 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
+  /* ---------- projectpagina: projectnaam in de Next-knop grijs (#7A7A7A) ---------- */
+  $$(".pfoot .knop.right .roll__in").forEach(function (r) {
+    var t = r.getAttribute("data-t") || r.textContent;
+    var m = t.match(/^(Next:\s*)(.+)$/);
+    if (!m) return;
+    var mk = function (cls) {
+      var s = document.createElement("span"); s.className = cls;
+      s.appendChild(document.createTextNode(m[1]));
+      var n = document.createElement("span"); n.className = "nx-n"; n.textContent = m[2];
+      s.appendChild(n); return s;
+    };
+    r.textContent = ""; r.classList.add("nx");
+    r.appendChild(mk("nx-a"));
+    var b = mk("nx-b"); b.setAttribute("aria-hidden", "true"); r.appendChild(b);
+  });
+
   /* ---------- menu: sociale links boven de naam ---------- */
   $$(".nav__row").forEach(function (row) {
     if (row.querySelector(".nav__social")) return;
