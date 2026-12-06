@@ -502,3 +502,9 @@ body.no-scroll .footer{z-index:auto}
 .mini :is(button,a):focus-visible{outline:2px solid #e8452b;outline-offset:2px}
 @media (max-width:899px){.mini{font-size:11px;left:12px;bottom:max(12px,env(safe-area-inset-bottom))}}
 @media (prefers-reduced-motion:reduce){.mini__title.is-long span{animation:none}.mini__pill{transition:none}}
+
+/* ---------- liquid glass header (zoals in Figma) ---------- */
+.nav{background:rgba(0,0,0,.34);-webkit-backdrop-filter:blur(.5rem) saturate(1.4);backdrop-filter:blur(.5rem) saturate(1.4);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 1px 1px rgba(255,255,255,.4),inset 0 -1px 1px rgba(255,255,255,.14),0 .5rem 2rem rgba(0,0,0,.18)}
+html.lg .nav{-webkit-backdrop-filter:url(#lg) saturate(1.3);backdrop-filter:url(#lg) saturate(1.3)}
+.nav__plus{box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),inset 0 1px 1px rgba(255,255,255,.25)}
