@@ -263,29 +263,34 @@
   if (!row || !document.querySelector(".home__hero")) return;
   var PLAYLIST = "1NJTCuY3qobs1vjkfDzCPF";
   var URI = "spotify:playlist:" + PLAYLIST;
-  var LINK = "https://open.spotify.com/playlist/" + PLAYLIST;
   var I = {
     note: '<svg viewBox="0 0 24 24"><path d="M9 17.5V6.2l9-2v11.3a2.7 2.7 0 1 1-1.6-2.5V7.3L10.6 8.6v8.9A2.7 2.7 0 1 1 9 17.5z"/></svg>',
     prev: '<svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM20 6v12L9.5 12z"/></svg>',
     next: '<svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM4 6l10.5 6L4 18z"/></svg>',
     play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
-    pause: '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>',
-    vol: '<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4H4zm11.2-1.6a5 5 0 0 1 0 8.2l-1-1.4a3.3 3.3 0 0 0 0-5.4l1-1.4zm2.2-2.2a8 8 0 0 1 0 12.6l-1-1.5a6.2 6.2 0 0 0 0-9.6l1-1.5z"/></svg>'
+    pause: '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>'
   };
+
+  // album cover met drie knoppen in het midden (rechtsonder in het menu)
   var root = document.createElement("div");
   root.className = "np";
   root.setAttribute("role", "group");
   root.setAttribute("aria-label", "Muziekspeler");
   root.innerHTML =
-    '<button type="button" class="np__cover" data-a="play" aria-label="Afspelen of pauzeren"><span class="np__icon">' + I.note + '</span></button>' +
-    '<div class="np__txt"><span class="np__title" data-titlebox><span data-title>swag - jim</span></span><span class="np__sub" data-note>Klik om af te spelen</span></div>' +
+    '<span class="np__icon">' + I.note + '</span>' +
     '<div class="np__ctl">' +
-      '<button type="button" class="np__b" data-a="prev" aria-label="Terug naar begin van het nummer, ingedrukt houden om terug te spoelen" title="Begin van nummer / ingedrukt houden = terugspoelen">' + I.prev + '</button>' +
-      '<button type="button" class="np__b np__b--play" data-a="play" data-pp aria-label="Afspelen of pauzeren">' + I.play + '</button>' +
-      '<button type="button" class="np__b" data-a="next" aria-label="Volgend nummer, ingedrukt houden om vooruit te spoelen" title="Volgend nummer / ingedrukt houden = vooruitspoelen">' + I.next + '</button>' +
-      '<a class="np__b" href="' + LINK + '" target="_blank" rel="noopener" aria-label="Open de playlist in Spotify" title="Open in Spotify (daar kun je ook het volume regelen)">' + I.vol + '</a>' +
-    '</div>' +
-    '<button type="button" class="np__seek" data-seek aria-label="Spoel naar een andere plek in het nummer"><span class="np__bar"><i data-bar></i></span></button>';
+      '<button type="button" class="np__b" data-a="prev" aria-label="Vorig nummer" title="Vorig nummer">' + I.prev + '</button>' +
+      '<button type="button" class="np__b" data-a="play" data-pp aria-label="Afspelen of pauzeren" title="Afspelen / pauzeren">' + I.play + '</button>' +
+      '<button type="button" class="np__b" data-a="next" aria-label="Volgend nummer" title="Volgend nummer">' + I.next + '</button>' +
+    '</div>';
+
+  // titel en artiest links van de cover
+  var info = document.createElement("div");
+  info.className = "np__txt";
+  info.setAttribute("aria-live", "polite");
+  info.innerHTML = '<span class="np__title" data-title>swag - jim</span><span class="np__sub" data-note>Druk op play</span>';
+
+  row.appendChild(info);
   row.appendChild(root);
   nav.classList.add("has-np");
 
@@ -305,19 +310,15 @@
   holder.innerHTML = "<div data-embed></div>";
   document.body.appendChild(holder);
 
-  var $ = function (s) { return root.querySelector(s); };
-  var elTitle = $("[data-title]"), elTitleBox = $("[data-titlebox]");
-  var elBar = $("[data-bar]"), elNote = $("[data-note]"), elPP = $("[data-pp]"), elSeek = $("[data-seek]"), elIcon = $(".np__icon");
+  var elTitle = info.querySelector("[data-title]"), elNote = info.querySelector("[data-note]");
+  var elPP = root.querySelector("[data-pp]"), elIcon = root.querySelector(".np__icon");
 
   var ctl = null, ready = false, wantPlay = false, loading = false;
-  var playing = false, pos = 0, dur = 0, stamp = 0, curUri = "", held = false;
-  var titles = {}, arts = {}, artUrl = "", meta = {}, curArtist = "", lastDur = 0;
+  var playing = false, pos = 0, dur = 0, stamp = 0, held = false;
+  var meta = {}, order = [], idx = -1, curId = "", curArtist = "";
+  var seen = false, lastDur = 0, ignoreUntil = 0, artUrl = "", shownPlaying = null;
 
-  var setTitle = function (t) {
-    elTitle.textContent = t;
-    elTitleBox.classList.remove("is-long");
-    if (elTitle.offsetWidth > elTitleBox.clientWidth + 2) elTitleBox.classList.add("is-long");
-  };
+  var setTitle = function (t) { elTitle.textContent = t; };
   var setArt = function (url) {
     artUrl = url || "";
     if (!url) { elIcon.style.backgroundImage = ""; root.classList.remove("has-art"); return; }
@@ -337,63 +338,84 @@
     };
     tryNext(0);
   };
+  var status = function () {
+    var pv = dur && dur <= 31000;
+    elNote.textContent = (pv ? "Preview · " : "") + (curArtist || (playing ? "swag - jim" : "Gepauzeerd"));
+  };
   var render = function () {
-    var p = playing ? pos + (Date.now() - stamp) : pos;
-    if (dur && p > dur) p = dur;
-    elBar.style.width = dur ? Math.min(100, p / dur * 100) + "%" : "0%";
     root.classList.toggle("is-playing", playing);
     nav.classList.toggle("is-playing", playing);
-    elPP.innerHTML = playing ? I.pause : I.play;
+    if (shownPlaying !== playing) { shownPlaying = playing; elPP.innerHTML = playing ? I.pause : I.play; }
   };
   setInterval(render, 250);
 
-  var lookupTitle = function (uri) {
-    var id = (uri || "").split(":")[2];
-    curArtist = "";
-    if (id && meta[id]) { curArtist = meta[id].artist; setTitle(meta[id].title); setArt(meta[id].art); status(); return; }
-    setArt(id ? arts[id] || "" : "");
-    if (!id || (uri.split(":")[1] !== "track")) return;
-    if (titles[id]) { setTitle(titles[id]); return; }
+  // titels, artiesten en hoezen staan op de eigen site (data/playlist.json), zodat blokkades bij Spotify dit niet kunnen verstoren
+  var showMeta = function (id) {
+    var m = meta[id]; if (!m) return false;
+    curId = id; idx = order.indexOf(id);
+    curArtist = m.artist; setTitle(m.title); setArt(m.art); status();
+    return true;
+  };
+  // onbekend nummer: titel bij Spotify opvragen, en anders de naam van de playlist laten staan
+  var lookupRemote = function (id) {
+    curId = id; curArtist = ""; setArt("");
+    setTitle("swag - jim"); status();
     try {
       var q = "?url=" + encodeURIComponent("https://open.spotify.com/track/" + id);
       fetch("https://open.spotify.com/oembed" + q)
         .then(function (r) { if (!r.ok) throw new Error("oembed"); return r.json(); })
         .catch(function () { return fetch("https://embed.spotify.com/oembed/" + q).then(function (r) { return r.json(); }); })
         .then(function (j) {
-          if (!j) return;
-          if (j.thumbnail_url) arts[id] = j.thumbnail_url;
-          if (j.title) { titles[id] = j.title; if (curUri === uri) setTitle(j.title); }
-          if (curUri === uri && arts[id]) setArt(arts[id]);
+          if (!j || curId !== id) return;
+          if (j.title) setTitle(j.title);
+          if (j.thumbnail_url) setArt(j.thumbnail_url);
         })
-        .catch(function () { if (curUri === uri && elTitle.textContent === "…") setTitle("swag - jim"); });
+        .catch(function () {});
     } catch (e) {}
   };
+  var pickId = function (id) { if (!showMeta(id)) lookupRemote(id); };
 
-  // titels, artiesten en hoezen staan op de eigen site (data/playlist.json), zodat blokkades bij Spotify dit niet kunnen verstoren
-  var status = function () {
-    var pv = dur && dur <= 31000;
-    elNote.textContent = (pv ? "Preview · " : "") + (curArtist || (playing ? "swag - jim" : "Gepauzeerd"));
+  // welk nummer speelt er als Spotify de naam niet doorgeeft? Op duur en op de volgorde van de playlist
+  var findNext = function (durMs, first) {
+    var n = order.length; if (!n) return -1;
+    var fits = function (i) { return !durMs || Math.abs(meta[order[i]].sec * 1000 - durMs) <= 1200; };
+    if (first) {
+      var start = idx < 0 ? 0 : idx;
+      if (fits(start)) return start;
+      for (var i = 0; i < n; i++) if (fits(i)) return i;
+      return start;
+    }
+    var nx = (idx + 1) % n;
+    if (fits(nx)) return nx;
+    for (var s = 2; s < n; s++) { var k = (idx + s) % n; if (fits(k)) return k; }
+    return nx;
   };
-  var guess = function (ms) {
-    var best = "", bd = 1600;
-    for (var k in meta) { var dd = Math.abs(meta[k].sec * 1000 - ms); if (dd < bd) { bd = dd; best = k; } }
-    return best;
-  };
+
   try {
     fetch("/data/playlist.json").then(function (r) { return r.json(); }).then(function (j) {
-      (j.t || []).forEach(function (t) { meta[t[0]] = { title: t[1], artist: t[2], art: "https://i.scdn.co/image/" + j.i + t[3], sec: t[4] }; });
-      if (curUri) lookupTitle(curUri);
+      (j.t || []).forEach(function (t) {
+        if (meta[t[0]]) return;
+        meta[t[0]] = { title: t[1], artist: t[2], art: "https://i.scdn.co/image/" + j.i + t[3], sec: t[4] };
+        order.push(t[0]);
+      });
+      // vooraf alvast de cover en titel van het eerste nummer tonen
+      if (!curId && order.length) showMeta(order[0]);
+      else if (curId && !meta[curId]) {} else if (curId) showMeta(curId);
     }).catch(function () {});
   } catch (e) {}
 
   var onUpdate = function (e) {
     var d = (e && e.data) || {};
-    pos = d.position || 0; dur = d.duration || dur; stamp = Date.now();
-    playing = !d.isPaused;
-    var u = d.playingURI;
-    if (!u && d.duration && d.duration !== lastDur) { var g = guess(d.duration); if (g) u = "spotify:track:" + g; }
+    var prevPos = pos;
+    pos = d.position || 0; if (d.duration) dur = d.duration; stamp = Date.now(); playing = !d.isPaused;
+    var u = d.playingURI || "";
+    var id = u.split(":")[1] === "track" ? u.split(":")[2] : "";
+    var first = !seen; seen = true;
+    var changed = first || (d.duration && lastDur && d.duration !== lastDur) ||
+      (playing && prevPos > 4000 && pos < 1500 && Date.now() > ignoreUntil);
     if (d.duration) lastDur = d.duration;
-    if (u && u !== curUri) { curUri = u; setTitle("…"); lookupTitle(curUri); }
+    if (id) { if (id !== curId) pickId(id); }
+    else if (changed && order.length) { var i = findNext(dur, first); if (i >= 0) pickId(order[i]); }
     status();
     render();
   };
@@ -407,7 +429,8 @@
         c.addListener("playback_update", onUpdate);
         c.addListener("playback_started", function (e) {
           var u = e && e.data && e.data.playingURI;
-          if (u && u !== curUri) { curUri = u; setTitle("…"); lookupTitle(u); }
+          var id = u && u.split(":")[1] === "track" ? u.split(":")[2] : "";
+          if (id && id !== curId) pickId(id);
         });
       });
     };
@@ -428,6 +451,7 @@
     },
     prev: function () {
       if (!ctl || !ready) { act.play(); return; }
+      ignoreUntil = Date.now() + 3000;
       ctl.seek(0); if (!playing) ctl.resume();
     }
   };
@@ -443,10 +467,11 @@
     holdTimer = setTimeout(function () {
       held = true;
       holdInt = setInterval(function () {
+        ignoreUntil = Date.now() + 3000;
         var p = playing ? pos + (Date.now() - stamp) : pos;
         var np = Math.max(0, Math.min(dur - 1500, p + dir * 7000));
         pos = np; stamp = Date.now();
-        ctl.seek(Math.floor(np / 1000)); render();
+        ctl.seek(Math.floor(np / 1000));
       }, 450);
     }, 450);
   });
@@ -457,17 +482,6 @@
     if (held) { held = false; return; }
     var a = b.getAttribute("data-a");
     if (act[a]) act[a]();
-  });
-
-  // klikken op de voortgangsbalk = naar die plek in het nummer springen
-  elSeek.addEventListener("click", function (e) {
-    if (!ctl || !ready || !dur) return;
-    var r = elSeek.getBoundingClientRect();
-    var f = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-    var s = Math.min(Math.floor(dur / 1000) - 1, Math.floor(dur * f / 1000));
-    pos = s * 1000; stamp = Date.now();
-    ctl.seek(Math.max(0, s)); if (!playing) ctl.resume();
-    render();
   });
 
   // alvast laden zodat de eerste klik meteen muziek geeft
