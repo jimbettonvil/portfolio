@@ -471,10 +471,11 @@ html.lg .nav__panel{-webkit-backdrop-filter:url(#lgp) saturate(1.3);backdrop-fil
 /* golflijn: dikker (zoals in Figma), hoger en onderbroken bij letters (zoals de rode lijn bij een typefout) */
 .hl::after,.swap::after{display:none}
 .hl,.swap>span{text-decoration:underline wavy #e8452b;text-decoration-thickness:.05em;text-underline-offset:.1em;text-decoration-skip-ink:auto}
-/* woordwissel: oprollen i.p.v. fade; g en p buiten de golflijn */
+/* woordwissel: getypt, met knipperende cursor; g en p buiten de golflijn */
 .hl .nu{display:inline-block}
-.swap{clip-path:inset(0 -8em -.4em -.5em);transition:width .8s cubic-bezier(.7,0,.2,1)}
-.swap>span{opacity:1;transform:translateY(140%);transition:transform .8s cubic-bezier(.7,0,.2,1)}
-.swap>span.on{transform:none}
-.swap>span.out{transform:translateY(-100%)}
-.swap>span.snap{transition:none}
+.swap{clip-path:inset(0 -8em -.4em -.5em);transition:none}
+.swap>span{opacity:0;transform:none;transition:none;white-space:nowrap}
+.swap>span.on{opacity:1}
+.swap>span.on::after{content:"";display:inline-block;width:.06em;height:.82em;margin-left:.08em;background:currentColor;vertical-align:-.06em;animation:swapblink 1s steps(1) infinite}
+.swap.is-typing>span.on::after{animation:none}
+@keyframes swapblink{50%{opacity:0}}
