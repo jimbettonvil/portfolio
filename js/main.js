@@ -328,3 +328,34 @@
   }, { passive: false });
   window.addEventListener("scroll", function () { if (!raf) { cur = target = window.scrollY; } }, { passive: true });
 })();
+
+/* ---------- footer: past altijd precies in beeld (desktop) ---------- */
+(function () {
+  var f = document.querySelector(".footer");
+  if (!f || !window.matchMedia) return;
+  var mq = window.matchMedia("(min-width: 900px)");
+  var stage = null;
+  var apply = function () {
+    if (!mq.matches) {
+      if (stage) {
+        while (stage.firstChild) f.insertBefore(stage.firstChild, stage);
+        f.removeChild(stage); stage = null;
+      }
+      return;
+    }
+    if (!stage) {
+      stage = document.createElement("div");
+      stage.className = "footer__stage";
+      while (f.firstChild) stage.appendChild(f.firstChild);
+      f.appendChild(stage);
+    }
+    var rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    var h = window.innerHeight;
+    var s = Math.min(1, h / (67.5 * rem));
+    stage.style.height = (h / s) + "px";
+    stage.style.transform = s < 1 ? "scale(" + s + ")" : "none";
+  };
+  apply();
+  window.addEventListener("resize", apply);
+  if (mq.addEventListener) mq.addEventListener("change", apply);
+})();
