@@ -138,9 +138,17 @@
       };
       step();
     };
+    var bag = [];
+    var pick = function () {
+      if (!bag.length) {
+        for (var k = 0; k < words.length; k++) if (k !== cur) bag.push(k);
+        for (var k = bag.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var t = bag[k]; bag[k] = bag[j]; bag[j] = t; }
+      }
+      return bag.pop();
+    };
     var next = function () {
       words[cur].classList.remove("on");
-      cur = (cur + 1) % words.length;
+      cur = pick();
       words[cur].textContent = "";
       words[cur].classList.add("on");
       fit();
