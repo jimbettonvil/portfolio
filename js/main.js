@@ -166,7 +166,7 @@
   /* ---------- works: filter ---------- */
   var filters = $$("[data-filter]");
   if (filters.length) {
-    var items = $("[data-cat]");
+    var items = $$("[data-cat]");
     /* grote titel volgt het gekozen filter: Magazine, Website, ... (All = Works) */
     var wTitle = $(".works__title"), wBase = wTitle ? wTitle.textContent : "", wLabel = wBase;
     if (wTitle) wTitle.style.whiteSpace = "nowrap";
