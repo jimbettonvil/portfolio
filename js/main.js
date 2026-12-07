@@ -352,8 +352,22 @@
     var rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
     var h = window.innerHeight;
     var s = Math.min(1, h / (67.5 * rem));
+    stage.style.transformOrigin = "0 0";
+    stage.style.width = (100 / s) + "%";
     stage.style.height = (h / s) + "px";
     stage.style.transform = s < 1 ? "scale(" + s + ")" : "none";
+    var els = stage.querySelectorAll(".abs, .footer__pics > div");
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (el.getAttribute("data-lr") === null) {
+        var l = parseFloat(getComputedStyle(el).left);
+        el.setAttribute("data-lr", isNaN(l) ? "" : String(l / rem));
+        el.setAttribute("data-l0", el.style.left || "");
+      }
+      var lr = el.getAttribute("data-lr");
+      if (lr === "") continue;
+      el.style.left = s < 1 ? (parseFloat(lr) * rem / s) + "px" : el.getAttribute("data-l0");
+    }
   };
   apply();
   window.addEventListener("resize", apply);
