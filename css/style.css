@@ -538,15 +538,3 @@ html.lg .nav__panel{-webkit-backdrop-filter:url(#lgp) saturate(1.3);backdrop-fil
 @media (min-width:900px){
   .page:has(>.home__hero) .home__row .rowlabel{margin-top:var(--hd)}
 }
-
-/* cursor-volger op de works-pagina: een ronde pil "View" volgt de muis over een project (alleen desktop met muis) */
-.cursor{position:fixed;left:0;top:0;z-index:300;pointer-events:none;display:none}
-.cursor__pill{display:flex;align-items:center;justify-content:center;height:2.5rem;padding:0 1.125rem;margin:-1.25rem 0 0 -2.2rem;border-radius:1.25rem;background:#fff;color:#000;
-  font-family:var(--inter);font-size:0.875rem;font-weight:500;line-height:1;white-space:nowrap;box-shadow:0 2px 16px rgba(0,0,0,.12);
-  transform:scale(0);opacity:0;transition:transform .35s var(--ease),opacity .25s}
-.cursor.on .cursor__pill{transform:scale(1);opacity:1}
-@media (hover:hover) and (pointer:fine) and (min-width:900px){
-  .cursor{display:block}
-  .works__grid .work{cursor:none}
-}
-@media (prefers-reduced-motion:reduce){.cursor__pill{transition:none}}
