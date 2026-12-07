@@ -50,6 +50,37 @@
     });
   }
 
+  /* ---------- e-mailadres: klik kopieert het adres (overal waar het adres zichtbaar staat) ---------- */
+  var mail = cfg.email && cfg.email !== PLACEHOLDER ? cfg.email : "";
+  if (mail) {
+    var copyText = function (txt) {
+      if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(txt);
+      return new Promise(function (ok, no) {
+        var ta = document.createElement("textarea"); ta.value = txt; ta.setAttribute("readonly", "");
+        ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+        document.body.appendChild(ta); ta.select();
+        var done = false; try { done = document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta); done ? ok() : no();
+      });
+    };
+    $$("a[href^='mailto:']").forEach(function (a) {
+      if (a.textContent.replace(/\s+/g, "").indexOf(mail) !== 0) return; /* knoppen als Stage/Freelance blijven een mail openen */
+      a.setAttribute("title", "Kopieer e-mailadres");
+      var inn = $(".roll__in", a), timer = 0;
+      a.addEventListener("click", function (e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return;
+        e.preventDefault();
+        copyText(mail).then(function () {
+          var w = a.offsetWidth; a.style.minWidth = w + "px";
+          var set = function (t) { if (inn) { inn.textContent = t; inn.setAttribute("data-t", t); } else a.textContent = t; };
+          set("Gekopieerd");
+          clearTimeout(timer);
+          timer = setTimeout(function () { set(mail); a.style.minWidth = ""; }, 1600);
+        }, function () { window.location.href = a.getAttribute("href"); });
+      });
+    });
+  }
+
   /* ---------- menu ---------- */
   var nav = $("[data-nav]");
   if (nav) {
