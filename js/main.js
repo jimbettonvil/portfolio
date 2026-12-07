@@ -166,11 +166,21 @@
   /* ---------- works: filter ---------- */
   var filters = $$("[data-filter]");
   if (filters.length) {
-    var items = $$("[data-cat]");
+    var items = $("[data-cat]");
+    /* grote titel volgt het gekozen filter: Magazine, Website, ... (All = Works) */
+    var wTitle = $(".works__title"), wBase = wTitle ? wTitle.textContent : "", wLabel = wBase;
+    if (wTitle) wTitle.style.whiteSpace = "nowrap";
     filters.forEach(function (b) {
       b.addEventListener("click", function () {
         var f = b.getAttribute("data-filter");
         filters.forEach(function (x) { x.classList.toggle("on", x === b); });
+        if (wTitle) {
+          var lab = f === "all" ? wBase : (($(".roll__in", b) || b).getAttribute("data-t") || b.textContent.trim());
+          if (lab !== wLabel) {
+            wLabel = lab; wTitle.style.transition = "opacity .15s"; wTitle.style.opacity = "0";
+            setTimeout(function () { wTitle.textContent = wLabel; wTitle.style.opacity = "1"; }, 160);
+          }
+        }
         items.forEach(function (it) {
           var show = f === "all" || it.getAttribute("data-cat") === f;
           it.classList.toggle("is-hidden", !show);
