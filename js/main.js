@@ -413,31 +413,3 @@
   window.addEventListener("resize", apply);
   if (mq.addEventListener) mq.addEventListener("change", apply);
 })();
-
-(function () {
-  "use strict";
-  /* cursor-volger: pil "View" over projecten op de works-pagina */
-  var grid = document.querySelector(".works__grid");
-  if (!grid || !window.matchMedia("(hover:hover) and (pointer:fine) and (min-width:900px)").matches) return;
-  var cur = document.createElement("div"); cur.className = "cursor"; cur.setAttribute("aria-hidden", "true");
-  cur.innerHTML = '<div class="cursor__pill">View</div>';
-  document.body.appendChild(cur);
-  var tx = 0, ty = 0, x = 0, y = 0, on = false, raf = 0, first = true;
-  var reduce = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
-  var loop = function () {
-    x += (tx - x) * (reduce ? 1 : 0.2); y += (ty - y) * (reduce ? 1 : 0.2);
-    cur.style.transform = "translate3d(" + x + "px," + y + "px,0)";
-    if (on || Math.abs(tx - x) > 0.1 || Math.abs(ty - y) > 0.1) raf = requestAnimationFrame(loop); else raf = 0;
-  };
-  var show = function (v) { on = v; cur.classList.toggle("on", v); if (v && !raf) raf = requestAnimationFrame(loop); };
-  document.addEventListener("pointermove", function (e) {
-    tx = e.clientX; ty = e.clientY;
-    if (first) { x = tx; y = ty; first = false; }
-    var w = e.target.closest ? e.target.closest(".work") : null;
-    var nav = e.target.closest ? e.target.closest(".nav, header") : null;
-    show(!!w && !nav);
-    if (!raf) raf = requestAnimationFrame(loop);
-  }, { passive: true });
-  document.addEventListener("pointerleave", function () { show(false); });
-  window.addEventListener("blur", function () { show(false); });
-})();
