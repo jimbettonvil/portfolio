@@ -467,3 +467,7 @@ body.no-scroll .footer{z-index:auto}
 html.lg .nav__bar{-webkit-backdrop-filter:url(#lg) saturate(1.3);backdrop-filter:url(#lg) saturate(1.3)}
 html.lg .nav__panel{-webkit-backdrop-filter:url(#lgp) saturate(1.3);backdrop-filter:url(#lgp) saturate(1.3)}
 @media (max-width:899px){.nav__bar{border-radius:27px}.nav__panel{border-radius:22px}.nav.is-open .nav__panel{margin-top:5px}}
+
+/* golflijn: dikker (zoals in Figma), hoger en onderbroken bij letters (zoals de rode lijn bij een typefout) */
+.hl::after,.swap::after{display:none}
+.hl,.swap>span{text-decoration:underline wavy #e8452b;text-decoration-thickness:.05em;text-underline-offset:.1em;text-decoration-skip-ink:auto}
