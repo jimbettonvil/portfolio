@@ -124,7 +124,7 @@
     var cur = 0;
     words.forEach(function (w) { w.style.position = "absolute"; });
     var fit = function () { swap.style.width = Math.ceil(words[cur].getBoundingClientRect().width) + "px"; };
-    var show = function (n) { words[cur].textContent = texts[cur].slice(0, n); fit(); };
+    var typeTo = function (n) { words[cur].textContent = texts[cur].slice(0, n); fit(); };
     words[0].classList.add("on"); fit();
     window.addEventListener("resize", fit);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
@@ -133,7 +133,7 @@
       swap.classList.add("is-typing");
       var n = texts[cur].length;
       var step = function () {
-        if (n > 0) { n--; show(n); setTimeout(step, 50); }
+        if (n > 0) { n--; typeTo(n); setTimeout(step, 50); }
         else { setTimeout(next, 220); }
       };
       step();
@@ -154,7 +154,7 @@
       fit();
       var m = 0;
       var type = function () {
-        m++; show(m);
+        m++; typeTo(m);
         if (m < texts[cur].length) setTimeout(type, 70 + Math.random() * 60);
         else rest();
       };
