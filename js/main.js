@@ -328,7 +328,7 @@
       };
       document.addEventListener("pointermove", function (e) {
         if (e.pointerType !== "mouse" || dragging) { edgeSet(0, 0); return; }
-        if (e.target.closest && e.target.closest(".nav, header")) { edgeSet(0, 0); return; }
+        if (e.target.closest && e.target.closest(".nav, header, .nplay")) { edgeSet(0, 0); return; }
         var a = edgeZone(e.clientX, window.innerWidth), b = edgeZone(e.clientY, window.innerHeight);
         var s = 1000;
         edgeSet(a * Math.abs(a) * s, b * Math.abs(b) * s);
@@ -443,4 +443,186 @@
   apply();
   window.addEventListener("resize", apply);
   if (mq.addEventListener) mq.addEventListener("change", apply);
+})();
+
+/* ---------- playlist: play-knop naast de plus en kaartje met cover en titel ---------- */
+(function () {
+  var nav = document.querySelector("[data-nav]");
+  var plus = nav && nav.querySelector(".nav__plus");
+  if (!nav || !plus || !plus.parentNode) return;
+  var PV = "https://p.scdn.co/mp3-preview/", CV = "https://i.scdn.co/image/";
+  var T = [
+    ["Mist","EsDeeKid, Rico Ace","5d0d820f642e71c47fcc795a34cfa81d677204d0","ab67616d00001e02cff4bd68d5d0dd9a0a748045"],
+    ["4 Raws","EsDeeKid","be29bc24e9ea5878fa071d04916175eb630d8fb7","ab67616d00001e02cff4bd68d5d0dd9a0a748045"],
+    ["Cali Man","EsDeeKid, Rico Ace","e198bfe5954e8ae60c764f2aada65df339c13c83","ab67616d00001e02cff4bd68d5d0dd9a0a748045"],
+    ["Call Back","Don Toliver","e6bad253c4e88c227637dfd0f64d0a22c8a47b44","ab67616d00001e0225c28f3c9fbdbab1a88dd619"],
+    ["Warmin' Up","EsDeeKid","649fb2b4625e5b55bfac1a8dae9ad5a12b495fb7","ab67616d00001e02ab33d0d724a1385187a8dfef"],
+    ["No Pole","Don Toliver","bb025edbea020ade019e710784b5d6828ae6f20e","ab67616d00001e02307323fa550564b0201b1d76"],
+    ["Rendezvous (feat. Yeat)","Don Toliver, Yeat","31f13c83eb97eb8e56e7f352be7712a3f728e56a","ab67616d00001e0225c28f3c9fbdbab1a88dd619"],
+    ["Trunks (From \"Highest 2 Lowest\")","A$AP Rocky","fbe196bad0e3fefbb6217815efd33b2e4e77ed0c","ab67616d00001e021ce167f6161a79810f55c2d9"],
+    ["Excavator","Don Toliver","d6040b12bb1e47f5e930ac757736008d635bfefe","ab67616d00001e0225c28f3c9fbdbab1a88dd619"],
+    ["E85","Don Toliver","6531864966b2fc846a74a9bc161d9bf4563ec2e9","ab67616d00001e0225c28f3c9fbdbab1a88dd619"],
+    ["Gemstone","Don Toliver","84321b813c7de630838ef46f98a7c509edf8b6a7","ab67616d00001e0225c28f3c9fbdbab1a88dd619"],
+    ["STOLE YA FLOW","A$AP Rocky","c49404df85ec81c12edd0dff78d3f4ec5f577399","ab67616d00001e02be35d523672e13da3debc413"],
+    ["ski slopes","Lex Amarni","cc44583c8000246e425b8dfffc24d44087d3acd5","ab67616d00001e024dd9b28da92bd5df57db3383"],
+    ["Prague","EsDeeKid","9ef6590e25b55120fb8e06d2ca875934fb79bcc8","ab67616d00001e02cff4bd68d5d0dd9a0a748045"],
+    ["Ragebait","fakemink","76d7a641734e48d0282ec033fa2fff5a465d9afc","ab67616d00001e02e25f03c1496382cba78ba90f"],
+    ["Tartan","EsDeeKid, Fimiguerrero","716757781c5c4767a7c9f379e3361671ad18a3ec","ab67616d00001e02cff4bd68d5d0dd9a0a748045"],
+    ["5am","EsDeeKid, Fimiguerrero","61fdeab199aa5a89ec6e0b242d76cca5cdd21b79","ab67616d00001e02cff4bd68d5d0dd9a0a748045"],
+    ["Tiramisu","Don Toliver","7860684f51c8a141150cc50de4eff6ad2aa16ea7","ab67616d00001e0225c28f3c9fbdbab1a88dd619"],
+    ["keep steady","sosocamo","6c36596b45f7443820a1d1633cf8db0b4840c5a0","ab67616d00001e02f09da6140793f3e9a1ad37ef"],
+    ["KICK OUT","Travis Scott","0559c3e52f40049478c0025a2ff5aff5c604fce8","ab67616d00001e02efbd6db75af779c6028cb95c"],
+    ["Griddlë","Yeat, Don Toliver","f3a9bcb4eb4343dc6d479c1ac74996fc03e4fe17","ab67616d00001e0245e018eb7fc9ebc610ae4a64"],
+    ["LIL DEMON","Future","eacca233cec8a051122d885d020d2d80f3db13fa","ab67616d00001e02962ae887d37699fdaa788dac"],
+    ["Queen St","twentythree","fabf5cb75859b6ffb1f448b948723182607fc8bd","ab67616d00001e02c18ec4d508e46932041446b8"],
+    ["Ferragamo","EsDeeKid","8ff3c329bcb0a18b169f6f6c7597bee99ceb6534","ab67616d00001e02446832c2aa778eb2bcf59f45"],
+    ["Made It On Our Own","Yeat, EsDeeKid","cf8e23e9a6751634bf861c3460e97eba3435c6e3","ab67616d00001e02e26eafcf5f50a921667f1497"],
+    ["Janice STFU","Drake","1de9b315e1aa811aedaf905b1058b668b2d3146e","ab67616d00001e02fe9d3ab9adb1d3b59835b81c"],
+    ["Little Kidda","EsDeeKid","306442d5149f7f2814646921dfd6931c14fcf527","ab67616d00001e02f5a197e35a490c06323cb3c7"],
+    ["STAY HERE 4 LIFE (feat. Brent Faiyaz)","A$AP Rocky, Brent Faiyaz","b966c2d0ef56468ca5f8775ac8424d49aea2f843","ab67616d00001e02be35d523672e13da3debc413"],
+    ["Back Home","Yeat, Joji","48448238c2e4e1cff54aab33e54a1e55b762b283","ab67616d00001e0245e018eb7fc9ebc610ae4a64"],
+    ["worry - Slowed","LONOWN, riserayss","2ad8328ef1cc0727ade418c10fb65ee7e35fef6f","ab67616d00001e025262b5c304f7c34b6028a15a"],
+    ["OPPOSITE","Don Toliver","5f0514a74b37da0c7347180548e62f634d98ff84","ab67616d00001e0225c28f3c9fbdbab1a88dd619"],
+    ["Omens","EsDeeKid","c98c26e6b8ad53f376a6569420f07990c9e66f28","ab67616d00001e02ab89f6c27af0a64307093b50"],
+    ["LEGACY (slowed down)","backfromparadise, PIXY","f9b3f133ed44e70bd11ceef85fdba76037db8db5","ab67616d00001e02c9d72b7704967dba4fab5fe7"],
+    ["Body","Don Toliver","4a5bc0d7bc7fe5feb991389bcf55c7e817784ce5","ab67616d00001e0225c28f3c9fbdbab1a88dd619"],
+    ["Victory Lap","Fred again.., Skepta, PlaqueBoyMax","7a52939c36a748786e19a2a4d640c5852d4ae55b","ab67616d00001e02bf705b821b031cefe91d7b90"],
+    ["What Did I Miss?","Drake","d0cf7958fbc6f4e60712590f63231da8acad6e04","ab67616d00001e02fe9d3ab9adb1d3b59835b81c"],
+    ["Fashion Killa","A$AP Rocky","91b041f28c73aa5763d26b7ce7a644f8c5aa3b18","ab67616d00001e022ae92030b51fb8135d694af9"],
+    ["Around Me (feat. Don Toliver)","Metro Boomin, Don Toliver","c99c5ea731e64588dc8f3dbb7655602df5ddf12e","ab67616d00001e02c4fee55d7b51479627c31f89"],
+    ["FATHER (feat. Travis Scott)","Kanye West, Travis Scott","857196ff6cd02484da7526a245f0d4407412ff54","ab67616d00001e0295184f6a953569b683ca9a0d"],
+    ["Ca$ino","Baby Keem","f43b358bb43c700b8950cd28e3b96751eeba37f5","ab67616d00001e0208a27a15cf37664f0dab6ab7"],
+    ["Rosary (feat. Travis Scott)","Don Toliver, Travis Scott","544cef6a767222c894cbbac0b2062270dc197634","ab67616d00001e0225c28f3c9fbdbab1a88dd619"],
+    ["SWAT TEAM","A$AP Rocky","58029ec8745e12d2d19ddcfad74750b86f10743a","ab67616d00001e02be35d523672e13da3debc413"],
+    ["9","Drake","38a04878609b52412b6f10eb3f24373b1e47b818","ab67616d00001e029416ed64daf84936d89e671c"],
+    ["DUMBO","Travis Scott","d6070fd0f70efa5d86de166f998c96efc462470e","ab67616d00001e02efbd6db75af779c6028cb95c"],
+    ["Let King Tonka Talk","Yeat, King Kylie","0cd80fe032ace4a4fb1e26fe7cf13b0d15c016d0","ab67616d00001e0245e018eb7fc9ebc610ae4a64"],
+    ["the acronym (with Destroy Lonely)","Ken Carson, Destroy Lonely","ef7984bf90b3497c1dd74df7e9a6b93f627138a9","ab67616d00001e0209fd614d653a500fc2dd0e73"],
+    ["PLAYA","A$AP Rocky","fcf801a5ee0d6431dbf67fc45f5bcd57b213fe05","ab67616d00001e02be35d523672e13da3debc413"],
+    ["SAME OLD ME","Rich Amiri","39d45bed590386a83d0d19c867fad2e52874170a","ab67616d00001e02becc78a3e1cdccde51debcf3"],
+    ["Pleasure’s Mine","Don Toliver","3ae48da2753c4d679e52656dc825f106ea4db27d","ab67616d00001e0225c28f3c9fbdbab1a88dd619"],
+    ["ORCHESTRATË","Yeat","f357cced63088c1d27fb9dd7cce4f1e0439d85dc","ab67616d00001e0250332d1d23d28482b2a72cdd"],
+    ["National Treasures","Drake","5afd123bd4453cb0d4b5b63949747b938427f70e","ab67616d00001e02fe9d3ab9adb1d3b59835b81c"],
+    ["Dope Boyz","Rico Ace, EsDeeKid","2457b54f4e297de40ab8d23df6cfe5a746f0646a","ab67616d00001e026cf0c790925e08b6d465e8e1"],
+    ["STOP SNITCHING (feat. BossMan Dlow & Sauce Walka)","A$AP Rocky, BossMan Dlow, Sauce Walka","b76cfebcbd05a35e2993c736ad5dc432d25d7691","ab67616d00001e02be35d523672e13da3debc413"],
+    ["2TONE","Yeat, Don Toliver","cd694036c91018d0abd0de218e848e5705c92575","ab67616d00001e02d581e4b339c05d37a96be5ea"],
+    ["Purpose General","Yeat","14a722dfd08b569eccd2a2179478e0074c6a9302","ab67616d00001e0245e018eb7fc9ebc610ae4a64"],
+    ["Ran To Atlanta (feat. Future & Molly Santana)","Drake, Future, Molly Santana","36e7d15ff2525b759a46e9cc718df27c6c9a08f1","ab67616d00001e02fe9d3ab9adb1d3b59835b81c"],
+    ["FWU","Don Toliver, Mustard","b410489394b0ef6e6e5211da5e736306926113af","ab67616d00001e02867fbde5755d14967df3e7d5"],
+    ["NO TRESPASSING","A$AP Rocky","4f930d1460cc012ce8cf9c6c19e35216db9775a5","ab67616d00001e02be35d523672e13da3debc413"],
+    ["DOG HOUSE (feat. Julia Wolf & Yeat)","Drake, Julia Wolf, Yeat","0bcf8a3c405f153f462b268053cac7c159397110","ab67616d00001e029c2ab979bbe25f3d9e21f698"],
+    ["Phantom","EsDeeKid, Rico Ace","9dbcdcc28857513b615b126752b2b81c9d03afdc","ab67616d00001e02cff4bd68d5d0dd9a0a748045"],
+    ["NOBLE","F3miii","5fada77b20c9b592ea707bf74334195c2b8a125f","ab67616d00001e023e2c1f8bb3f146186e2a1dc5"],
+    ["K9 (feat. SahBabii)","Don Toliver, SahBabii","c19e7c37ebee82148a86a04153137bf1134b586a","ab67616d00001e0225c28f3c9fbdbab1a88dd619"],
+    ["HELICOPTER","A$AP Rocky","850f0aaf8c21285075dd254b61cf61f7ccfa7c55","ab67616d00001e02be35d523672e13da3debc413"],
+    ["Century","EsDeeKid","cacca2541f2343cafa8c11af9e5917f7513bd4ba","ab67616d00001e026a27219d9d1b921ef86a13fb"],
+    ["ALL THE LOVE (feat. Andre Troutman)","Kanye West, Andre Troutman","471471f1b9a5fc4c5a1f3abfb93a75b7d1c78069","ab67616d00001e0295184f6a953569b683ca9a0d"],
+    ["LV Sandals","EsDeeKid, fakemink, Rico Ace","96fc4bd96401d0053fed6fd0e50a27a875e56183","ab67616d00001e02cff4bd68d5d0dd9a0a748045"],
+    ["Dark Thoughts","Lil Tecca","d17c19f87cc183b8519a36080a70355078294fe8","ab67616d00001e0286c8cd0e15776fa1e18715ec"],
+    ["the kill 2","Lex Amarni, 2muchmotion","3eba64c3c5d24e7701caea911fa11a8145af5a89","ab67616d00001e0247c800c40f339462035bd0cc"]
+  ];
+  var n = T.length, KEY = "jb-playlist";
+  var idx = -1, audio = null, active = false, fails = 0, lastSave = 0;
+  var saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem(KEY) || "null"); } catch (e) {}
+  if (saved && !(saved.i >= 0 && saved.i < n)) saved = null;
+
+  var right = document.createElement("div");
+  right.className = "nav__right";
+  plus.parentNode.insertBefore(right, plus);
+  var play = document.createElement("button");
+  play.type = "button";
+  play.className = "nav__play";
+  play.setAttribute("aria-label", "Speel playlist");
+  play.setAttribute("aria-pressed", "false");
+  play.innerHTML = '<svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 1.5 12 7l-8.5 5.5z"/></svg><svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><path d="M4.5 1.5v11M9.5 1.5v11"/></svg>';
+  right.appendChild(play);
+  right.appendChild(plus);
+
+  var card = document.createElement("div");
+  card.className = "nplay";
+  card.setAttribute("role", "region");
+  card.setAttribute("aria-label", "Playlist");
+  card.innerHTML = '<img class="nplay__cov" alt="" width="56" height="56"><div class="nplay__tx"><span class="nplay__t"></span><span class="nplay__a"></span><i class="nplay__bar"><u></u></i></div><button type="button" class="nplay__next" aria-label="Volgend nummer"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 2 9 7l-6.5 5zM11.5 2v10"/></svg></button>';
+  document.body.appendChild(card);
+  var cov = card.querySelector(".nplay__cov");
+  var tEl = card.querySelector(".nplay__t");
+  var aEl = card.querySelector(".nplay__a");
+  var bar = card.querySelector(".nplay__bar u");
+  var nextBtn = card.querySelector(".nplay__next");
+
+  var save = function () {
+    try { sessionStorage.setItem(KEY, JSON.stringify({ i: idx, t: audio ? audio.currentTime : 0, on: active ? 1 : 0 })); } catch (e) {}
+  };
+  var setUI = function (on) {
+    active = on;
+    play.classList.toggle("is-on", on);
+    card.classList.toggle("is-on", on);
+    play.setAttribute("aria-pressed", on ? "true" : "false");
+    play.setAttribute("aria-label", on ? "Pauzeer playlist" : "Speel playlist");
+  };
+  var go, next;
+  var wire = function () {
+    audio.addEventListener("ended", function () { fails = 0; go(idx + 1); save(); });
+    audio.addEventListener("error", function () {
+      if (++fails < n) go(idx + 1); else { fails = 0; setUI(false); }
+    });
+    audio.addEventListener("playing", function () { fails = 0; });
+    audio.addEventListener("timeupdate", function () {
+      if (audio.duration) bar.style.transform = "scaleX(" + (audio.currentTime / audio.duration) + ")";
+      var now = Date.now();
+      if (now - lastSave > 1000) { lastSave = now; save(); }
+    });
+    if ("mediaSession" in navigator) {
+      try {
+        navigator.mediaSession.setActionHandler("play", function () { if (!active) play.click(); });
+        navigator.mediaSession.setActionHandler("pause", function () { if (active) play.click(); });
+        navigator.mediaSession.setActionHandler("nexttrack", function () { next(); });
+      } catch (e) {}
+    }
+  };
+  go = function (i, at, resume) {
+    idx = (i + n) % n;
+    var t = T[idx];
+    tEl.textContent = t[0];
+    aEl.textContent = t[1];
+    cov.src = CV + t[3];
+    bar.style.transform = "scaleX(0)";
+    if (!audio) { audio = new Audio(); audio.preload = "auto"; wire(); }
+    audio.src = PV + t[2];
+    if (at) {
+      var seek = function () {
+        audio.removeEventListener("loadedmetadata", seek);
+        try { audio.currentTime = at; } catch (e) {}
+      };
+      audio.addEventListener("loadedmetadata", seek);
+    }
+    if ("mediaSession" in navigator && window.MediaMetadata) {
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({ title: t[0], artist: t[1], album: "swag", artwork: [{ src: CV + t[3], sizes: "300x300", type: "image/jpeg" }] });
+      } catch (e) {}
+    }
+    var p = audio.play();
+    if (!resume) setUI(true);
+    if (p && p.then) {
+      p.then(function () { if (resume) setUI(true); }, function (err) {
+        if (err && err.name === "NotAllowedError") setUI(false);
+      });
+    }
+  };
+  next = function () { go(idx + 1); save(); };
+
+  play.addEventListener("click", function () {
+    if (active) { if (audio) audio.pause(); setUI(false); save(); return; }
+    if (!audio) { go(saved ? saved.i : Math.floor(Math.random() * n), saved ? saved.t : 0); }
+    else {
+      var p = audio.play();
+      setUI(true);
+      if (p && p.catch) p.catch(function (err) { if (err && err.name === "NotAllowedError") setUI(false); });
+    }
+    save();
+  });
+  nextBtn.addEventListener("click", next);
+  window.addEventListener("pagehide", save);
+  if (saved && saved.on) go(saved.i, saved.t, true);
 })();
