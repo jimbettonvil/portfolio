@@ -135,14 +135,21 @@
     };
     var widths = measure();
     var apply = function () { swap.style.width = widths[cur] + "px"; };
-    words[0].classList.add("on"); apply();
+    words[0].classList.add("snap", "on"); apply();
+    requestAnimationFrame(function () { requestAnimationFrame(function () { words[0].classList.remove("snap"); }); });
     window.addEventListener("resize", function () { widths = measure(); apply(); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { widths = measure(); apply(); });
     setInterval(function () {
-      words[cur].classList.remove("on");
+      var old = words[cur];
+      old.classList.remove("on"); old.classList.add("out");
       cur = (cur + 1) % words.length;
       apply();
       words[cur].classList.add("on");
+      setTimeout(function () {
+        old.classList.add("snap"); old.classList.remove("out");
+        void old.offsetWidth;
+        old.classList.remove("snap");
+      }, 1000);
     }, 2300);
   }
 
