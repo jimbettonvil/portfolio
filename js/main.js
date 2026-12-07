@@ -116,41 +116,43 @@
     });
   }
 
-  /* ---------- home: wisselwoord ---------- */
+  /* ---------- home: wisselwoord (wordt getypt) ---------- */
   var swap = $("[data-swap]");
   if (swap) {
     var words = $$("span", swap);
+    var texts = words.map(function (w) { return w.textContent; });
     var cur = 0;
-    var fit = function () {
-      var w = words[cur].getBoundingClientRect().width;
-      swap.style.width = w + "px";
-    };
     words.forEach(function (w) { w.style.position = "absolute"; });
-    // meet breedtes via tijdelijke inline weergave
-    var measure = function () {
-      words.forEach(function (w) { w.style.position = "static"; w.style.display = "inline-block"; });
-      var ws = words.map(function (w) { return w.getBoundingClientRect().width; });
-      words.forEach(function (w) { w.style.position = ""; w.style.display = ""; });
-      return ws;
+    var fit = function () { swap.style.width = Math.ceil(words[cur].getBoundingClientRect().width) + "px"; };
+    var show = function (n) { words[cur].textContent = texts[cur].slice(0, n); fit(); };
+    words[0].classList.add("on"); fit();
+    window.addEventListener("resize", fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    var rest = function () { swap.classList.remove("is-typing"); setTimeout(erase, 2000); };
+    var erase = function () {
+      swap.classList.add("is-typing");
+      var n = texts[cur].length;
+      var step = function () {
+        if (n > 0) { n--; show(n); setTimeout(step, 50); }
+        else { setTimeout(next, 220); }
+      };
+      step();
     };
-    var widths = measure();
-    var apply = function () { swap.style.width = widths[cur] + "px"; };
-    words[0].classList.add("snap", "on"); apply();
-    requestAnimationFrame(function () { requestAnimationFrame(function () { words[0].classList.remove("snap"); }); });
-    window.addEventListener("resize", function () { widths = measure(); apply(); });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { widths = measure(); apply(); });
-    setInterval(function () {
-      var old = words[cur];
-      old.classList.remove("on"); old.classList.add("out");
+    var next = function () {
+      words[cur].classList.remove("on");
       cur = (cur + 1) % words.length;
-      apply();
+      words[cur].textContent = "";
       words[cur].classList.add("on");
-      setTimeout(function () {
-        old.classList.add("snap"); old.classList.remove("out");
-        void old.offsetWidth;
-        old.classList.remove("snap");
-      }, 1000);
-    }, 2300);
+      fit();
+      var m = 0;
+      var type = function () {
+        m++; show(m);
+        if (m < texts[cur].length) setTimeout(type, 70 + Math.random() * 60);
+        else rest();
+      };
+      setTimeout(type, 180);
+    };
+    setTimeout(rest, 300);
   }
 
   /* ---------- works: filter ---------- */
