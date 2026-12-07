@@ -265,6 +265,36 @@
     arch.addEventListener("wheel", function (e) {
       e.preventDefault(); cancelAnimationFrame(raf); x -= e.deltaX; y -= e.deltaY; paint();
     }, { passive: false });
+    /* muis naar een rand of hoek: het canvas schuift zachtjes mee, zodat duidelijk is dat je rond kunt kijken */
+    if (window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      var edgeTx = 0, edgeTy = 0, edgeVx = 0, edgeVy = 0, edgeRaf = 0, edgeLast = 0;
+      var edgeZone = function (p, size) {
+        var z = Math.min(size * 0.24, 280);
+        if (p < z) return -(1 - p / z);
+        if (p > size - z) return 1 - (size - p) / z;
+        return 0;
+      };
+      var edgeFrame = function (now) {
+        var dt = Math.min(0.05, Math.max(0.001, (now - edgeLast) / 1000)); edgeLast = now;
+        var k = 1 - Math.exp(-dt * 5);
+        edgeVx += (edgeTx - edgeVx) * k; edgeVy += (edgeTy - edgeVy) * k;
+        if (!dragging) { x -= edgeVx * dt; y -= edgeVy * dt; paint(); }
+        if (Math.abs(edgeVx) > 1 || Math.abs(edgeVy) > 1 || edgeTx || edgeTy) edgeRaf = requestAnimationFrame(edgeFrame); else edgeRaf = 0;
+      };
+      var edgeSet = function (tx, ty) {
+        edgeTx = tx; edgeTy = ty;
+        if (!edgeRaf && (tx || ty)) { edgeLast = performance.now(); edgeRaf = requestAnimationFrame(edgeFrame); }
+      };
+      document.addEventListener("pointermove", function (e) {
+        if (e.pointerType !== "mouse" || dragging) { edgeSet(0, 0); return; }
+        if (e.target.closest && e.target.closest(".nav, header")) { edgeSet(0, 0); return; }
+        var a = edgeZone(e.clientX, window.innerWidth), b = edgeZone(e.clientY, window.innerHeight);
+        var s = 1000;
+        edgeSet(a * Math.abs(a) * s, b * Math.abs(b) * s);
+      });
+      document.documentElement.addEventListener("mouseleave", function () { edgeSet(0, 0); });
+      window.addEventListener("blur", function () { edgeSet(0, 0); });
+    }
     var hint = $(".archive__hint");
     if (hint) setTimeout(function () { hint.style.transition = "opacity 1s"; hint.style.opacity = "0"; }, 4500);
   }
