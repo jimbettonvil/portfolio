@@ -594,3 +594,12 @@ html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:non
   /* lettergrootte zo dat "enthousiaste" + het langste wisselwoord altijd op een regel past */
   .home__intro,.home__intro.t-h64{font-size:min(clamp(26px,7.6vw,48px),calc((100vw - 32px)/13.2))}
 }
+
+/* werkwijze-stappen: duidelijk klikbaar (cijfer + pijltje + hover) */
+.werk__steps{counter-reset:st}
+.werk__steps button{counter-increment:st;text-align:left;cursor:pointer}
+.werk__steps button::before{content:"0" counter(st);display:inline-block;width:2rem}
+.werk__steps button::after{content:"→";position:absolute;right:.1875rem;top:0;opacity:.45;transition:transform .3s var(--ease),opacity .3s,color .3s}
+.werk__steps button:hover{color:#000;border-bottom-color:#333}
+.werk__steps button:hover::after{transform:translateX(.375rem);opacity:1;color:#000}
+.werk__steps button.on::after{opacity:1;color:#000}
