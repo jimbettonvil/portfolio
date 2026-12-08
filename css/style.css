@@ -591,4 +591,6 @@ html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:non
 .mbr{display:none}
 @media (max-width:899px){
   .home__intro .mbr{display:inline}
+  /* lettergrootte zo dat "enthousiaste" + het langste wisselwoord altijd op een regel past */
+  .home__intro,.home__intro.t-h64{font-size:min(clamp(26px,7.6vw,48px),calc((100vw - 32px)/13.2))}
 }
