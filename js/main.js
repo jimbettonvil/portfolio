@@ -24,7 +24,7 @@
   $$(".nav__row").forEach(function (row) {
     if (row.querySelector(".nav__social")) return;
     var box = document.createElement("div"); box.className = "nav__social";
-    [["Instagram", "https://www.instagram.com/"], ["LinkedIn", "https://www.linkedin.com/"]].forEach(function (s) {
+    [["Instagram", "https://www.instagram.com/"], ["LinkedIn", "https://www.linkedin.com/"], ["Behance", "https://www.behance.net/jimbettonvil"]].forEach(function (s) {
       var a = document.createElement("a"); a.className = "rolllink"; a.href = s[1];
       a.setAttribute("data-social", s[0]); a.target = "_blank"; a.rel = "noopener";
       a.innerHTML = '<span class="roll"><span class="roll__in" data-t="' + s[0] + '">' + s[0] + '</span></span>';
