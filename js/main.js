@@ -828,3 +828,28 @@
     try { localStorage.setItem(KEY, t); } catch (e) {}
   });
 })();
+
+/* ---------- voortgang in % op projectpagina's (midden onderin) ---------- */
+(function () {
+  if (!document.querySelector(".project .pfoot")) return;
+  var el = document.createElement("div");
+  el.className = "knop pct";
+  el.setAttribute("aria-hidden", "true");
+  el.textContent = "0%";
+  document.body.appendChild(el);
+  var ticking = false;
+  var update = function () {
+    ticking = false;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.round((window.scrollY / max) * 100) : 0;
+    p = Math.max(0, Math.min(100, p));
+    var t = p + "%";
+    if (el.textContent !== t) el.textContent = t;
+  };
+  var onScroll = function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  update();
+})();
