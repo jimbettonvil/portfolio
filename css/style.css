@@ -669,3 +669,4 @@ html[data-theme=dark] .nav__theme .i-sun{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.nav__theme svg{transition:none}}
 html[data-theme=dark] .nav__bar,html[data-theme=dark] .nav__panel{background:rgba(58,58,58,.55)}
 html[data-theme=dark] .nplay{background:rgba(58,58,58,.55)}
+html[data-theme=dark] .project .img{background:transparent}
