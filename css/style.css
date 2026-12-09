@@ -724,3 +724,7 @@ html[data-theme=dark] .themepill:hover{background:rgba(60,60,60,.5)}
   .pfoot .info{left:21rem;bottom:2.35rem}
   .pct{left:64.6%;bottom:2.35rem}
 }
+
+/* korte tekst onderaan: titel op 1 regel, tekst op 1 regel */
+.pfoot .info{width:auto;max-width:none}
+.pfoot .info p{white-space:nowrap}
