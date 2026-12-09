@@ -609,7 +609,8 @@ html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:non
 .nplay__pause svg{position:absolute;left:50%;top:50%;width:.875rem;height:.875rem;margin:-.4375rem 0 0 -.4375rem;fill:none;stroke:#fff;stroke-width:1}
 .nplay__pause path{vector-effect:non-scaling-stroke}
 @media (max-width:899px){.nplay__pause{width:40px;height:40px}.nplay__pause svg{width:14px;height:14px;margin:-7px 0 0 -7px}}
-@media (max-width:899px){.pill--music{left:.75rem!important;top:3.625rem!important}}
+@media (max-width:485px){.pill--music{left:.75rem!important;top:3.625rem!important}}
+@media (min-width:486px) and (max-width:899px){.pill--music{left:372px!important;top:.75rem!important}.nav__row{height:130px}}
 
 html.ld-on::before{content:"";position:fixed;inset:0;z-index:9990;background:#fff;animation:ldsafe 0s 7s forwards}
 @keyframes ldsafe{to{visibility:hidden}}
