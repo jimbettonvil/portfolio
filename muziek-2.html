@@ -33,9 +33,9 @@ html,body{height:100%;overflow:hidden;background:#efe9dd;overscroll-behavior:non
 .wl__bar{margin:2.4vh auto 0;width:min(34vw,420px);height:1px;background:rgba(20,17,13,.25);position:relative}
 .wl__bar i{position:absolute;left:0;top:-1px;height:3px;width:100%;background:#14110d;transform-origin:left;transform:scaleX(0)}
 .wl__m{margin-top:1.4vh;font:700 10px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
-.rv{overflow:hidden}.wl__a.rv{display:block}.rv>span{display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .4s}
-.rv.out>span{transform:translateY(60%);opacity:0}
-@media (prefers-reduced-motion:reduce){.cd__rec{animation:none}.cd__rec,.cd__in,.rv>span{transition:none}}
+.wr{overflow:hidden}.wl__a.wr{display:block}.wr>span{display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .4s}
+.wr.out>span{transform:translateY(60%);opacity:0}
+@media (prefers-reduced-motion:reduce){.cd__rec{animation:none}.cd__rec,.cd__in,.wr>span{transition:none}}
 @media (max-width:899px){.wl__bar{width:60vw}.wl__t{font-size:clamp(28px,9vw,52px);max-width:88vw}}
 </style>
 </head>
@@ -44,8 +44,8 @@ html,body{height:100%;overflow:hidden;background:#efe9dd;overscroll-behavior:non
 <main class="wl" data-wl aria-label="Muziek">
   <div class="wl__stage" data-stage></div>
   <div class="wl__txt">
-    <h1 class="wl__t rv" data-t><span></span></h1>
-    <div class="wl__a rv" data-a><span></span></div>
+    <h1 class="wl__t wr" data-t><span></span></h1>
+    <div class="wl__a wr" data-a><span></span></div>
     <div class="wl__bar"><i data-bar></i></div>
     <div class="wl__m" data-m></div>
   </div>
