@@ -700,7 +700,11 @@ html[data-theme=dark] .themefab:hover{background:rgba(80,80,80,.65)}
 /* voortgang in % (midden onderin, tussen About en Next) */
 .pct{position:fixed;left:50%;bottom:1.875rem;transform:translateX(-50%);z-index:150;min-width:3.25rem;font-variant-numeric:tabular-nums;pointer-events:none}
 @media (max-width:899px){.pct{bottom:max(16px,env(safe-area-inset-bottom))}}
-@media (max-width:599px){.pct{display:none}}
+@media (max-width:599px){.pct{left:100px;transform:none}}
+@media (max-width:379px){.pct{display:none}}
+/* info-tekst in dezelfde rij als de knoppen (zoals Orchard) */
+.pfoot .info{bottom:1.875rem}
+@media (min-width:760px) and (max-width:899px){.pfoot .info{left:108px;right:auto;bottom:max(16px,env(safe-area-inset-bottom))}}
 html[data-theme=dark] .pct{background:#222;color:#f2f2f2}
 /* korte tekst onderaan: maximaal ~34 tekens breed */
 .pfoot .info{max-width:27ch}
