@@ -703,4 +703,4 @@ html[data-theme=dark] .themefab:hover{background:rgba(80,80,80,.65)}
 @media (max-width:599px){.pct{display:none}}
 html[data-theme=dark] .pct{background:#222;color:#f2f2f2}
 /* korte tekst onderaan: maximaal ~34 tekens breed */
-.pfoot .info{max-width:34ch}
+.pfoot .info{max-width:27ch}
