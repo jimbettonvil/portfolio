@@ -63,7 +63,6 @@ html,body{height:100%;overflow:hidden;background:#fff;overscroll-behavior:none}
   <div data-list></div>
   <div class="wb__line" data-line></div>
   <div class="wb__cur" data-cur><span><img alt=""></span></div>
-  <div class="wb__lab wb__i" data-idx></div>
 </main>
 <script src="/js/config.js"></script>
 <script src="/js/main.js"></script>
@@ -82,7 +81,7 @@ function words(el,txt){ el.textContent=""; var c=0; txt.split(" ").forEach(funct
 var ease=function(t){t=clamp(t,0,1);return 1-Math.pow(1-t,4);};
 var touch=window.matchMedia&&window.matchMedia("(hover:none)").matches;
 
-var list=root.querySelector("[data-list]"), line=root.querySelector("[data-line]"), cur=root.querySelector("[data-cur]"), curImg=cur.querySelector("img"), idxE=root.querySelector("[data-idx]");
+var list=root.querySelector("[data-list]"), line=root.querySelector("[data-line]"), cur=root.querySelector("[data-cur]"), curImg=cur.querySelector("img");
 var W=0,H=0,RH=0,pos=0,target=0,last=0,t0=-1,hov=-1,mx=-999,my=-999,cx=0,cy=0,cvx=0,cvy=0,rot=0,shown=-1,curSrc="",drag=false,moved=false,sy0=0,sp0=0,wt=0,started=false,cy0=0;
 var rows=[];
 T.forEach(function(t,i){
@@ -114,7 +113,7 @@ function render(t){
     var c=ad<.5; if(c!==r._c){ r._c=c; r.classList.toggle("is-c",c); }
   }
   var ci=mod(Math.round(base));
-  if(ci!==shown){ shown=ci; idxE.textContent=(ci+1)+" / "+n; if(touch||hov<0) setCur(ci); }
+  if(ci!==shown){ shown=ci; if(touch||hov<0) setCur(ci); }
   // playing line
   var pi=JB.index;
   if(pi>=0){ var pd=wd(pi,base); if(Math.abs(pd)*RH<H*.6){ line.style.display="block"; line.style.top=(cy0+pd*RH+RH*.5-RH*.06).toFixed(1)+"px"; line.style.transform="scaleX("+JB.progress.toFixed(4)+")"; } else line.style.display="none"; } else line.style.display="none";
