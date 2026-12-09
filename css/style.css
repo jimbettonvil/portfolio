@@ -670,3 +670,5 @@ html[data-theme=dark] .nav__theme .i-sun{opacity:1;transform:none}
 html[data-theme=dark] .nav__bar,html[data-theme=dark] .nav__panel{background:rgba(58,58,58,.55)}
 html[data-theme=dark] .nplay{background:rgba(58,58,58,.55)}
 html[data-theme=dark] .project .img{background:transparent}
+.pill--theme{border:0;color:inherit;font-family:inherit;cursor:pointer}
+@media (max-width:899px){.pill--theme{left:6.125rem!important;top:3.625rem!important}}
