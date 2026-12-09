@@ -808,7 +808,7 @@
   var apply = function (t) {
     root.setAttribute("data-theme", t);
     var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute("content", t === "dark" ? "#0d0d0d" : "#ffffff");
+    if (m) m.setAttribute("content", t === "dark" ? "#000000" : "#ffffff");
     btn.setAttribute("aria-pressed", t === "dark" ? "true" : "false");
     btn.setAttribute("aria-label", t === "dark" ? "Schakel naar lichte modus" : "Schakel naar donkere modus");
   };
