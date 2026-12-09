@@ -798,3 +798,34 @@
   var go = function () { if (!fired) { fired = true; start(); } };
   if (document.fonts && document.fonts.load) { document.fonts.load(fam0).then(go, go); setTimeout(go, 1800); } else go();
 })();
+
+/* ---------- donkere modus: knop naast de plus, keuze wordt onthouden ---------- */
+(function () {
+  var root = document.documentElement;
+  var plus = document.querySelector(".nav__plus");
+  if (!plus || !plus.parentNode) return;
+  var KEY = "jb-theme";
+  var apply = function (t) {
+    root.setAttribute("data-theme", t);
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute("content", t === "dark" ? "#0d0d0d" : "#ffffff");
+    btn.setAttribute("aria-pressed", t === "dark" ? "true" : "false");
+    btn.setAttribute("aria-label", t === "dark" ? "Schakel naar lichte modus" : "Schakel naar donkere modus");
+  };
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "nav__theme";
+  btn.innerHTML = '<svg class="i-moon" viewBox="0 0 14 14" aria-hidden="true"><path d="M11.5 8.6A5 5 0 0 1 5.4 2.5a5 5 0 1 0 6.1 6.1z"/></svg><svg class="i-sun" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="2.6"/><path d="M7 1v1.4M7 11.6V13M1 7h1.4M11.6 7H13M2.8 2.8l1 1M10.2 10.2l1 1M2.8 11.2l1-1M10.2 3.8l1-1"/></svg>';
+  var host = plus.parentNode;
+  if (!host.classList.contains("nav__right")) {
+    var w = document.createElement("div"); w.className = "nav__right";
+    host.insertBefore(w, plus); w.appendChild(plus); host = w;
+  }
+  host.insertBefore(btn, plus);
+  apply(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
+  btn.addEventListener("click", function () {
+    var t = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    apply(t);
+    try { localStorage.setItem(KEY, t); } catch (e) {}
+  });
+})();
