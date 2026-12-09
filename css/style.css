@@ -689,5 +689,5 @@ html[data-theme=dark] .themefab:hover{background:rgba(80,80,80,.65)}
 @media (max-width:899px){.themefab{right:12px;bottom:12px;height:40px;border-radius:20px;font-size:14px;padding:0 17px}.themefab--up{bottom:68px}}
 
 /* wisselknop in het menu, rechtsonder in het paneel */
-.nav__theme--menu{position:absolute;right:.75rem;bottom:.75rem;top:auto;left:auto;height:2.5rem}
-@media (max-width:899px){.nav__theme--menu{right:12px;bottom:12px;height:40px}}
+.nav__theme--menu{position:absolute;right:.515rem;bottom:.75rem;top:auto;left:auto;height:2.4631rem}
+@media (max-width:899px){.nav__theme--menu{right:8px;bottom:12px;height:40px}}
