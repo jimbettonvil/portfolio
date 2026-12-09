@@ -560,8 +560,10 @@
     card.classList.toggle("is-on", on);
     play.setAttribute("aria-pressed", on ? "true" : "false");
     play.setAttribute("aria-label", on ? "Pauzeer playlist" : "Speel playlist");
+    emit();
   };
   var go, next;
+  var subs = [], emit = function () { for (var k = 0; k < subs.length; k++) { try { subs[k](); } catch (e) {} } };
   var wire = function () {
     audio.addEventListener("ended", function () { fails = 0; go(idx + 1); save(); });
     audio.addEventListener("error", function () {
@@ -583,6 +585,7 @@
   };
   go = function (i, at, resume) {
     idx = (i + n) % n;
+    emit();
     var t = T[idx];
     tEl.textContent = t[0];
     aEl.textContent = t[1];
@@ -624,5 +627,17 @@
   });
   nextBtn.addEventListener("click", next);
   window.addEventListener("pagehide", save);
+  window.JBPlaylist = {
+    tracks: T.map(function (t) { return { title: t[0], artist: t[1], cover: CV + t[3] }; }),
+    get index() { return idx >= 0 ? idx : (saved ? saved.i : -1); },
+    get playing() { return active; },
+    get started() { return !!audio; },
+    get progress() { return audio && audio.duration ? audio.currentTime / audio.duration : 0; },
+    play: function (i) { go(i); save(); },
+    toggle: function () { play.click(); },
+    preset: function (i) { if (!audio && i >= 0 && i < n) saved = { i: i, t: 0, on: 0 }; },
+    next: next,
+    on: function (f) { subs.push(f); }
+  };
   if (saved && saved.on) go(saved.i, saved.t, true);
 })();
