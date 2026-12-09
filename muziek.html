@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muziek – Jim Bettonvil</title>
+<meta name="description" content="De playlist van Jim Bettonvil als draaiende schijven.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/open-sauce-one-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css">
+<style>
+.mz{--u:1rem;position:absolute;left:0;top:0;width:100%;height:67.5rem;overflow:hidden;user-select:none;-webkit-user-select:none}
+.mz__lbl{position:absolute;left:1.25rem;top:8.5rem;font-size:.875rem;font-weight:500;line-height:1.225rem;letter-spacing:.02em;color:var(--grey)}
+.mz__cnt{position:absolute;right:1.25rem;top:8.5rem;font-size:.875rem;font-weight:500;line-height:1.225rem;letter-spacing:.02em;color:var(--grey)}
+.mz__stage{position:absolute;left:0;top:10rem;width:100%;height:42rem;perspective:calc(var(--u)*110);touch-action:pan-y;cursor:grab}
+.mz__stage.is-drag{cursor:grabbing}
+.disc{position:absolute;left:50%;top:50%;width:calc(var(--u)*30);height:calc(var(--u)*30);margin:calc(var(--u)*-15) 0 0 calc(var(--u)*-15);padding:0;border-radius:50%;transition:transform .9s var(--ease),opacity .6s,filter .6s;will-change:transform,opacity;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.disc__in{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#e3e3e3;-webkit-mask-image:radial-gradient(circle,transparent 0 5.4%,#000 5.7%);mask-image:radial-gradient(circle,transparent 0 5.4%,#000 5.7%);animation:mzspin 7s linear infinite;animation-play-state:paused;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.disc__in img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.disc__ring{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle,transparent 0 5.3%,rgba(246,247,250,.96) 5.6%,rgba(206,211,220,.92) 10.5%,rgba(255,255,255,.0) 10.9%),conic-gradient(from 20deg,rgba(255,255,255,.34),rgba(255,255,255,0) 24%,rgba(255,255,255,.22) 50%,rgba(255,255,255,0) 76%,rgba(255,255,255,.34));box-shadow:0 0 0 1px rgba(0,0,0,.07),0 calc(var(--u)*2.2) calc(var(--u)*3.4) rgba(0,0,0,.2)}
+.disc.is-cur .disc__ring{box-shadow:0 0 0 1px rgba(0,0,0,.1),0 calc(var(--u)*3) calc(var(--u)*4.4) rgba(0,0,0,.26)}
+.mz.is-on .disc.is-cur .disc__in{animation-play-state:running}
+@keyframes mzspin{to{transform:rotate(360deg)}}
+.mz__info{position:absolute;left:0;width:100%;top:54.5rem;text-align:center;pointer-events:none}
+.mz__t{font-family:var(--sauce);font-weight:600;font-size:2rem;line-height:1.15;letter-spacing:-.02em;padding:0 2rem}
+.mz__a{margin-top:.5rem;font-size:.875rem;font-weight:500;line-height:1.225rem;letter-spacing:.02em;color:var(--grey)}
+.mz__bar{display:block;position:relative;width:19rem;height:1px;background:#d9d9d9;margin:1.25rem auto 0;overflow:hidden}
+.mz__bar u{position:absolute;inset:0;background:#000;transform-origin:0 50%;transform:scaleX(0);text-decoration:none}
+.mz__ctl{position:absolute;left:0;width:100%;top:62rem;display:flex;justify-content:center;gap:2.5rem;font-size:.875rem;font-weight:500;letter-spacing:.02em}
+.mz__ctl button{color:var(--grey);transition:color .3s}
+.mz__ctl button:hover{color:#000}
+@media (prefers-reduced-motion:reduce){.disc,.disc__in{transition:none;animation:none}}
+@media (max-width:899px){
+  .mz{--u:calc(100vw / 50);position:relative;height:auto;padding:104px 0 56px}
+  .mz__lbl,.mz__cnt,.mz__stage,.mz__info,.mz__ctl{position:relative;left:auto;right:auto;top:auto}
+  .mz__lbl{padding:0 16px;display:block;font-size:14px}
+  .mz__cnt{position:absolute;right:16px;top:104px;font-size:14px}
+  .mz__stage{height:calc(var(--u)*34);margin-top:8px}
+  .mz__info{margin-top:8px}
+  .mz__t{font-size:26px}
+  .mz__a{font-size:14px}
+  .mz__bar{width:min(60vw,260px);margin-top:16px}
+  .mz__ctl{margin-top:24px;font-size:14px;gap:36px}
+}
+</style>
+</head>
+<body class="">
+<header class="nav" data-nav><div class="nav__bar"><a class="nav__brand" href="/">JimBettonvil®</a><button class="nav__plus" type="button" aria-label="Menu openen of sluiten" aria-expanded="false"><span></span><span></span></button></div><div class="nav__panel"><div class="nav__inner"><div class="nav__row"><a class="pill" href="/works" style="left:0.75rem;width:4.875rem"><span class="roll"><span class="roll__in" data-t="Works">Works</span></span></a><a class="pill" href="/contact" style="left:6rem;width:5.5rem"><span class="roll"><span class="roll__in" data-t="Contact">Contact</span></span></a><a class="pill" href="/archive" style="left:11.875rem;width:5.375rem"><span class="roll"><span class="roll__in" data-t="Archive">Archive</span></span></a><a class="pill" href="/about" style="left:17.625rem;width:4.75rem"><span class="roll"><span class="roll__in" data-t="About">About</span></span></a><p class="nav__copy">2026 JimBettonvil®</p></div></div></div></header>
+<main class="page" style="--H:2160">
+<section class="mz" data-mz aria-label="Muziek">
+  <p class="mz__lbl">Playlist</p>
+  <p class="mz__cnt" data-cnt></p>
+  <div class="mz__stage" data-stage></div>
+  <div class="mz__info"><p class="mz__t" data-t></p><p class="mz__a" data-a></p><i class="mz__bar"><u data-bar></u></i></div>
+  <div class="mz__ctl"><button type="button" data-prev>← Vorige</button><button type="button" data-nxt>Volgende →</button></div>
+</section>
+<footer class="footer" style="top:67.5rem">
+  <a class="abs footer__logo" href="/" style="--l:20;--t:52">Jim<br>Bettonvil®</a>
+  <p class="abs footer__lbl" style="--l:20;--t:316">Navigatie</p>
+  <a class="abs rolllink" href="/" style="--l:20;--t:353.5" data-fimg="0"><span class="roll"><span class="roll__in" data-t="Home">Home</span></span></a><a class="abs rolllink" href="/works" style="--l:20;--t:377.5" data-fimg="1"><span class="roll"><span class="roll__in" data-t="Works">Works</span></span></a>
+  <a class="abs rolllink" href="/contact" style="--l:263;--t:353.5" data-fimg="2"><span class="roll"><span class="roll__in" data-t="Contact">Contact</span></span></a><a class="abs rolllink" href="/archive" style="--l:263;--t:377.5" data-fimg="3"><span class="roll"><span class="roll__in" data-t="Archive">Archive</span></span></a><a class="abs rolllink" href="/about" style="--l:263;--t:401.5" data-fimg="4"><span class="roll"><span class="roll__in" data-t="About">About</span></span></a>
+  <p class="abs footer__lbl" style="--l:970;--t:316">Contact</p>
+  <a class="abs rolllink" href="mailto:jouw-email@voorbeeld.nl" style="--l:970;--t:353.5"><span class="roll"><span class="roll__in" data-t="jouw-email@voorbeeld.nl">jouw-email@voorbeeld.nl</span></span></a>
+  <p class="abs footer__lbl" style="--l:1603;--t:316">Locatie</p>
+  <p class="abs" style="--l:1603;--t:355">Gelderland, Nederland</p>
+  <div class="footer__pics"><div style="left:1.25rem"><img src="/about-footer-1.jpg" alt="" loading="lazy" decoding="async"></div><div style="left:24.75rem"><img src="/about-5.webp" alt="" loading="lazy" decoding="async"></div><div style="left:48.25rem"><img src="/about-footer-3.jpg" alt="" loading="lazy" decoding="async"></div><div style="left:71.75rem"><img src="/about-footer-4.jpg" alt="" loading="lazy" decoding="async"></div><div style="left:95.25rem"><img src="/about-3.webp" alt="" loading="lazy" decoding="async"></div></div>
+  <p class="abs footer__lbl" style="--l:20;--t:1041">2026 JimBettonvil®</p>
+  <div class="abs footer__socials" style="left:105.5rem;top:64.9688rem;display:flex;gap:1.125rem">
+    <a class="rolllink" href="https://www.instagram.com/" data-social="Instagram" target="_blank" rel="noopener"><span class="roll"><span class="roll__in" data-t="Instagram">Instagram</span></span></a><a class="rolllink" href="https://www.linkedin.com/" data-social="LinkedIn" target="_blank" rel="noopener"><span class="roll"><span class="roll__in" data-t="LinkedIn">LinkedIn</span></span></a><a class="rolllink" href="https://www.behance.net/" data-social="Behance" target="_blank" rel="noopener"><span class="roll"><span class="roll__in" data-t="Behance">Behance</span></span></a>
+  </div>
+</footer>
+</main>
+<script src="/js/config.js"></script>
+<script src="/js/main.js"></script>
+<script>
+(function(){
+  var JB=window.JBPlaylist, root=document.querySelector("[data-mz]");
+  if(!JB||!root) return;
+  var stage=root.querySelector("[data-stage]"), tEl=root.querySelector("[data-t]"), aEl=root.querySelector("[data-a]"), cnt=root.querySelector("[data-cnt]"), bar=root.querySelector("[data-bar]");
+  var T=JB.tracks, n=T.length, discs=[], cur=0, timer=0, raf=0, suppress=0;
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+  var start=JB.index; if(start<0){ start=Math.floor(Math.random()*n); JB.preset(start); }
+  cur=start;
+  T.forEach(function(t,i){
+    var b=document.createElement("button");
+    b.type="button"; b.className="disc"; b.setAttribute("aria-label",t.title+" – "+t.artist);
+    b.innerHTML='<span class="disc__in"><img alt="" decoding="async" draggable="false"></span><i class="disc__ring"></i>';
+    b.addEventListener("click",function(){
+      if(suppress) return;
+      if(i===cur){ if(JB.index===i&&JB.started) JB.toggle(); else JB.play(i); }
+      else select(i,true);
+    });
+    stage.appendChild(b); discs.push(b);
+  });
+  function off(i){ var d=((i-cur)%n+n)%n; return d>n/2? d-n : d; }
+  function layout(){
+    discs.forEach(function(el,i){
+      var d=off(i), a=Math.abs(d), show=a<=3;
+      if(show){ var im=el.firstChild.firstChild; if(!im.getAttribute("src")) im.src=T[i].cover; }
+      var tilt=d===0?40:54;
+      el.style.transform="translate3d(calc(var(--u)*"+(d*25)+"),calc(var(--u)*"+(a*1.4)+"),calc(var(--u)*"+(-a*16)+")) rotateX("+tilt+"deg) rotateZ("+(d*-5)+"deg)";
+      el.style.opacity=show?(a===3?.0:1):0;
+      el.style.pointerEvents=show&&a<3?"auto":"none";
+      el.style.zIndex=String(10-a);
+      el.classList.toggle("is-cur",d===0);
+      el.tabIndex=d===0?0:-1;
+    });
+    tEl.textContent=T[cur].title; aEl.textContent=T[cur].artist; cnt.textContent=(cur+1)+" / "+n;
+  }
+  function select(i,fromUser){
+    cur=((i%n)+n)%n; layout();
+    if(fromUser){
+      clearTimeout(timer);
+      if(JB.playing){ timer=setTimeout(function(){ if(JB.index!==cur) JB.play(cur); },450); }
+      else JB.preset(cur);
+    }
+  }
+  function sync(){
+    root.classList.toggle("is-on",JB.playing);
+    if(JB.index>=0&&JB.index!==cur&&!timer){ cur=JB.index; layout(); }
+    if(JB.playing) tick();
+  }
+  function tick(){
+    cancelAnimationFrame(raf);
+    bar.style.transform="scaleX("+JB.progress+")";
+    if(JB.playing) raf=requestAnimationFrame(tick);
+  }
+  JB.on(function(){ if(JB.index===cur) clearTimeout(timer),timer=0; sync(); });
+  /* slepen, scrollen, toetsen, knoppen */
+  var sx=0,sy=0,down=false,moved=false;
+  stage.addEventListener("pointerdown",function(e){ down=true;moved=false;sx=e.clientX;sy=e.clientY; });
+  window.addEventListener("pointermove",function(e){ if(down&&Math.abs(e.clientX-sx)>8){ moved=true; stage.classList.add("is-drag"); } });
+  window.addEventListener("pointerup",function(e){
+    if(!down) return; down=false; stage.classList.remove("is-drag");
+    var dx=e.clientX-sx;
+    if(moved&&Math.abs(dx)>40&&Math.abs(dx)>Math.abs(e.clientY-sy)){
+      var unit=stage.getBoundingClientRect().width/ (window.innerWidth<900?2.2:4.6);
+      var steps=Math.max(1,Math.min(5,Math.round(Math.abs(dx)/unit)));
+      select(cur+(dx<0?steps:-steps),true);
+      suppress=1; setTimeout(function(){suppress=0;},60);
+    } else if(moved){ suppress=1; setTimeout(function(){suppress=0;},60); }
+  });
+  var wl=0;
+  stage.addEventListener("wheel",function(e){
+    var d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:0;
+    if(!d) return; e.preventDefault();
+    var now=Date.now(); if(now-wl<350) return; wl=now;
+    select(cur+(d>0?1:-1),true);
+  },{passive:false});
+  window.addEventListener("keydown",function(e){
+    if(e.key==="ArrowRight") select(cur+1,true);
+    else if(e.key==="ArrowLeft") select(cur-1,true);
+  });
+  root.querySelector("[data-prev]").addEventListener("click",function(){ select(cur-1,true); });
+  root.querySelector("[data-nxt]").addEventListener("click",function(){ select(cur+1,true); });
+  layout(); sync();
+})();
+</script>
+</body>
+</html>
