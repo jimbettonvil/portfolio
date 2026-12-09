@@ -678,3 +678,5 @@ html[data-theme=dark] .project .img{background:transparent}
 .themefab--up{bottom:5.5rem}
 .footer{z-index:2}
 @media (max-width:899px){.themefab{right:16px;bottom:16px}.themefab--up{bottom:72px}}
+.themefab{-webkit-backdrop-filter:blur(.5rem) saturate(1.4);backdrop-filter:blur(.5rem) saturate(1.4);background:rgba(0,0,0,.34)}
+html[data-theme=dark] .themefab{background:rgba(58,58,58,.55)}
