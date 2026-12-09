@@ -630,9 +630,9 @@ html.ld-on::before{content:"";position:fixed;inset:0;z-index:9990;background:#ff
 
 /* ---------- donkere modus ---------- */
 html[data-theme=dark]{color-scheme:dark;--grey:#9a9a9a}
-html[data-theme=dark] body{background:#0d0d0d;color:#f2f2f2}
+html[data-theme=dark] body{background:#000;color:#f2f2f2}
 html[data-theme=dark] .img{background:#1b1b1b}
-html[data-theme=dark] .works__grid .work .img{background:#0d0d0d}
+html[data-theme=dark] .works__grid .work .img{background:#000}
 html[data-theme=dark] .work__plus i{background:#fff}
 html[data-theme=dark] .knop{background:#222;color:#f2f2f2}
 html[data-theme=dark] .knop:hover{background:#2d2d2d}
@@ -640,19 +640,19 @@ html[data-theme=dark] .knop--chip{background:#1b1b1b}
 html[data-theme=dark] .works__filters button{color:#f2f2f2}
 html[data-theme=dark] .works__filters button.on{color:var(--grey)}
 html[data-theme=dark] .about__giant{color:#161616}
-html[data-theme=dark] body.page-archive{background:#0d0d0d}
+html[data-theme=dark] body.page-archive{background:#000}
 html[data-theme=dark] .archive__hint{color:#6a6a6a}
 html[data-theme=dark] .ankers a,html[data-theme=dark] .ankers span{color:#4a4a4a}
 html[data-theme=dark] .ankers a.on,html[data-theme=dark] .ankers a:hover{color:#f2f2f2}
 html[data-theme=dark] .werk__steps button.on,html[data-theme=dark] .werk__steps button:hover,html[data-theme=dark] .werk__steps button:hover::after,html[data-theme=dark] .werk__steps button.on::after{color:#f2f2f2}
 html[data-theme=dark] .werk__steps button.on,html[data-theme=dark] .werk__steps button:hover{border-bottom-color:#ccc}
-html[data-theme=dark] .project{background:#0d0d0d}
-html[data-theme=dark] .loader{background:#0d0d0d}
+html[data-theme=dark] .project{background:#000}
+html[data-theme=dark] .loader{background:#000}
 html[data-theme=dark].ld-on::before{background:#000}
 html[data-theme=dark] .ld{filter:invert(1)}
 html[data-theme=dark] .footer{background:#000}
-html[data-theme=dark]{background:#0d0d0d}
-html[data-theme=dark] .wb{background:#0d0d0d;color:#f2f2f2}
+html[data-theme=dark]{background:#000}
+html[data-theme=dark] .wb{background:#000;color:#f2f2f2}
 html[data-theme=dark] .rw{color:#f2f2f2}
 html[data-theme=dark] .wb__line{background:#fff}
 html[data-theme=dark] .wb__cur>span{background:#1b1b1b}
