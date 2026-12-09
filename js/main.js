@@ -802,10 +802,12 @@
 /* ---------- donkere modus: knop naast de plus, keuze wordt onthouden ---------- */
 (function () {
   var root = document.documentElement;
+  var host = document.querySelector(".nav__social");
+  if (!host) return;
   var KEY = "jb-theme";
   var btn = document.createElement("button");
   btn.type = "button";
-  btn.className = "themepill" + (document.querySelector(".project .pfoot") ? " themepill--up" : "");
+  btn.className = "rolllink themelink";
   btn.innerHTML = '<span class="roll"><span class="roll__in"></span></span>';
   var lab = btn.querySelector(".roll__in");
   var apply = function (t) {
@@ -818,7 +820,7 @@
     btn.setAttribute("aria-pressed", t === "dark" ? "true" : "false");
     btn.setAttribute("aria-label", t === "dark" ? "Schakel naar lichte modus" : "Schakel naar donkere modus");
   };
-  document.body.appendChild(btn);
+  host.appendChild(btn);
   apply(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
   btn.addEventListener("click", function () {
     var t = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
