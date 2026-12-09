@@ -672,3 +672,9 @@ html[data-theme=dark] .nplay{background:rgba(58,58,58,.55)}
 html[data-theme=dark] .project .img{background:transparent}
 .pill--theme{border:0;color:inherit;font-family:inherit;cursor:pointer}
 @media (max-width:899px){.pill--theme{left:6.125rem!important;top:3.625rem!important}}
+
+/* wisselknop: vast rechtsonder, onder de footer */
+.themefab{position:fixed;right:2rem;bottom:1.875rem;left:auto;top:auto;z-index:1}
+.themefab--up{bottom:5.5rem}
+.footer{z-index:2}
+@media (max-width:899px){.themefab{right:16px;bottom:16px}.themefab--up{bottom:72px}}
