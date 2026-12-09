@@ -18,23 +18,23 @@ html,body{height:100%;overflow:hidden;background:#fff;overscroll-behavior:none}
 .nplay{display:none!important}
 
 .wb{position:fixed;inset:0;height:100vh;height:100dvh;overflow:hidden;background:#fff;color:#000;font-family:var(--inter);user-select:none;-webkit-user-select:none;touch-action:none;cursor:default}
-.rw{position:absolute;left:0;top:0;width:100%;display:none;will-change:transform,color;color:#d4d4d4;cursor:pointer}
-.rw__n{position:absolute;left:2.5rem;top:50%;margin-top:-.7em;font-size:max(.875rem,11px);font-weight:500;letter-spacing:.02em;color:#000;opacity:.5;transition:opacity .5s ease}
+.rw{position:absolute;left:0;top:0;width:100%;display:none;will-change:transform,color;color:#2b2b2b;cursor:pointer;z-index:2;mix-blend-mode:difference}
+.rw__n{position:absolute;left:2.5rem;top:50%;margin-top:-.7em;font-size:max(.875rem,11px);font-weight:500;letter-spacing:.02em;color:#fff;opacity:.5;transition:opacity .5s ease}
 .rw__t{position:absolute;left:9vw;top:0;bottom:0;display:flex;align-items:center;font-family:var(--sauce);font-weight:600;letter-spacing:-.065em;line-height:1;white-space:nowrap}
 .rw__t .ch{display:inline-block;transition:transform .6s cubic-bezier(.2,.8,.2,1) calc(var(--i)*14ms)}
 .rw.is-h .rw__t .ch{transform:translateY(-.13em)}
-.rw__a{position:absolute;right:2.5rem;top:50%;margin-top:-.7em;font-size:max(.875rem,11px);font-weight:500;letter-spacing:.02em;color:#000;opacity:.5;text-align:right;max-width:24vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rw__a{position:absolute;right:2.5rem;top:50%;margin-top:-.7em;font-size:max(.875rem,11px);font-weight:500;letter-spacing:.02em;color:#fff;opacity:.5;text-align:right;max-width:24vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rw.is-c .rw__n,.rw.is-c .rw__a{opacity:1}
 .rw__eq{position:absolute;left:2.5rem;top:50%;margin-top:.9em;display:flex;gap:2px;height:.9rem;align-items:flex-end;opacity:0;transition:opacity .4s}
-.rw__eq i{display:block;width:3px;height:100%;background:#000;transform-origin:50% 100%;transform:scaleY(.25)}
+.rw__eq i{display:block;width:3px;height:100%;background:#fff;transform-origin:50% 100%;transform:scaleY(.25)}
 .rw.is-p .rw__eq{opacity:1}
 .wb.is-on .rw.is-p .rw__eq i{animation:wbeq .9s ease-in-out infinite}
 .wb.is-on .rw.is-p .rw__eq i:nth-child(2){animation-delay:-.3s}.wb.is-on .rw.is-p .rw__eq i:nth-child(3){animation-delay:-.6s}
 @keyframes wbeq{0%,100%{transform:scaleY(.2)}50%{transform:scaleY(1)}}
-.wb__line{position:absolute;left:9vw;right:2.5rem;height:2px;z-index:2;pointer-events:none;background:#000;transform-origin:0 50%;transform:scaleX(0);display:none;will-change:transform}
-.wb__cur{position:absolute;left:0;top:0;z-index:6;pointer-events:none;width:22vw;height:22vw;will-change:transform;opacity:0;transition:opacity .35s ease}
+.wb__line{position:absolute;left:9vw;right:2.5rem;height:2px;z-index:3;pointer-events:none;background:#000;transform-origin:0 50%;transform:scaleX(0);display:none;will-change:transform}
+.wb__cur{position:absolute;left:0;top:0;z-index:1;pointer-events:none;width:26vw;height:26vw;will-change:transform;opacity:0;transition:opacity .35s ease}
 .wb__cur.on{opacity:1}
-.wb__cur>span{display:block;width:100%;height:100%;overflow:hidden;transform:scale(.4) rotate(-8deg);transition:transform .8s cubic-bezier(.2,.8,.2,1);box-shadow:0 2rem 5rem rgba(0,0,0,.25);background:#eee}
+.wb__cur>span{display:block;width:100%;height:100%;overflow:hidden;transform:scale(.4) rotate(-8deg);transition:transform .8s cubic-bezier(.2,.8,.2,1);background:#eee}
 .wb__cur.on>span{transform:none}
 .wb__cur img{width:100%;height:100%;object-fit:cover;display:block}
 .wb__cur img.sw{animation:wbwipe .8s cubic-bezier(.2,.8,.2,1)}
@@ -101,7 +101,7 @@ function geo(){
   W=innerWidth;H=innerHeight; var mob=W/H<.9; RH=mob?W*.2:Math.min(W*.095,H*.2); cy0=H*(mob?.5:.47);
   rows.forEach(function(r){ var up=r._up?.66:.54; var fs=Math.min(RH*.96,(W*(mob?.88:.8))/(Math.max(r._len,3)*up)); r.style.height=RH+"px"; r.querySelector(".rw__t").style.fontSize=fs+"px"; });
 }
-function colorFor(k){ var v=Math.round(212*(1-Math.pow(k,1.4))); return "rgb("+v+","+v+","+v+")"; }
+function colorFor(k){ var v=Math.round(255-212*(1-Math.pow(k,1.4))); return "rgb("+v+","+v+","+v+")"; }
 function render(t){
   var base=pos; var vel=clamp((target-pos)*-3.2,-9,9);
   var el=started?(t-t0):0;
