@@ -802,28 +802,19 @@
 /* ---------- donkere modus: knop naast de plus, keuze wordt onthouden ---------- */
 (function () {
   var root = document.documentElement;
-  var music = document.querySelector(".nav__row .pill--music");
-  if (!music || !music.parentNode) return;
   var KEY = "jb-theme";
   var btn = document.createElement("button");
   btn.type = "button";
-  btn.className = "pill pill--theme";
-  btn.style.left = "28.5rem";
-  btn.style.top = "0.75rem";
-  btn.style.width = "4.5rem";
-  btn.innerHTML = '<span class="roll"><span class="roll__in"></span></span>';
-  var lab = btn.querySelector(".roll__in");
+  btn.className = "nav__theme themefab" + (document.querySelector(".pfoot") ? " themefab--up" : "");
+  btn.innerHTML = '<svg class="i-moon" viewBox="0 0 14 14" aria-hidden="true"><path d="M11.5 8.6A5 5 0 0 1 5.4 2.5a5 5 0 1 0 6.1 6.1z"/></svg><svg class="i-sun" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="2.6"/><path d="M7 1v1.4M7 11.6V13M1 7h1.4M11.6 7H13M2.8 2.8l1 1M10.2 10.2l1 1M2.8 11.2l1-1M10.2 3.8l1-1"/></svg>';
   var apply = function (t) {
     root.setAttribute("data-theme", t);
     var m = document.querySelector('meta[name="theme-color"]');
     if (m) m.setAttribute("content", t === "dark" ? "#000000" : "#ffffff");
-    var txt = t === "dark" ? "Light" : "Dark";
-    lab.textContent = txt;
-    lab.setAttribute("data-t", txt);
     btn.setAttribute("aria-pressed", t === "dark" ? "true" : "false");
     btn.setAttribute("aria-label", t === "dark" ? "Schakel naar lichte modus" : "Schakel naar donkere modus");
   };
-  music.parentNode.insertBefore(btn, music.nextSibling);
+  document.body.appendChild(btn);
   apply(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
   btn.addEventListener("click", function () {
     var t = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
