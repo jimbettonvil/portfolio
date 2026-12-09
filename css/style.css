@@ -716,3 +716,11 @@ html[data-theme=dark] .themepill{background:rgba(0,0,0,.25);color:#fff}
 html[data-theme=dark] .themepill:hover{background:rgba(60,60,60,.5)}
 .themepill--up{bottom:84px}
 @media (max-width:899px){.themepill{right:16px;bottom:16px}.themepill--up{bottom:72px}}
+
+/* onderste rij projectpagina's: plaatsing zoals Orchard op 1920x1080 */
+@media (min-width:900px){
+  .pfoot .knop.left{left:1.25rem;bottom:2.35rem}
+  .pfoot .knop.right{right:1.25rem;bottom:2.35rem}
+  .pfoot .info{left:21rem;bottom:2.35rem}
+  .pct{left:64.6%;bottom:2.35rem}
+}
