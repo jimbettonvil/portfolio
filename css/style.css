@@ -696,3 +696,11 @@ html[data-theme=dark] .themefab:hover{background:rgba(80,80,80,.65)}
 /* wisselen licht/donker: tekstlink bij de sociale links in het menu */
 .themelink{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
 .nav__social{flex-wrap:wrap}
+
+/* voortgang in % (midden onderin, tussen About en Next) */
+.pct{position:fixed;left:50%;bottom:1.875rem;transform:translateX(-50%);z-index:150;min-width:3.25rem;font-variant-numeric:tabular-nums;pointer-events:none}
+@media (max-width:899px){.pct{bottom:max(16px,env(safe-area-inset-bottom))}}
+@media (max-width:599px){.pct{display:none}}
+html[data-theme=dark] .pct{background:#222;color:#f2f2f2}
+/* korte tekst onderaan: maximaal ~34 tekens breed */
+.pfoot .info{max-width:34ch}
