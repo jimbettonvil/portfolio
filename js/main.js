@@ -227,7 +227,7 @@
     its[0].classList.add("on");
     setInterval(function () {
       its[hi].classList.remove("on"); hi = (hi + 1) % its.length; its[hi].classList.add("on");
-    }, 2600);
+    }, 1500);
   }
 
   var werk = $("[data-werk]");
