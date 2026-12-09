@@ -615,3 +615,12 @@ html.ld-on::before{content:"";position:fixed;inset:0;z-index:9990;background:#ff
 @keyframes ldsafe{to{visibility:hidden}}
 .ld{position:fixed;inset:0;z-index:9999;pointer-events:all}
 .ld svg{display:block;width:100%;height:100%}
+
+/* works: hover zoals Orchard (beeld schuift omhoog, plusje draait in beeld) */
+.works__grid .work .img{background:#fff}
+.works__grid .work .img>img{z-index:1;transition:transform .6s cubic-bezier(.33,1,.68,1)}
+.work__plus{position:absolute;z-index:0;left:50%;bottom:0;width:8.3333rem;height:8.3333rem;margin-left:-4.1667rem;transform:rotate(90deg);transition:transform .6s cubic-bezier(.33,1,.68,1);pointer-events:none}
+.work__plus i{position:absolute;background:#000}
+.work__plus i:first-child{left:50%;top:0;width:1px;height:100%;margin-left:-.5px}
+.work__plus i:last-child{top:50%;left:0;height:1px;width:100%;margin-top:-.5px}
+@media (hover:hover){.works__grid .work:hover .img>img{transform:translateY(-10rem)}.works__grid .work:hover .work__plus{transform:rotate(360deg)}}
