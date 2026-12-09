@@ -728,3 +728,7 @@ html[data-theme=dark] .themepill:hover{background:rgba(60,60,60,.5)}
 /* korte tekst onderaan: titel op 1 regel, tekst op 1 regel */
 .pfoot .info{width:auto;max-width:none}
 .pfoot .info p{white-space:nowrap}
+
+/* op kleinere schermen mag de tekst afbreken zodat hij niet over de knoppen loopt */
+@media (max-width:899px){.pfoot .info p{white-space:normal}}
+@media (min-width:760px) and (max-width:899px){.pfoot .info{max-width:calc(50vw - 148px)}}
