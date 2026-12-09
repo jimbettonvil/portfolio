@@ -651,3 +651,147 @@
   };
   if (saved && saved.on) go(saved.i, saved.t, true);
 })();
+
+/* ---------- laadscherm homepage: naam + golfje, zoom door de o ---------- */
+(function () {
+  var root = document.documentElement;
+  if (!root.classList.contains("ld-on")) return;
+  var NS = "http://www.w3.org/2000/svg", TXT = "JimBettonvil®", B = 60000;
+  var host = null;
+  var finish = function () {
+    try { sessionStorage.setItem("jb-ld", "1"); } catch (e) {}
+    if (host && host.parentNode) host.parentNode.removeChild(host);
+    root.classList.remove("ld-on", "ld-run");
+    document.body.classList.remove("no-scroll");
+  };
+  var el = function (n, a, p) {
+    var e = document.createElementNS(NS, n);
+    for (var k in a) e.setAttribute(k, a[k]);
+    if (p) p.appendChild(e);
+    return e;
+  };
+  /* binnenkant van de o meten met het echte lettertype (canvas + flood fill) */
+  var counter = function (fam) {
+    var S = 400, c = document.createElement("canvas"); c.width = c.height = S * 2;
+    var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, S * 2, S * 2);
+    x.fillStyle = "#000"; x.font = "600 " + S + "px " + fam; x.textBaseline = "alphabetic";
+    var ox = S * .5, oy = S * 1.3; x.fillText("o", ox, oy);
+    var m = x.measureText("o");
+    var sx = Math.round(ox + (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2);
+    var sy = Math.round(oy - (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
+    var w = S * 2, d = x.getImageData(0, 0, w, w).data;
+    if (d[(sy * w + sx) * 4] < 128) return null;
+    var seen = new Uint8Array(w * w), st = [sx, sy], x0 = sx, x1 = sx, y0 = sy, y1 = sy;
+    seen[sy * w + sx] = 1;
+    while (st.length) {
+      var py = st.pop(), px = st.pop();
+      if (px < x0) x0 = px; if (px > x1) x1 = px; if (py < y0) y0 = py; if (py > y1) y1 = py;
+      var nb = [px + 1, py, px - 1, py, px, py + 1, px, py - 1];
+      for (var k = 0; k < 8; k += 2) {
+        var nx = nb[k], ny = nb[k + 1];
+        if (nx < 0 || ny < 0 || nx >= w || ny >= w) return null;
+        var i = ny * w + nx;
+        if (!seen[i] && d[i * 4] > 128) { seen[i] = 1; st.push(nx, ny); }
+      }
+    }
+    var mx = (x0 + x1) / 2, my = (y0 + y1) / 2, pts = [], N = 180;
+    for (var q = 0; q < N; q++) {
+      var th = q / N * Math.PI * 2, cs = Math.cos(th), sn = Math.sin(th), r = 0;
+      while (r < S) {
+        var qx = Math.round(mx + (r + .5) * cs), qy = Math.round(my + (r + .5) * sn);
+        if (!seen[qy * w + qx]) break;
+        r += .5;
+      }
+      pts.push([(mx + r * cs - ox) / S, (my + r * sn - oy) / S]);
+    }
+    return { cx: (mx - ox) / S, cy: (my - oy) / S, rx: (x1 - x0 + 1) / 2 / S, ry: (y1 - y0 + 1) / 2 / S, pts: pts };
+  };
+  var build = function () {
+    var W = innerWidth, H = innerHeight;
+    var brand = document.querySelector(".nav__brand");
+    var fam = brand ? getComputedStyle(brand).fontFamily : "Inter, sans-serif";
+    host = document.createElement("div"); host.className = "ld"; host.setAttribute("aria-hidden", "true");
+    var svg = el("svg", { width: W, height: H, viewBox: "0 0 " + W + " " + H });
+    host.appendChild(svg);
+    var defs = el("defs", {}, svg);
+    var mask = el("mask", { id: "ld-m", maskUnits: "userSpaceOnUse", x: -B, y: -B, width: 2 * B, height: 2 * B }, defs);
+    el("rect", { x: -B, y: -B, width: 2 * B, height: 2 * B, fill: "#fff" }, mask);
+    var hole = el("path", { fill: "#000" }, mask);
+    var clip = el("clipPath", { id: "ld-c", clipPathUnits: "userSpaceOnUse" }, defs);
+    var cr = el("rect", { x: -B, width: 2 * B }, clip);
+    var view = el("g", { mask: "url(#ld-m)" }, svg);
+    el("rect", { x: -B, y: -B, width: 2 * B, height: 2 * B, fill: "#fff" }, view);
+    var tg = el("g", { "clip-path": "url(#ld-c)" }, view);
+    var wave = el("path", { fill: "none", stroke: "#fff", "stroke-linecap": "round" }, view);
+    wave.style.mixBlendMode = "difference";
+    document.body.appendChild(host);
+
+    var css = "font-family:" + fam + ";font-weight:600;letter-spacing:-.03em;";
+    var ref = el("text", { x: 0, y: 0 }, svg);
+    ref.style.cssText = css + "font-size:100px;visibility:hidden";
+    ref.textContent = TXT;
+    var len = ref.getComputedTextLength();
+    var mob = W / H < .9, tw = W * (mob ? .88 : .8);
+    var fs = Math.min(100 * tw / len, H * .5);
+    ref.style.fontSize = fs + "px";
+    var total = ref.getComputedTextLength(), x0 = (W - total) / 2, base = H / 2 + fs * .35;
+    var xs = [], i;
+    for (i = 0; i < TXT.length; i++) xs.push(ref.getStartPositionOfChar(i).x);
+    svg.removeChild(ref);
+    cr.setAttribute("y", base - fs * 1.1); cr.setAttribute("height", fs * 1.13);
+
+    var chars = [];
+    for (i = 0; i < TXT.length; i++) {
+      var t = el("text", { x: x0 + xs[i], y: base, fill: "#000" }, tg);
+      t.style.cssText = css + "font-size:" + fs + "px";
+      t.textContent = TXT.charAt(i);
+      chars.push(t);
+    }
+    var O = TXT.indexOf("o"), ct = counter(fam) || { cx: .29, cy: -.27, rx: .2, ry: .24 };
+    var hx = x0 + xs[O] + ct.cx * fs, hy = base + ct.cy * fs, hrx = ct.rx * fs * 1.015, hry = ct.ry * fs * 1.015;
+    var ox0 = x0 + xs[O], hd = "";
+    if (ct.pts) {
+      ct.pts.forEach(function (p, k) {
+        var px = hx + (ox0 + p[0] * fs - hx) * 1.015, py = hy + (base + p[1] * fs - hy) * 1.015;
+        hd += (k ? "L" : "M") + px.toFixed(2) + " " + py.toFixed(2);
+      });
+      hd += "Z";
+    } else {
+      hd = "M" + (hx - hrx) + " " + hy + "a" + hrx + " " + hry + " 0 1 0 " + 2 * hrx + " 0a" + hrx + " " + hry + " 0 1 0 " + -2 * hrx + " 0Z";
+    }
+    hole.setAttribute("d", hd);
+
+    /* golfje uit het logo: q h/2 -2a h 0 t h 0 ... */
+    var L = tw / 3, h = L / 2, a = .27 * L, yc = base - fs * .3, sx = x0 - 2 * L;
+    var nh = Math.ceil((total + 4 * L) / h) + 2, dd = "M" + sx + " " + yc + " q" + h / 2 + " " + (-2 * a) + " " + h + " 0";
+    for (i = 1; i < nh; i++) dd += " t" + h + " 0";
+    wave.setAttribute("d", dd); wave.setAttribute("stroke-width", .22 * L);
+    var wl = wave.getTotalLength();
+    wave.style.strokeDasharray = wl + " " + wl;
+
+    var ease = "cubic-bezier(.2,.8,.2,1)", T = 1000, anims = [];
+    chars.forEach(function (c, k) {
+      anims.push(c.animate([{ transform: "translateY(" + fs * 1.08 + "px)" }, { transform: "translateY(0px)" }], { duration: 900, delay: 120 + k * 55, easing: ease, fill: "both" }));
+    });
+    wave.animate([{ strokeDashoffset: wl }, { strokeDashoffset: 0 }], { duration: 1500, delay: 250, easing: "cubic-bezier(.6,0,.2,1)", fill: "both" });
+    wave.animate([{ transform: "translateX(" + -L + "px)" }, { transform: "translateX(0px)" }], { duration: 1800, iterations: Infinity, easing: "linear" });
+
+    var Send = Math.hypot(W / 2 / hrx, H / 2 / hry) * 1.1, ZS = 1400, ZD = 1500, t0 = 0;
+    var io = function (z) { return z < .5 ? 4 * z * z * z : 1 - Math.pow(-2 * z + 2, 3) / 2; };
+    var frame = function (now) {
+      if (!t0) t0 = now;
+      var z = Math.min(1, Math.max(0, (now - t0 - ZS) / ZD));
+      var e = io(z), s = Math.exp(Math.log(Send) * e), p = e * e * (3 - 2 * e);
+      var px = hx + (W / 2 - hx) * p, py = hy + (H / 2 - hy) * p;
+      view.setAttribute("transform", "translate(" + px + " " + py + ") scale(" + s + ") translate(" + -hx + " " + -hy + ")");
+      if (z < 1) requestAnimationFrame(frame); else finish();
+    };
+    root.classList.add("ld-run"); root.classList.remove("ld-on");
+    document.body.classList.add("no-scroll");
+    requestAnimationFrame(frame);
+  };
+  var start = function () { try { build(); } catch (err) { finish(); } };
+  var fam0 = '600 100px "Open Sauce One"', fired = false;
+  var go = function () { if (!fired) { fired = true; start(); } };
+  if (document.fonts && document.fonts.load) { document.fonts.load(fam0).then(go, go); setTimeout(go, 1800); } else go();
+})();
