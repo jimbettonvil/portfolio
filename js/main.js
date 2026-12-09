@@ -20,6 +20,15 @@
     var b = mk("nx-b"); b.setAttribute("aria-hidden", "true"); r.appendChild(b);
   });
 
+  /* ---------- menu: Music-knop onder de andere knoppen ---------- */
+  $$(".nav__row").forEach(function (row) {
+    if (row.querySelector("a[href='/music']")) return;
+    var a = document.createElement("a"); a.className = "pill"; a.href = "/music";
+    a.setAttribute("style", "left:0.75rem;top:3.625rem;width:4.875rem");
+    a.innerHTML = '<span class="roll"><span class="roll__in" data-t="Music">Music</span></span>';
+    row.insertBefore(a, row.querySelector(".nav__copy"));
+  });
+
   /* ---------- menu: sociale links boven de naam ---------- */
   $$(".nav__row").forEach(function (row) {
     if (row.querySelector(".nav__social")) return;
@@ -536,20 +545,20 @@
   play.setAttribute("aria-label", "Speel playlist");
   play.setAttribute("aria-pressed", "false");
   play.innerHTML = '<svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 1.5 12 7l-8.5 5.5z"/></svg><svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><path d="M4.5 1.5v11M9.5 1.5v11"/></svg>';
-  right.appendChild(play);
   right.appendChild(plus);
 
   var card = document.createElement("div");
   card.className = "nplay";
   card.setAttribute("role", "region");
   card.setAttribute("aria-label", "Playlist");
-  card.innerHTML = '<img class="nplay__cov" alt="" width="56" height="56"><div class="nplay__tx"><span class="nplay__t"></span><span class="nplay__a"></span><i class="nplay__bar"><u></u></i></div><button type="button" class="nplay__next" aria-label="Volgend nummer"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 2 9 7l-6.5 5zM11.5 2v10"/></svg></button>';
+  card.innerHTML = '<img class="nplay__cov" alt="" width="56" height="56"><div class="nplay__tx"><span class="nplay__t"></span><span class="nplay__a"></span><i class="nplay__bar"><u></u></i></div><button type="button" class="nplay__pause" aria-label="Pauzeer muziek"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M4.5 1.5v11M9.5 1.5v11"/></svg></button><button type="button" class="nplay__next" aria-label="Volgend nummer"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 2 9 7l-6.5 5zM11.5 2v10"/></svg></button>';
   document.body.appendChild(card);
   var cov = card.querySelector(".nplay__cov");
   var tEl = card.querySelector(".nplay__t");
   var aEl = card.querySelector(".nplay__a");
   var bar = card.querySelector(".nplay__bar u");
   var nextBtn = card.querySelector(".nplay__next");
+  var pauseBtn = card.querySelector(".nplay__pause");
 
   var save = function () {
     try { sessionStorage.setItem(KEY, JSON.stringify({ i: idx, t: audio ? audio.currentTime : 0, on: active ? 1 : 0 })); } catch (e) {}
@@ -626,6 +635,7 @@
     save();
   });
   nextBtn.addEventListener("click", next);
+  pauseBtn.addEventListener("click", function () { play.click(); });
   window.addEventListener("pagehide", save);
   window.JBPlaylist = {
     tracks: T.map(function (t) { return { title: t[0], artist: t[1], cover: CV + t[3] }; }),
