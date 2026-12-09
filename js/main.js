@@ -760,6 +760,8 @@
       hd = "M" + (hx - hrx) + " " + hy + "a" + hrx + " " + hry + " 0 1 0 " + 2 * hrx + " 0a" + hrx + " " + hry + " 0 1 0 " + -2 * hrx + " 0Z";
     }
     hole.setAttribute("d", hd);
+    var setHole = function (g) { var q = Math.max(.0001, 1 - Math.pow(1 - g, 3)); hole.setAttribute("transform", "translate(" + hx + " " + hy + ") scale(" + q + ") translate(" + -hx + " " + -hy + ")"); };
+    setHole(0);
 
     /* golfje uit het logo: q h/2 -2a h 0 t h 0 ... */
     var L = tw / 3, h = L / 2, a = .27 * L, yc = base - fs * .3, sx = x0 - 2 * L;
@@ -776,10 +778,11 @@
     wave.animate([{ strokeDashoffset: wl }, { strokeDashoffset: 0 }], { duration: 1500, delay: 250, easing: "cubic-bezier(.6,0,.2,1)", fill: "both" });
     wave.animate([{ transform: "translateX(" + -L + "px)" }, { transform: "translateX(0px)" }], { duration: 1800, iterations: Infinity, easing: "linear" });
 
-    var Send = Math.hypot(W / 2 / hrx, H / 2 / hry) * 1.1, ZS = 1400, ZD = 1500, t0 = 0;
+    var Send = Math.hypot(W / 2 / hrx, H / 2 / hry) * 1.1, ZS = 1750, ZD = 1500, t0 = 0;
     var io = function (z) { return z < .5 ? 4 * z * z * z : 1 - Math.pow(-2 * z + 2, 3) / 2; };
     var frame = function (now) {
       if (!t0) t0 = now;
+      setHole(Math.min(1, Math.max(0, (now - t0 - 1400) / 350)));
       var z = Math.min(1, Math.max(0, (now - t0 - ZS) / ZD));
       var e = io(z), s = Math.exp(Math.log(Send) * e), p = e * e * (3 - 2 * e);
       var px = hx + (W / 2 - hx) * p, py = hy + (H / 2 - hy) * p;
