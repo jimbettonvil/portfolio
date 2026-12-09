@@ -23,8 +23,8 @@
   /* ---------- menu: Music-knop onder de andere knoppen ---------- */
   $$(".nav__row").forEach(function (row) {
     if (row.querySelector("a[href='/music']")) return;
-    var a = document.createElement("a"); a.className = "pill"; a.href = "/music";
-    a.setAttribute("style", "left:0.75rem;top:3.625rem;width:4.875rem");
+    var a = document.createElement("a"); a.className = "pill pill--music"; a.href = "/music";
+    a.setAttribute("style", "left:22.75rem;top:0.75rem;width:4.875rem");
     a.innerHTML = '<span class="roll"><span class="roll__in" data-t="Music">Music</span></span>';
     row.insertBefore(a, row.querySelector(".nav__copy"));
   });
