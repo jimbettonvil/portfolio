@@ -853,3 +853,175 @@
   window.addEventListener("resize", onScroll);
   update();
 })();
+
+/* ---------- mini chat met vaste antwoorden (mascotje rechtsonder) ---------- */
+(function () {
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var st = document.createElement("style");
+  st.textContent =
+    ".jbchat{position:fixed;right:12px;bottom:12px;z-index:9000;width:min(352px,calc(100vw - 24px));max-height:min(540px,calc(100svh - 24px));display:none;flex-direction:column;border-radius:22px;background:rgba(0,0,0,.78);-webkit-backdrop-filter:blur(.75rem) saturate(1.4);backdrop-filter:blur(.75rem) saturate(1.4);color:#fff;box-shadow:0 .5rem 2rem rgba(0,0,0,.25);overflow:hidden;font-size:14px;line-height:1.4;font-weight:500;letter-spacing:-.01em}" +
+    "html[data-theme=dark] .jbchat{background:rgba(34,34,34,.88)}" +
+    ".jbchat.is-open{display:flex}" +
+    ".jbchat__head{display:flex;align-items:center;justify-content:space-between;padding:12px 12px 8px 16px;font-weight:600}" +
+    ".jbchat__x{width:32px;height:32px;border-radius:16px;background:rgba(255,255,255,.14);color:#fff;font-size:18px;line-height:1;cursor:pointer;border:0}" +
+    ".jbchat__x:hover{background:rgba(255,255,255,.26)}" +
+    ".jbchat__log{display:flex;flex-direction:column;align-items:flex-start;padding:4px 12px 4px;overflow:auto;flex:1;min-height:6rem}" +
+    ".jbc-m{max-width:88%;padding:8px 12px;border-radius:16px;margin:0 0 8px;background:rgba(255,255,255,.14);overflow-wrap:anywhere}" +
+    ".jbc-m--u{align-self:flex-end;background:#fff;color:#000}" +
+    ".jbc-m a{color:inherit;text-decoration:underline;text-underline-offset:2px}" +
+    ".jbc-links{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px}" +
+    ".jbchat__chips{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 8px}" +
+    ".jbc-chip{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font:inherit;border:0;cursor:pointer;transition:background .25s}" +
+    ".jbc-chip:hover{background:rgba(255,255,255,.26)}" +
+    ".jbchat__form{display:flex;gap:8px;padding:8px 12px 12px;border-top:1px solid rgba(255,255,255,.12)}" +
+    ".jbchat__in{flex:1;min-width:0;height:36px;padding:0 12px;border-radius:18px;border:0;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:16px;outline:0}" +
+    ".jbchat__in::placeholder{color:rgba(255,255,255,.55)}" +
+    ".jbchat__in:focus{background:rgba(255,255,255,.22)}" +
+    ".jbeye{position:fixed;right:20px;bottom:20px;z-index:140;width:56px;height:56px;border-radius:18px;border:0;padding:0;background:#111;display:flex;align-items:center;justify-content:center;gap:11px;cursor:pointer;box-shadow:0 .4rem 1.2rem rgba(0,0,0,.25);transform:rotate(var(--r,0deg)) scale(var(--s,1));transition:transform .35s cubic-bezier(.16,1,.2,1)}" +
+    ".jbeye:hover{--s:1.07}.jbeye:active{--s:.96}" +
+    ".jbeye i{display:block;width:8px;height:13px;border-radius:5px;background:#fff;transform:translate(var(--ex,0),var(--ey,0)) scale(1,var(--b,1));transition:transform .12s linear}" +
+    ".jbeye i:first-child{transform:translate(var(--ex,0),var(--ey,0)) scale(var(--sl,1),calc(var(--b,1)*var(--sl,1)))}" +
+    ".jbeye i:last-child{transform:translate(var(--ex,0),var(--ey,0)) scale(var(--sr,1),calc(var(--b,1)*var(--sr,1)))}" +
+    ".jbeye.is-blink{--b:.1}" +
+    "html[data-theme=dark] .jbeye{background:#f2f2f2}html[data-theme=dark] .jbeye i{background:#000}" +
+    ".jbeye--up{bottom:88px}" +
+    "@media (max-width:899px){.jbeye{right:16px;bottom:16px}.jbeye--up{bottom:72px}}" +
+    "@media (prefers-reduced-motion:reduce){.jbeye,.jbeye i{transition:none}}" +
+    ".jbchat__go{height:36px;padding:0 14px;border-radius:18px;background:#fff;color:#000;font:inherit;font-weight:600;border:0;cursor:pointer}";
+  document.head.appendChild(st);
+
+  var IG = "https://www.instagram.com/jimbettonvil", LI = "https://www.linkedin.com/in/jimbettonvil", BE = "https://www.behance.net/jimbettonvil";
+  var KB = [
+    { q: "Is Jim beschikbaar?", k: ["beschikbaar", "stage", "freelance", "opdracht", "inhuren", "vrij", "open"],
+      a: "Ja, Jim staat open voor een stage en voor freelance opdrachten.", l: [["Naar contact", "/contact"]] },
+    { q: "Hoe neem ik contact op?", k: ["contact", "mail", "email", "bereik", "bericht", "instagram", "linkedin", "behance", "telefoon", "bellen", "social"],
+      a: "Dat kan via de contactpagina. Jim is bereikbaar van maandag tot en met vrijdag, van 09:00 tot 17:00.",
+      l: [["Contactpagina", "/contact"], ["Instagram", IG], ["LinkedIn", LI], ["Behance", BE]] },
+    { q: "Laat werk zien", k: ["werk", "project", "portfolio", "voorbeeld", "nioi", "culture", "college", "poster", "zien", "laat"],
+      a: "Een greep uit zijn werk: Nioi (branding en website voor een eigen huisparfum), Culture College (twee magazines en een zine) en een collectie posters.",
+      l: [["Alle werk", "/works"], ["Nioi", "/nioi-branding"], ["Culture College", "/culture-college"], ["Posters", "/posters"]] },
+    { q: "Wat kan Jim maken?", k: ["maken", "doen", "dienst", "kan", "vakgebied", "ontwerp", "logo", "huisstijl", "webdesign", "magazine", "zine", "verpakking"],
+      a: "Merkidentiteit, huisstijlgidsen, logo-ontwerp, webdesign, magazine- en zine-ontwerp en productverpakking.", l: [["Over Jim", "/about"]] },
+    { q: "Hoe werkt Jim?", k: ["werkwijze", "proces", "aanpak", "stappen", "richting", "oplevering"],
+      a: "Elk project heeft vier stappen: richting (doelen en doelgroep), systeem (logo, kleur en lettertypes), productie (de definitieve ontwerpen) en oplevering (drukklare bestanden met een toelichting).", l: [["Meer over de werkwijze", "/about"]] },
+    { q: "Wie is Jim?", k: ["wie", "student", "opleiding", "school", "introductie", "kennismaken", "studeert"],
+      a: "Jim Bettonvil is student Mediavormgeving aan het Koning Willem I College in Den Bosch. Hij werkt graag met beeld, tekst en kleur aan grafisch ontwerp en webdesign.", l: [["Over Jim", "/about"]] },
+    { q: "Waar zit Jim?", k: ["waar", "woont", "locatie", "plaats", "gelderland", "regio", "bosch"],
+      a: "Zijn locatie is Gelderland, Nederland. Hij studeert in Den Bosch.", l: [["Contact", "/contact"]] },
+    { q: "Wat luistert Jim?", k: ["muziek", "music", "playlist", "luister", "spotify", "nummer"],
+      a: "Op de muziekpagina staat zijn playlist.", l: [["Naar de muziek", "/music"]] }
+  ];
+  var HI = ["hoi", "hallo", "hey", "hi", "goedemorgen", "goedemiddag", "goedenavond", "dag"];
+
+  var el = document.createElement("div");
+  el.className = "jbchat";
+  el.setAttribute("role", "dialog");
+  el.setAttribute("aria-label", "Chat met de assistent van Jim");
+  el.innerHTML = '<div class="jbchat__head"><span>Chat met Jim’s assistent</span><button type="button" class="jbchat__x" aria-label="Chat sluiten">×</button></div>' +
+    '<div class="jbchat__log" aria-live="polite"><div class="jbchat__chips"></div></div>' +
+    '<form class="jbchat__form"><input class="jbchat__in" type="text" placeholder="Typ een vraag…" autocomplete="off" maxlength="120" aria-label="Je vraag"><button class="jbchat__go" type="submit">Stuur</button></form>';
+  document.body.appendChild(el);
+  var log = el.querySelector(".jbchat__log"), chips = el.querySelector(".jbchat__chips"),
+      form = el.querySelector(".jbchat__form"), input = el.querySelector(".jbchat__in"), closeBtn = el.querySelector(".jbchat__x");
+
+  var launch = document.createElement("button");
+  launch.type = "button";
+  launch.className = "jbeye" + (document.querySelector(".project .pfoot") ? " jbeye--up" : "");
+  launch.setAttribute("aria-haspopup", "dialog");
+  launch.setAttribute("aria-label", "Open de chat met Jim\u2019s assistent");
+  launch.innerHTML = '<i></i><i></i>';
+  document.body.appendChild(launch);
+  var eyes = launch.querySelectorAll("i");
+  var clamp = function (n, a, b) { return Math.max(a, Math.min(b, n)); };
+  if (!reduce && window.matchMedia("(hover:hover)").matches) {
+    var pend = null, mx = 0, my = 0;
+    var track = function () {
+      pend = null;
+      if (el.classList.contains("is-open")) return;
+      var r = launch.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      var dx = mx - cx, dy = my - cy, d = Math.sqrt(dx * dx + dy * dy) || 1, k = clamp(d / 260, 0, 1);
+      var ux = dx / d, uy = dy / d;
+      launch.style.setProperty("--ex", (ux * 6 * k).toFixed(2) + "px");
+      launch.style.setProperty("--ey", (uy * 6 * k).toFixed(2) + "px");
+      launch.style.setProperty("--r", (clamp(dx / 400, -1, 1) * 9).toFixed(2) + "deg");
+      launch.style.setProperty("--sl", (1 - Math.max(0, ux) * 0.28 * k).toFixed(3));
+      launch.style.setProperty("--sr", (1 - Math.max(0, -ux) * 0.28 * k).toFixed(3));
+    };
+    document.addEventListener("pointermove", function (ev) {
+      if (ev.pointerType && ev.pointerType !== "mouse") return;
+      mx = ev.clientX; my = ev.clientY;
+      if (!pend) pend = requestAnimationFrame(track);
+    }, { passive: true });
+  }
+  if (!reduce) {
+    var blink = function () {
+      launch.classList.add("is-blink");
+      setTimeout(function () { launch.classList.remove("is-blink"); }, 150);
+      setTimeout(blink, 3000 + Math.random() * 3500);
+    };
+    setTimeout(blink, 2500);
+  }
+
+  var add = function (text, who, links) {
+    var m = document.createElement("div");
+    m.className = "jbc-m" + (who === "u" ? " jbc-m--u" : "");
+    m.appendChild(document.createTextNode(text));
+    if (links && links.length) {
+      var w = document.createElement("div"); w.className = "jbc-links";
+      links.forEach(function (x) {
+        var a = document.createElement("a"); a.textContent = x[0]; a.href = x[1];
+        if (/^https?:/.test(x[1])) { a.target = "_blank"; a.rel = "noopener"; }
+        w.appendChild(a);
+      });
+      m.appendChild(w);
+    }
+    log.insertBefore(m, chips); log.scrollTop = log.scrollHeight;
+  };
+  var showChips = function () {
+    chips.innerHTML = "";
+    KB.forEach(function (e) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "jbc-chip"; b.textContent = e.q;
+      b.addEventListener("click", function () { ask(e.q, e); });
+      chips.appendChild(b);
+    });
+  };
+  var norm = function (s) { return " " + s.toLowerCase().replace(/[^a-z0-9à-ÿ ]+/g, " ").replace(/\s+/g, " ").trim() + " "; };
+  var find = function (txt) {
+    var t = norm(txt), best = null, score = 0;
+    KB.forEach(function (e) {
+      var s = 0;
+      e.k.forEach(function (k) { if (t.indexOf(" " + k) > -1) s++; });
+      if (s > score) { score = s; best = e; }
+    });
+    return best;
+  };
+  var reply = function (e, txt) {
+    var go = function () {
+      if (e) add(e.a, "b", e.l);
+      else if (HI.some(function (h) { return norm(txt).indexOf(" " + h + " ") > -1; })) add("Hoi! Waar kan ik je mee helpen? Kies een vraag of typ er zelf een.", "b");
+      else add("Dat weet ik niet zeker. Kies een van de vragen hieronder, of stuur Jim direct een bericht.", "b", [["Naar contact", "/contact"]]);
+    };
+    if (reduce) go(); else setTimeout(go, 350);
+  };
+  var ask = function (txt, e) { add(txt, "u"); reply(e || find(txt), txt); };
+
+  var open = function () {
+    el.classList.add("is-open"); launch.style.display = "none";
+    
+    if (!log.querySelector(".jbc-m")) { add("Hoi! Ik ben de mini-assistent van Jim. Waar kan ik je mee helpen?", "b"); showChips(); }
+    setTimeout(function () { input.focus(); }, 30);
+  };
+  var close = function () {
+    el.classList.remove("is-open"); launch.style.display = "";
+    
+    launch.focus();
+  };
+  launch.addEventListener("click", open);
+  closeBtn.addEventListener("click", close);
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && el.classList.contains("is-open")) close(); });
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var v = input.value.trim(); if (!v) return;
+    input.value = ""; ask(v);
+  });
+})();
