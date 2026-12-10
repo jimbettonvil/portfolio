@@ -863,7 +863,7 @@
     "html[data-theme=dark] .jbchat{background:rgba(34,34,34,.88)}" +
     ".jbchat.is-open{display:flex}" +
     ".jbchat__head{display:flex;align-items:center;justify-content:space-between;padding:12px 12px 8px 16px;font-weight:600}" +
-    ".jbchat__x{width:32px;height:32px;border-radius:16px;background:rgba(255,255,255,.14);color:#fff;font-size:18px;line-height:1;cursor:pointer;border:0}" +
+    ".jbchat__x{display:flex;align-items:center;justify-content:center;padding:0;width:32px;height:32px;border-radius:16px;background:rgba(255,255,255,.14);color:#fff;font-size:18px;line-height:1;cursor:pointer;border:0}" +
     ".jbchat__x:hover{background:rgba(255,255,255,.26)}" +
     ".jbchat__log{display:flex;flex-direction:column;align-items:flex-start;padding:4px 12px 4px;overflow:auto;flex:1;min-height:6rem}" +
     ".jbc-m{max-width:88%;padding:8px 12px;border-radius:16px;margin:0 0 8px;background:rgba(255,255,255,.14);overflow-wrap:anywhere}" +
@@ -917,7 +917,7 @@
   el.className = "jbchat";
   el.setAttribute("role", "dialog");
   el.setAttribute("aria-label", "Chat met de assistent van Jim");
-  el.innerHTML = '<div class="jbchat__head"><span>Chat met Jim’s assistent</span><button type="button" class="jbchat__x" aria-label="Chat sluiten">×</button></div>' +
+  el.innerHTML = '<div class="jbchat__head"><span>Chat met Jim’s assistent</span><button type="button" class="jbchat__x" aria-label="Chat sluiten"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg></button></div>' +
     '<div class="jbchat__log" aria-live="polite"><div class="jbchat__chips"></div></div>' +
     '<form class="jbchat__form"><input class="jbchat__in" type="text" placeholder="Typ een vraag…" autocomplete="off" maxlength="120" aria-label="Je vraag"><button class="jbchat__go" type="submit">Stuur</button></form>';
   document.body.appendChild(el);
