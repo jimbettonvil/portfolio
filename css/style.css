@@ -766,3 +766,7 @@ body.no-scroll .footer{z-index:auto}
 
 /* telefoon + ipad: infotekst onder projecten weg */
 @media (max-width:899px){.pfoot .info{display:none}}
+
+/* about: 4 ankers gelijkmatig verdeeld, Disciplines weg */
+.ankers span{display:none}
+@media (min-width:900px){.ankers{display:flex;justify-content:space-between;padding:0 2.5rem}.ankers a{position:static;left:auto!important}}
