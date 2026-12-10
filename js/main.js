@@ -209,7 +209,15 @@
     var items = $$("[data-cat]");
     /* grote titel volgt het gekozen filter: Magazine, Website, ... (All = Works) */
     var wTitle = $(".works__title"), wBase = wTitle ? wTitle.textContent : "", wLabel = wBase;
-    if (wTitle) wTitle.style.whiteSpace = "nowrap";
+    var wText = null, wSp = null, waveGo = function () {};
+    if (wTitle) {
+      wTitle.style.whiteSpace = "nowrap";
+      wSp = document.createElement("span"); wSp.className = "wv-w"; wSp.setAttribute("data-t", wTitle.textContent);
+      wText = document.createTextNode(wTitle.textContent); wSp.appendChild(wText);
+      wTitle.textContent = ""; wTitle.appendChild(wSp);
+      waveGo = function () { wSp.classList.remove("go"); void wSp.offsetWidth; setTimeout(function () { wSp.classList.add("go"); }, 60); };
+      setTimeout(waveGo, 350);
+    }
     filters.forEach(function (b) {
       b.addEventListener("click", function () {
         var f = b.getAttribute("data-filter");
@@ -218,7 +226,7 @@
           var lab = f === "all" ? wBase : (($(".roll__in", b) || b).getAttribute("data-t") || b.textContent.trim());
           if (lab !== wLabel) {
             wLabel = lab; wTitle.style.transition = "opacity .15s"; wTitle.style.opacity = "0";
-            setTimeout(function () { wTitle.textContent = wLabel; wTitle.style.opacity = "1"; }, 160);
+            setTimeout(function () { wText.nodeValue = wLabel; wSp.setAttribute("data-t", wLabel); wTitle.style.opacity = "1"; waveGo(); }, 160);
           }
         }
         items.forEach(function (it) {
