@@ -903,6 +903,7 @@
   host.appendChild(btn);
   btn.addEventListener("click", function () {
     try { localStorage.setItem("jb-lang", en ? "nl" : "en"); } catch (e) {}
+    try { var nv = document.querySelector("[data-nav]"); if (nv && nv.classList.contains("is-open")) sessionStorage.setItem("jb-keepnav", "1"); } catch (e) {}
     location.reload();
   });
 })();
@@ -919,6 +920,18 @@
   util.appendChild(copy);
   var b = host.querySelectorAll(".themelink");
   for (var k = 0; k < b.length; k++) util.appendChild(b[k]);
+  /* menu open houden na taalwissel */
+  try {
+    if (sessionStorage.getItem("jb-keepnav")) {
+      sessionStorage.removeItem("jb-keepnav");
+      var nv2 = document.querySelector("[data-nav]");
+      if (nv2) {
+        nv2.classList.add("is-open");
+        var pl = nv2.querySelector(".nav__plus");
+        if (pl) pl.setAttribute("aria-expanded", "true");
+      }
+    }
+  } catch (e) {}
 })();
 
 /* ---------- voortgang in % op projectpagina's (midden onderin) ---------- */
