@@ -14,7 +14,7 @@
 
 :root{
   --sauce:"Open Sauce One","Inter",system-ui,sans-serif;
-  --inter:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --inter:"Open Sauce One","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --stack:"Stack Sans Text","Inter",system-ui,sans-serif;
   --grey:#7a7a7a;
   --ease:cubic-bezier(.7,0,.2,1);
@@ -751,3 +751,6 @@ body.no-scroll .footer{z-index:auto}
 
 /* dropdown-menu in Switzer */
 .nav__panel,.nav__panel *{font-family:"Switzer",var(--inter),system-ui,sans-serif;font-weight:500}
+
+/* lopende infoteksten in Switzer 500 (zoals Orchard); rest van het oude Inter is nu Open Sauce One */
+.werk__txt,.werk__txt p,.intro-p,.home__small,.abs.txt,.pfoot .info,.pfoot .info p{font-family:"Switzer",var(--inter),system-ui,sans-serif;font-weight:500}
