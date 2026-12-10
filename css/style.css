@@ -757,3 +757,9 @@ body.no-scroll .footer{z-index:auto}
 
 /* About: mascotje boven de ankerbalk (Over mij / Diensten / ... / Disciplines) */
 @media (min-width:900px){html:has(.ankers) .jbeye{bottom:calc(3.375rem + 12px)}}
+
+/* works: golfje wordt onder de grote titel getekend, onderbroken bij letters (zoals .hl op de homepage) */
+.wv-w{display:inline-block;position:relative}
+.wv-w::after{content:attr(data-t);position:absolute;left:0;top:0;white-space:nowrap;color:transparent;pointer-events:none;text-decoration:underline wavy #e8452b;text-decoration-thickness:.05em;text-underline-offset:.1em;text-decoration-skip-ink:auto;clip-path:inset(-.5em 100% -.5em 0);transition:clip-path .9s cubic-bezier(.16,1,.2,1)}
+.wv-w.go::after{clip-path:inset(-.5em 0 -.5em 0)}
+@media (prefers-reduced-motion:reduce){.wv-w::after{transition:none}}
