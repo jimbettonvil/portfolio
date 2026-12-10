@@ -754,3 +754,6 @@ body.no-scroll .footer{z-index:auto}
 
 /* lopende infoteksten in Switzer 500 (zoals Orchard); rest van het oude Inter is nu Open Sauce One */
 .werk__txt,.werk__txt p,.intro-p,.home__small,.abs.txt,.pfoot .info,.pfoot .info p{font-family:"Switzer",var(--inter),system-ui,sans-serif;font-weight:500}
+
+/* About: mascotje boven de ankerbalk (Over mij / Diensten / ... / Disciplines) */
+@media (min-width:900px){html:has(.ankers) .jbeye{bottom:calc(3.375rem + 12px)}}
