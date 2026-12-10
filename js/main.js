@@ -1,4 +1,62 @@
 /* Jim Bettonvil – portfolio: kleine interacties, geen afhankelijkheden */
+
+/* ---------- taal: Nederlands (standaard) of Engels, keuze wordt onthouden ---------- */
+(function () {
+  var LANG = "nl";
+  try { if (localStorage.getItem("jb-lang") === "en") LANG = "en"; } catch (e) {}
+  window.JB_LANG = LANG;
+  if (LANG !== "en") return;
+  var D = {"Jim Bettonvil – Grafisch ontwerp & webdesign":"Jim Bettonvil – Graphic design & web design","Portfolio van Jim Bettonvil, student Mediavormgeving aan het Koning Willem I College. Branding, magazines, zines en webdesign.":"Portfolio of Jim Bettonvil, Media Design student at Koning Willem I College. Branding, magazines, zines and web design.","Hardwerkende, gemotiveerde werknemer. Werkt in zijn eentje het hardst, maar kan ook goed in een team werken. Bereid om nieuwe dingen te leren.":"Hard-working, motivated employee. Works hardest on his own, but also works well in a team. Eager to learn new things.","Hallo, mijn naam is":"Hello, my name is","en ik ben een":"and I’m an","enthousiaste":"enthusiastic","ontwerper":"designer","vormgever":"visual designer","merkbouwer":"brand builder","webdesigner":"web designer","aan het Koning":"at the Koning","Ik ben graag creatief bezig":"I love being creative","met":"with","\u2060rafisch ontwer\u2060":"\u2060raphic desi\u2060","en":"and","webdesign":"web design","en blijf mezelf":"and keep","daarin ontwikkelen.":"developing myself.","Navigatie":"Navigation","Locatie":"Location","Gelderland, Nederland":"Gelderland, Netherlands","Menu openen of sluiten":"Open or close menu","Kopieer e-mailadres":"Copy email address","Gekopieerd":"Copied","Alle projecten van Jim Bettonvil: branding, magazines, websites en zines.":"All projects by Jim Bettonvil: branding, magazines, websites and zines.","Jim Bettonvil is student Mediavormgeving in Den Bosch en maakt merkidentiteiten, magazines, zines en websites.":"Jim Bettonvil is a Media Design student in Den Bosch who creates brand identities, magazines, zines and websites.","Over Jim Bettonvil – student Mediavormgeving":"About Jim Bettonvil – Media Design student","Intro over mij":"Intro about me","Ik ben Jim Bettonvil, student Mediavormgeving aan het Koning Willem I College in Den Bosch. Ik ben graag creatief bezig met grafisch ontwerp en webdesign. Ik maak magazines, zines en merkidentiteiten, zoals Nioi, mijn eigen huisparfum. Ik vind het leuk om met beeld, tekst en kleur een verhaal te vertellen. Ik blijf mezelf ontwikkelen en leer graag nieuwe dingen.":"I’m Jim Bettonvil, a Media Design student at Koning Willem I College in Den Bosch. I enjoy being creative with graphic design and web design. I make magazines, zines and brand identities, like Nioi, my own home fragrance. I like telling a story with image, text and colour. I keep developing myself and enjoy learning new things.","Creatief bezig zijn":"Being creative","Beeld en tekst":"Image and text","Aandacht voor detail":"Attention to detail","Zelfstandig werken":"Working independently","Goed samenwerken":"Collaborating well","Nieuwe dingen leren":"Learning new things","Mezelf ontwikkelen":"Developing myself","Student Mediavormgeving":"Media Design student","Magazine en zine":"Magazine and zine","Vakgebieden":"Fields","Huisstijl":"Visual identity","Logo-ontwerp":"Logo design","Webdesign":"Web design","Magazine-ontwerp":"Magazine design","Zine-ontwerp":"Zine design","Verpakking":"Packaging","Posters en print":"Posters and print","Diensten":"Services","Merkidentiteit":"Brand identity","Huisstijlgidsen":"Brand guidelines","Productverpakking":"Product packaging","Ontdekken":"Discover","Richting":"Direction","Systeem":"System","Productie":"Production","Oplevering":"Delivery","Elk project begint met helderheid. Ik bepaal doelen, doelgroep, positionering en praktische randvoorwaarden voordat er iets wordt ontworpen.":"Every project starts with clarity. I define goals, target audience, positioning and practical requirements before anything is designed.","Doelen":"Goals","Doelgroep":"Audience","Opdracht":"Brief","Daarna zoek ik de visuele richting: moodboards, schetsen en eerste concepten waarin sfeer, kleur en typografie worden bepaald.":"Then I explore the visual direction: moodboards, sketches and first concepts that set the mood, colour and typography.","Schetsen":"Sketches","Typografie":"Typography","Het gekozen concept werk ik uit tot een ontwerpsysteem: logo, kleur, lettertypes en regels waardoor alles consistent blijft.":"I develop the chosen concept into a design system: logo, colour, typefaces and rules that keep everything consistent.","Kleur":"Colour","Lettertypes":"Typefaces","Richtlijnen":"Guidelines","Ik maak de definitieve ontwerpen, van website en magazine tot zine en verpakking, met aandacht voor elk detail.":"I create the final designs, from website and magazine to zine and packaging, with attention to every detail.","Lay-out":"Layout","Beeld":"Imagery","Uitwerking":"Execution","Alles wordt netjes opgeleverd: drukklare bestanden, een werkend ontwerp en een korte toelichting op de gemaakte keuzes.":"Everything is delivered neatly: print-ready files, a working design and a short explanation of the choices made.","Bestanden":"Files","Toelichting":"Explanation","Afronding":"Finishing","Over mij":"About me","Portret":"Portrait","Werkwijze":"Process","Portret van Jim Bettonvil":"Portrait of Jim Bettonvil","Op deze pagina":"On this page","Stuur Jim Bettonvil een bericht over je idee of opdracht. Open voor stage en freelance.":"Send Jim Bettonvil a message about your idea or project. Open to internships and freelance.","Stuur me een kort bericht over je idee of opdracht, dan kijken we samen naar de beste aanpak en planning.":"Send me a short message about your idea or project, and we’ll look at the best approach and planning together.","Bereikbaarheid:":"Availability:","Ma - Vr: 09:00 - 17:00":"Mon - Fri: 09:00 - 17:00","Locatie:":"Location:","Nieuwe opdrachten:":"New projects:","Stage:":"Internship:","Open voor:":"Open to:","Stage":"Internship","Een doorlopend archief van beelden, schetsen en experimenten van Jim Bettonvil. Sleep om te verkennen.":"An ongoing archive of images, sketches and experiments by Jim Bettonvil. Drag to explore.","Archive – beelden, schetsen en experimenten":"Archive – images, sketches and experiments","Sleep om te verkennen":"Drag to explore","Archief met beelden, sleep om te verkennen":"Archive of images, drag to explore","Nioi is de branding voor mijn eigen huisparfum, waarin ik gebruik heb gemaakt van beeld, lettertype en kleur.":"Nioi is the branding for my own home fragrance, using image, typeface and colour.","Branding voor mijn eigen huisparfum.":"Branding for my own home fragrance.","Nioi is de branding voor mijn eigen huisparfum. Ik ontwierp een merk dat in beeld, lettertype en kleur de sfeer van het parfum laat zien.":"Nioi is the branding for my own home fragrance. I designed a brand that shows the feel of the fragrance through image, typeface and colour.","Met Illustrator en Dimension werkte ik de identiteit uit en liet ik zien hoe het merk er in het echt uitziet. Ik leerde vooral hoe een paar consequente keuzes een merk herkenbaar maken.":"With Illustrator and Dimension I developed the identity and showed how the brand looks in real life. Above all, I learned how a few consistent choices make a brand recognisable.","Datum:":"Date:","Rol:":"Role:","Programma’s:":"Software:","Over dit project":"About this project","Culture College 2 is mijn tweede magazine, waarin ik gebruik maak van beeld en tekst om een verhaal te vertellen.":"Culture College 2 is my second magazine, using image and text to tell a story.","Mijn tweede magazine over A$AP Rocky.":"My second magazine about A$AP Rocky.","Culture College 2 is mijn tweede magazine en het vervolg op mijn eerste. Opnieuw vertel ik een verhaal met beeld en tekst, nu met een scherpere opbouw.":"Culture College 2 is my second magazine and the follow-up to my first. Once again I tell a story with image and text, now with a sharper structure.","In InDesign en Photoshop zocht ik de balans tussen beeld, tekst en witruimte. Ik leerde vooral hoe sterk de opbouw bepaalt hoe een verhaal gelezen wordt.":"In InDesign and Photoshop I looked for the balance between image, text and white space. Above all, I learned how strongly the structure determines how a story is read.","Ontwerp & uitwerking":"Design & execution","Dit is de website voor mijn eigen huisparfum Nioi, waarin ik vooral heb gefocust op de user experience binnen de website.":"This is the website for my own home fragrance Nioi, where I focused mainly on the user experience of the website.","Website voor mijn huisparfum Nioi.":"Website for my home fragrance Nioi.","Dit is de website voor mijn eigen huisparfum Nioi. Ik ontwierp hem zo dat een bezoeker het merk makkelijk ontdekt en soepel door de pagina’s navigeert.":"This is the website for my own home fragrance Nioi. I designed it so that a visitor easily discovers the brand and navigates the pages smoothly.","In Figma en Photoshop werkte ik de pagina’s en het beeld uit, met de user experience als uitgangspunt. Ik leerde vooral hoe kleine keuzes in structuur en navigatie bepalen hoe prettig een website voelt.":"In Figma and Photoshop I developed the pages and imagery, with the user experience as the starting point. Above all, I learned how small choices in structure and navigation determine how pleasant a website feels.","Culture College is mijn eerste magazine, waarin ik gebruik maak van beeld en tekst om een verhaal te vertellen.":"Culture College is my first magazine, using image and text to tell a story.","Mijn eerste magazine over verschillende artiesten en rappers.":"My first magazine about various artists and rappers.","Culture College is mijn eerste magazine, over muziek en festivalcultuur. Met beeld en tekst vertel ik verhalen, van een interview met Tyler, The Creator tot de line-up van Camp Flog Gnaw.":"Culture College is my first magazine, about music and festival culture. With image and text I tell stories, from an interview with Tyler, The Creator to the Camp Flog Gnaw line-up.","In InDesign en Photoshop leerde ik hoe beeld, tekst en opmaak samen de sfeer van een magazine bepalen.":"In InDesign and Photoshop I learned how image, text and layout together set the mood of a magazine.","Culture College – inhoudsopgave":"Culture College – table of contents","Culture College – achterkant":"Culture College – back cover","Culture College Zine is een klein A5-boekje bij mijn magazine, waarin ik met beeld en tekst een kort verhaal vertel.":"Culture College Zine is a small A5 booklet that goes with my magazine, in which I tell a short story with image and text.","Een A5-zine bij mijn magazine.":"An A5 zine to go with my magazine.","Naast het ontwerpen in InDesign en Illustrator was ik ook zelf bezig met het drukken van de zine. Ik leerde vooral hoe een ontwerp op papier uitpakt.":"Besides designing in InDesign and Illustrator, I also printed the zine myself. Above all, I learned how a design turns out on paper.","Mrt 2026":"Mar 2026","Ontwerp & drukwerk":"Design & print","Design & drukwerk":"Design & print","Een selectie posters, ontworpen door Jim Bettonvil, student Mediavormgeving.":"A selection of posters designed by Jim Bettonvil, Media Design student.","Posters voor school, stage en vrije tijd.":"Posters for school, internship and leisure time.","Posters is een collectie van posters die ik maakte voor school, tijdens mijn stage en in mijn vrije tijd. Met beeld, typografie en kleur breng ik in één oogopslag een boodschap over.":"Posters is a collection of posters I made for school, during my internship and in my free time. With image, typography and colour I get a message across at a glance.","Omdat ze in verschillende periodes en voor verschillende doelen ontstonden, laat deze collectie zien hoe breed ik kan ontwerpen.":"Because they were created in different periods and for different purposes, this collection shows how broadly I can design.","Luister mee met de playlist van Jim Bettonvil.":"Listen along to Jim Bettonvil’s playlist.","Music – de playlist van Jim Bettonvil":"Music – Jim Bettonvil’s playlist","Speel playlist":"Play playlist","Pauzeer playlist":"Pause playlist","Pauzeer muziek":"Pause music","Volgend nummer":"Next track","Schakel naar lichte modus":"Switch to light mode","Schakel naar donkere modus":"Switch to dark mode","Chat met Jim’s assistent":"Chat with Jim’s assistant","Chat met de assistent van Jim":"Chat with Jim’s assistant","Chat sluiten":"Close chat","Typ een vraag…":"Type a question…","Je vraag":"Your question","Stuur":"Send","Open de chat met Jim’s assistent":"Open chat with Jim’s assistant","Is Jim beschikbaar?":"Is Jim available?","Ja, Jim staat open voor freelance opdrachten.":"Yes, Jim is open to freelance projects.","Naar contact":"Go to contact","Hoe neem ik contact op?":"How do I get in touch?","Dat kan via de contactpagina. Jim is bereikbaar van maandag tot en met vrijdag, van 09:00 tot 17:00.":"You can use the contact page. Jim is available Monday to Friday, from 09:00 to 17:00.","Contactpagina":"Contact page","Laat werk zien":"Show me his work","Een greep uit zijn werk: Nioi (branding en website voor een eigen huisparfum), Culture College (twee magazines en een zine) en een collectie posters.":"A selection of his work: Nioi (branding and website for his own home fragrance), Culture College (two magazines and a zine) and a collection of posters.","Alle werk":"All work","Wat kan Jim maken?":"What can Jim make?","Merkidentiteit, huisstijlgidsen, logo-ontwerp, webdesign, magazine- en zine-ontwerp en productverpakking.":"Brand identities, brand guidelines, logo design, web design, magazine and zine design and product packaging.","Over Jim":"About Jim","Hoe werkt Jim?":"How does Jim work?","Elk project heeft vier stappen: richting (doelen en doelgroep), systeem (logo, kleur en lettertypes), productie (de definitieve ontwerpen) en oplevering (drukklare bestanden met een toelichting).":"Every project has four steps: direction (goals and audience), system (logo, colour and typefaces), production (the final designs) and delivery (print-ready files with an explanation).","Meer over de werkwijze":"More about the process","Wie is Jim?":"Who is Jim?","Jim Bettonvil is student Mediavormgeving aan het Koning Willem I College in Den Bosch. Hij werkt graag met beeld, tekst en kleur aan grafisch ontwerp en webdesign.":"Jim Bettonvil is a Media Design student at Koning Willem I College in Den Bosch. He enjoys working with image, text and colour on graphic design and web design.","Waar zit Jim?":"Where is Jim based?","Zijn locatie is Gelderland, Nederland. Hij studeert in Den Bosch.":"He is based in Gelderland, the Netherlands. He studies in Den Bosch.","Wat luistert Jim?":"What does Jim listen to?","Op de muziekpagina staat zijn playlist.":"His playlist is on the music page.","Naar de muziek":"Go to the music","Hoi! Waar kan ik je mee helpen? Kies een vraag of typ er zelf een.":"Hi! How can I help? Pick a question or type your own.","Dat weet ik niet zeker. Kies een van de vragen hieronder, of stuur Jim direct een bericht.":"I’m not sure about that. Pick one of the questions below, or send Jim a message directly.","Hoi! Ik ben de mini-assistent van Jim. Waar kan ik je mee helpen?":"Hi! I’m Jim’s mini assistant. How can I help?"};
+  var skip = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1 };
+  var ATTR = ["alt", "aria-label", "title", "placeholder", "data-t"];
+  var tr = function (raw) {
+    if (!raw) return raw;
+    var m = raw.match(/^(\s*)([\s\S]*?)(\s*)$/), core = m[2].replace(/\s+/g, " ");
+    if (!core) return raw;
+    var out = Object.prototype.hasOwnProperty.call(D, core) ? D[core] : null, r;
+    if (out === null) {
+      if ((r = core.match(/^(.+) \u2013 beeld (\d+)$/))) out = r[1] + " \u2013 image " + r[2];
+      else if ((r = core.match(/^(.+) \u2013 pagina (\d+-\d+)$/))) out = r[1] + " \u2013 pages " + r[2];
+    }
+    return out === null || out === core ? raw : m[1] + out + m[3];
+  };
+  var doText = function (n) {
+    var p = n.parentNode;
+    if (!p || skip[p.nodeName]) return;
+    var v = n.nodeValue, t = (p.classList && p.classList.contains("nu") && v === "p") ? "gn" : tr(v);
+    if (t !== v) n.nodeValue = t;
+  };
+  var doEl = function (e) {
+    if (e.nodeType !== 1 || skip[e.nodeName]) return;
+    ATTR.forEach(function (a) {
+      var v = e.getAttribute(a);
+      if (v) { var t = tr(v); if (t !== v) e.setAttribute(a, t); }
+    });
+  };
+  var walk = function (root) {
+    if (root.nodeType === 3) { doText(root); return; }
+    if (root.nodeType !== 1 || skip[root.nodeName]) return;
+    doEl(root);
+    var w = document.createTreeWalker(root, 5), n;
+    while ((n = w.nextNode())) { if (n.nodeType === 3) doText(n); else doEl(n); }
+  };
+  document.documentElement.setAttribute("lang", "en");
+  document.title = tr(document.title);
+  Array.prototype.forEach.call(document.querySelectorAll('meta[name="description"],meta[property="og:title"],meta[property="og:description"],meta[name="twitter:title"],meta[name="twitter:description"]'), function (m) {
+    var c = m.getAttribute("content");
+    if (c) m.setAttribute("content", tr(c));
+  });
+  walk(document.body);
+  if (window.MutationObserver) {
+    new MutationObserver(function (list) {
+      list.forEach(function (r) {
+        if (r.type === "childList") Array.prototype.forEach.call(r.addedNodes, walk);
+        else if (r.type === "characterData") doText(r.target);
+        else if (r.type === "attributes") doEl(r.target);
+      });
+    }).observe(document.body, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ATTR });
+  }
+})();
 (function () {
   "use strict";
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -829,6 +887,26 @@
   });
 })();
 
+/* ---------- taalwissel NL/EN in het dropdown-menu ---------- */
+(function () {
+  var host = document.querySelector(".nav__social");
+  if (!host) return;
+  var en = window.JB_LANG === "en";
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "rolllink themelink";
+  btn.innerHTML = '<span class="roll"><span class="roll__in"></span></span>';
+  var lab = btn.querySelector(".roll__in"), txt = en ? "Nederlands" : "English";
+  lab.textContent = txt; lab.setAttribute("data-t", txt);
+  btn.setAttribute("lang", en ? "nl" : "en");
+  btn.setAttribute("aria-label", en ? "Switch to Dutch" : "Wissel naar Engels");
+  host.appendChild(btn);
+  btn.addEventListener("click", function () {
+    try { localStorage.setItem("jb-lang", en ? "nl" : "en"); } catch (e) {}
+    location.reload();
+  });
+})();
+
 /* ---------- voortgang in % op projectpagina's (midden onderin) ---------- */
 (function () {
   if (!document.querySelector(".project .pfoot")) return;
@@ -912,6 +990,11 @@
       a: "Op de muziekpagina staat zijn playlist.", l: [["Naar de muziek", "/music"]] }
   ];
   var HI = ["hoi", "hallo", "hey", "hi", "goedemorgen", "goedemiddag", "goedenavond", "dag"];
+
+  /* extra Engelse trefwoorden, zodat de chat ook Engelse vragen begrijpt */
+  var XK = [["available", "availability", "hire", "freelance", "open", "work together"], ["contact", "mail", "email", "reach", "phone", "message", "touch"], ["work", "projects", "portfolio", "show", "examples"], ["make", "services", "skills", "offer", "design", "packaging"], ["process", "method", "approach", "steps", "workflow"], ["who", "about", "study", "school", "background"], ["where", "location", "live", "based", "city"], ["music", "playlist", "listen", "songs", "spotify"]];
+  KB.forEach(function (e, i) { e.k = e.k.concat(XK[i] || []); });
+  HI.push("hello", "hey", "hi");
 
   var el = document.createElement("div");
   el.className = "jbchat";
