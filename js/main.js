@@ -893,7 +893,7 @@
   var IG = "https://www.instagram.com/jimbettonvil", LI = "https://www.linkedin.com/in/jimbettonvil", BE = "https://www.behance.net/jimbettonvil";
   var KB = [
     { q: "Is Jim beschikbaar?", k: ["beschikbaar", "stage", "freelance", "opdracht", "inhuren", "vrij", "open"],
-      a: "Ja, Jim staat open voor een stage en voor freelance opdrachten.", l: [["Naar contact", "/contact"]] },
+      a: "Ja, Jim staat open voor freelance opdrachten.", l: [["Naar contact", "/contact"]] },
     { q: "Hoe neem ik contact op?", k: ["contact", "mail", "email", "bereik", "bericht", "instagram", "linkedin", "behance", "telefoon", "bellen", "social"],
       a: "Dat kan via de contactpagina. Jim is bereikbaar van maandag tot en met vrijdag, van 09:00 tot 17:00.",
       l: [["Contactpagina", "/contact"], ["Instagram", IG], ["LinkedIn", LI], ["Behance", BE]] },
