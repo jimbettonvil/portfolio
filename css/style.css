@@ -757,3 +757,9 @@ body.no-scroll .footer{z-index:auto}
 
 /* About: mascotje boven de ankerbalk (Over mij / Diensten / ... / Disciplines) */
 @media (min-width:900px){html:has(.ankers) .jbeye{bottom:calc(3.375rem + 12px)}}
+
+/* mascotje: slaapstand (dichte ogen, hoofd scheef) en knipoog bij light/dark wissel */
+html .jbeye i{transition:transform .12s linear,height .45s cubic-bezier(.16,1,.2,1),width .45s cubic-bezier(.16,1,.2,1)}
+.jbeye.is-sleep i{height:3px;width:13px;border-radius:2px}
+.jbeye.is-sleep{--ex:0px!important;--ey:0px!important;--sl:1!important;--sr:1!important;--r:8deg!important}
+.jbeye.is-wink i:first-child{--b:.1}
