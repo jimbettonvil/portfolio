@@ -739,3 +739,8 @@ html .jbeye{transition:transform .35s cubic-bezier(.16,1,.2,1),bottom .8s cubic-
 html:not(:has(main.wb)):has(.nplay.is-on) .jbeye{bottom:calc(5.75rem + 12px)}
 html:not(:has(main.wb)):has(.nplay.is-on) .jbchat{bottom:calc(5.75rem + 12px);max-height:min(540px,calc(100svh - 5.75rem - 24px))}
 @media (prefers-reduced-motion:reduce){html .jbeye{transition:none}}
+
+/* footer in Switzer (de grote footer-logotekst blijft Open Sauce One) */
+@font-face{font-family:"Switzer";font-weight:400;font-style:normal;font-display:swap;src:url(https://cdn.fontshare.com/wf/BLNB4FAQFNK56DWWNF7PMGTCOTZHOEII/ST3WKSSDMBK2MIQQO3MAVYWLF4FTOLFV/6IN5WOLRCYP4G4MOCOHOMXNON6Q7MDAR.woff2) format("woff2")}
+@font-face{font-family:"Switzer";font-weight:500;font-style:normal;font-display:swap;src:url(https://cdn.fontshare.com/wf/OYB4CXKJQXKTNSLJMTDQOIVUL2V5EL7S/WYO2P7DQVV5RNXGMCUO2HL4RJP4VFUAS/6XPIMU23OJVRY676OG5YVJMWEHWICATX.woff2) format("woff2")}
+.footer{font-family:"Switzer",var(--inter),system-ui,sans-serif}
