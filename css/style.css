@@ -750,4 +750,4 @@ html:not(:has(main.wb)):has(.nplay.is-on) .jbchat{bottom:calc(5.75rem + 12px);ma
 body.no-scroll .footer{z-index:auto}
 
 /* dropdown-menu in Switzer */
-.nav__panel,.nav__panel *{font-family:"Switzer",var(--inter),system-ui,sans-serif}
+.nav__panel,.nav__panel *{font-family:"Switzer",var(--inter),system-ui,sans-serif;font-weight:500}
