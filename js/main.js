@@ -907,6 +907,20 @@
   });
 })();
 
+/* ---------- dark mode + taalknop naast de copyright-regel ---------- */
+(function () {
+  var row = document.querySelector(".nav__row");
+  var copy = row && row.querySelector(".nav__copy");
+  var host = document.querySelector(".nav__social");
+  if (!row || !copy || !host) return;
+  var util = document.createElement("div");
+  util.className = "nav__util";
+  row.appendChild(util);
+  util.appendChild(copy);
+  var b = host.querySelectorAll(".themelink");
+  for (var k = 0; k < b.length; k++) util.appendChild(b[k]);
+})();
+
 /* ---------- voortgang in % op projectpagina's (midden onderin) ---------- */
 (function () {
   if (!document.querySelector(".project .pfoot")) return;
