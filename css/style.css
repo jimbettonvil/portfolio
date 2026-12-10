@@ -734,6 +734,8 @@ html[data-theme=dark] .themepill:hover{background:rgba(60,60,60,.5)}
 @media (min-width:760px) and (max-width:899px){.pfoot .info{max-width:calc(50vw - 148px)}}
 
 
-/* chat + mascotte boven de now-playing balk */
-html:has(.nplay.is-on) .jbeye{bottom:calc(5.75rem + 12px)}
-html:has(.nplay.is-on) .jbchat{bottom:calc(5.75rem + 12px);max-height:min(540px,calc(100svh - 5.75rem - 24px))}
+/* chat + mascotte boven de now-playing balk (niet op de muziekpagina, daar is de balk verborgen) */
+html .jbeye{transition:transform .35s cubic-bezier(.16,1,.2,1),bottom .8s cubic-bezier(.16,1,.2,1)}
+html:not(:has(main.wb)):has(.nplay.is-on) .jbeye{bottom:calc(5.75rem + 12px)}
+html:not(:has(main.wb)):has(.nplay.is-on) .jbchat{bottom:calc(5.75rem + 12px);max-height:min(540px,calc(100svh - 5.75rem - 24px))}
+@media (prefers-reduced-motion:reduce){html .jbeye{transition:none}}
