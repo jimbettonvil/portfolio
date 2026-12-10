@@ -962,6 +962,21 @@
     setTimeout(blink, 2500);
   }
 
+  /* slaapstand na 25s niets doen, wakker bij beweging; knipoog bij wisselen van light/dark */
+  var idleT = null;
+  var wake = function () {
+    launch.classList.remove("is-sleep"); clearTimeout(idleT);
+    idleT = setTimeout(function () { launch.classList.add("is-sleep"); }, 25000);
+  };
+  ["pointermove", "pointerdown", "keydown", "scroll", "touchstart"].forEach(function (n) { window.addEventListener(n, wake, { passive: true }); });
+  wake();
+  if (!reduce && window.MutationObserver) {
+    new MutationObserver(function () {
+      launch.classList.add("is-wink");
+      setTimeout(function () { launch.classList.remove("is-wink"); }, 700);
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  }
+
   var add = function (text, who, links) {
     var m = document.createElement("div");
     m.className = "jbc-m" + (who === "u" ? " jbc-m--u" : "");
