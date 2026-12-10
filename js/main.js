@@ -83,6 +83,7 @@
     }
   };
   window.JB_SETLANG = setLang;
+  window.JB_TR = function (s) { return on ? tr(s) : s; };
   if (LANG === "en") setLang("en");
 })();
 (function () {
@@ -250,14 +251,15 @@
     var cur = 0;
     words.forEach(function (w) { w.style.position = "absolute"; });
     var fit = function () { swap.style.width = Math.ceil(words[cur].getBoundingClientRect().width) + "px"; };
-    var typeTo = function (n) { words[cur].textContent = texts[cur].slice(0, n); fit(); };
+    var T = function (k) { return window.JB_TR ? window.JB_TR(texts[k]) : texts[k]; };
+    var typeTo = function (n) { words[cur].textContent = T(cur).slice(0, n); fit(); };
     words[0].classList.add("on"); fit();
     window.addEventListener("resize", fit);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     var rest = function () { swap.classList.remove("is-typing"); setTimeout(erase, 2000); };
     var erase = function () {
       swap.classList.add("is-typing");
-      var n = texts[cur].length;
+      var n = T(cur).length;
       var step = function () {
         if (n > 0) { n--; typeTo(n); setTimeout(step, 50); }
         else { setTimeout(next, 220); }
@@ -281,7 +283,7 @@
       var m = 0;
       var type = function () {
         m++; typeTo(m);
-        if (m < texts[cur].length) setTimeout(type, 70 + Math.random() * 60);
+        if (m < T(cur).length) setTimeout(type, 70 + Math.random() * 60);
         else rest();
       };
       setTimeout(type, 180);
