@@ -763,3 +763,6 @@ body.no-scroll .footer{z-index:auto}
 .nav__util .themelink:first-of-type{margin-left:auto}
 .nav__util .nav__copy{position:static}
 @media (max-width:899px){.nav__util{left:12px;right:12px;bottom:12px;gap:16px;font-size:14px}}
+
+/* telefoon: infotekst onder projecten weg */
+@media (max-width:599px){.pfoot .info{display:none}}
