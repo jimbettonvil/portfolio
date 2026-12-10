@@ -757,3 +757,8 @@ body.no-scroll .footer{z-index:auto}
 
 /* About: mascotje boven de ankerbalk (Over mij / Diensten / ... / Disciplines) */
 @media (min-width:900px){html:has(.ankers) .jbeye{bottom:calc(3.375rem + 12px)}}
+
+/* dark mode + taalknop rechts uitgelijnd in het dropdown */
+.nav__social{right:.75rem}
+.nav__social .themelink:first-of-type{margin-left:auto}
+@media (max-width:899px){.nav__social{right:12px}}
