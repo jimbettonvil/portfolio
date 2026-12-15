@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Jim Bettonvil® – Hero concept</title>
+<link rel="icon" href="/favicon-48.png">
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/p2-1.webp" as="image" fetchpriority="high">
+<style>
+@font-face{font-family:"Inter";src:url(/fonts/inter-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url(/fonts/inter-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#111;color:#fff}
+body{font-family:"Inter",system-ui,sans-serif;font-size:13px;line-height:1.35;letter-spacing:-.005em;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+
+.hero{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;display:flex;flex-direction:column}
+.hero__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;transform:scale(1.04);animation:zoom 2.4s cubic-bezier(.2,.7,.2,1) forwards}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 55%,rgba(0,0,0,.38) 100%),rgba(0,0,0,.12)}
+@keyframes zoom{to{transform:scale(1)}}
+
+.banner{position:relative;z-index:2;background:#000;color:#fff;text-align:center;padding:9px 16px;font-size:11.5px;letter-spacing:.01em}
+.banner a{opacity:.7;margin-left:.6em;border-bottom:1px solid rgba(255,255,255,.4);transition:opacity .2s}
+.banner a:hover{opacity:1}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#4ade80;margin-right:.6em;vertical-align:1px}
+
+.nav{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px 28px}
+.nav__l,.nav__r{display:flex;gap:22px}
+.nav__r{justify-content:flex-end}
+.nav a{opacity:.92;transition:opacity .2s}
+.nav a:hover{opacity:.55}
+.logo{font-weight:500;font-size:15px;letter-spacing:-.01em}
+.menu{display:none;background:none;border:0;color:inherit;font:inherit;cursor:pointer}
+
+.hero__bottom{position:relative;z-index:2;margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:0 28px 32px}
+.title{font-weight:400;font-size:clamp(30px,3.6vw,54px);line-height:1.02;letter-spacing:-.03em}
+.title span{display:block;overflow:hidden}
+.title span i{display:block;font-style:normal;transform:translateY(105%);animation:up 1s cubic-bezier(.2,.7,.2,1) forwards}
+.title span:nth-child(2) i{animation-delay:.12s}
+.sub{margin-top:14px;font-size:12px;opacity:0;animation:fade .8s .5s forwards}
+@keyframes up{to{transform:none}}
+@keyframes fade{to{opacity:.8}}
+.btn{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.85);background:transparent;padding:12px 22px;font-size:12px;letter-spacing:.01em;white-space:nowrap;opacity:0;animation:fadebtn .8s .6s forwards;transition:background .25s,color .25s}
+.btn:hover{background:#fff;color:#111}
+@keyframes fadebtn{to{opacity:1}}
+
+.mnu{position:fixed;inset:0;z-index:10;background:#0f0f0f;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:28px;font-size:30px;letter-spacing:-.02em;opacity:0;pointer-events:none;transition:opacity .3s}
+.mnu.open{opacity:1;pointer-events:auto}
+.mnu button{position:absolute;top:22px;right:24px;background:none;border:0;color:#fff;font:inherit;font-size:13px;cursor:pointer}
+
+@media (max-width:760px){
+  .nav{padding:16px 18px}
+  .nav__l a,.nav__r a:not(.keep){display:none}
+  .menu{display:block;justify-self:start}
+  .hero__bottom{flex-direction:column;align-items:flex-start;padding:0 18px 26px;gap:22px}
+  .hero__img{object-position:38% 50%}
+  .banner{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.title span i{transform:none}.sub{opacity:.8}.btn{opacity:1}.hero__img{transform:none}}
+</style>
+</head>
+<body>
+<section class="hero">
+  <img class="hero__img" src="/p2-1.webp" alt="Culture College 2 magazine opengeslagen op een houten tafel" width="2000" height="1500">
+
+  <div class="banner"><span class="dot"></span>open voor stage en freelance opdrachten <a href="/contact">neem contact op</a></div>
+
+  <nav class="nav">
+    <div class="nav__l">
+      <button class="menu" id="mb" aria-expanded="false">menu</button>
+      <a href="/works">werk</a>
+      <a href="/archive">archief</a>
+      <a href="/music">muziek</a>
+    </div>
+    <a class="logo" href="/">jim:bettonvil®</a>
+    <div class="nav__r">
+      <a href="/about">over mij</a>
+      <a class="keep" href="/contact">contact</a>
+    </div>
+  </nav>
+
+  <div class="hero__bottom">
+    <div>
+      <h1 class="title"><span><i>culture:college</i></span><span><i>editie:02</i></span></h1>
+      <p class="sub">magazine — editorial design</p>
+    </div>
+    <a class="btn" href="/culture-college-2">bekijk project <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<div class="mnu" id="mnu" aria-hidden="true">
+  <button id="mc">sluiten</button>
+  <a href="/works">werk</a>
+  <a href="/archive">archief</a>
+  <a href="/music">muziek</a>
+  <a href="/about">over mij</a>
+  <a href="/contact">contact</a>
+</div>
+
+<script>
+(function(){
+  var m=document.getElementById('mnu'),b=document.getElementById('mb'),c=document.getElementById('mc');
+  function t(o){m.classList.toggle('open',o);m.setAttribute('aria-hidden',!o);b.setAttribute('aria-expanded',o)}
+  b.addEventListener('click',function(){t(true)});c.addEventListener('click',function(){t(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')t(false)});
+})();
+</script>
+</body>
+</html>
