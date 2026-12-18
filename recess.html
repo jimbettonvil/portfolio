@@ -26,13 +26,23 @@
 <link rel="preload" href="/fonts/open-sauce-one-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{var t=localStorage.getItem("jb-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);if(t==="dark"){var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#000000")}}catch(e){}</script>
 <link rel="stylesheet" href="/css/style.css">
+<style>
+/* recess: de pagina is precies het scherm, de video vult hem en er valt niets te scrollen */
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+.project.project--video{height:100vh;height:100svh;padding-bottom:0;background:#e9e9eb}
+.project--video .vid{position:absolute;inset:0;width:100%;height:100%;margin:0;background:#e9e9eb}
+.project--video .vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.project--video .pfoot{position:absolute;inset:0;pointer-events:none;z-index:2}
+.project--video .pfoot>*{pointer-events:auto}
+.pct{display:none}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","name":"recess® website","description":"recess® is een fictief kledingmerk met een eigen webshop, van naam en logo tot website, ontworpen door Jim Bettonvil.","url":"https://jimbettonvil.nl/recess","image":"https://jimbettonvil.nl/recess-hyperreel-poster.jpg","inLanguage":"nl","creator":{"@type":"Person","name":"Jim Bettonvil","url":"https://jimbettonvil.nl/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jimbettonvil.nl/"},{"@type":"ListItem","position":2,"name":"Works","item":"https://jimbettonvil.nl/works"},{"@type":"ListItem","position":3,"name":"recess® website","item":"https://jimbettonvil.nl/recess"}]}]}</script>
 </head>
 <body class="">
 <header class="nav" data-nav><div class="nav__bar"><a class="nav__brand" href="/">JimBettonvil®</a><button class="nav__plus" type="button" aria-label="Menu openen of sluiten" aria-expanded="false"><span></span><span></span></button></div><div class="nav__panel"><div class="nav__inner"><div class="nav__row"><a class="pill" href="/works" style="left:0.75rem;width:4.875rem"><span class="roll"><span class="roll__in" data-t="Works">Works</span></span></a><a class="pill" href="/contact" style="left:6rem;width:5.5rem"><span class="roll"><span class="roll__in" data-t="Contact">Contact</span></span></a><a class="pill" href="/archive" style="left:11.875rem;width:5.375rem"><span class="roll"><span class="roll__in" data-t="Archive">Archive</span></span></a><a class="pill" href="/about" style="left:17.625rem;width:4.75rem"><span class="roll"><span class="roll__in" data-t="About">About</span></span></a><p class="nav__copy">2026 JimBettonvil®</p></div></div></div></header><div class="loader" data-loader aria-hidden="true"><div class="loader__title"><span>Recess</span></div></div>
-<main class="project" style="--H:1200">
+<main class="project project--video">
 <h1 class="sr-only">recess® website</h1>
-<div class="abs img rv" style="--l:0;--t:0;--w:1920;--h:1080;background:#e9e9eb"><video autoplay muted loop playsinline preload="auto" poster="/recess-hyperreel-poster.jpg" aria-label="Hyperreel van de recess® website: homepage, productpagina's en lookbook"><source src="/recess-hyperreel.mp4" type="video/mp4"></video></div>
+<div class="vid"><video autoplay muted loop playsinline preload="auto" poster="/recess-hyperreel-poster.jpg" aria-label="Hyperreel van de recess® website: homepage, productpagina's en lookbook"><source src="/recess-hyperreel.mp4" type="video/mp4"></video></div>
   <div class="pfoot">
     <div class="info"><p>recess®</p><p>Merk en webshop voor een fictief kledingmerk.</p></div>
     <button class="knop left" type="button" data-about-open><span class="roll"><span class="roll__in" data-t="About">About</span></span></button>
