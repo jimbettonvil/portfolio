@@ -765,3 +765,7 @@ body.no-scroll .footer{z-index:auto}
 /* about: 4 ankers gelijkmatig verdeeld, Disciplines weg */
 .ankers span{display:none}
 @media (min-width:900px){.ankers{display:flex;justify-content:space-between;padding:0 2.5rem}.ankers a{position:static;left:auto!important}}
+
+/* recess: hele foto tonen (vak is breder dan de vierkante foto), randen opgevuld met de studioachtergrond */
+.home__row[href="/recess"] .img{background:url(/recess-works-hd.webp) center/100% 100% no-repeat}
+.home__row[href="/recess"] .img>img{object-fit:contain}
