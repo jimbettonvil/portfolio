@@ -107,15 +107,6 @@
     var b = mk("nx-b"); b.setAttribute("aria-hidden", "true"); r.appendChild(b);
   });
 
-  /* ---------- menu: Music-knop onder de andere knoppen ---------- */
-  $$(".nav__row").forEach(function (row) {
-    if (row.querySelector("a[href='/music']")) return;
-    var a = document.createElement("a"); a.className = "pill pill--music"; a.href = "/music";
-    a.setAttribute("style", "left:22.75rem;top:0.75rem;width:4.875rem");
-    a.innerHTML = '<span class="roll"><span class="roll__in" data-t="Music">Music</span></span>';
-    row.insertBefore(a, row.querySelector(".nav__copy"));
-  });
-
   /* ---------- menu: sociale links boven de naam ---------- */
   $$(".nav__row").forEach(function (row) {
     if (row.querySelector(".nav__social")) return;
@@ -853,14 +844,12 @@
     { q: "Wie is Jim?", k: ["wie", "student", "opleiding", "school", "introductie", "kennismaken", "studeert"],
       a: "Jim Bettonvil is student Mediavormgeving aan het Koning Willem I College in Den Bosch. Hij werkt graag met beeld, tekst en kleur aan grafisch ontwerp en webdesign.", l: [["Over Jim", "/about"]] },
     { q: "Waar zit Jim?", k: ["waar", "woont", "locatie", "plaats", "gelderland", "regio", "bosch"],
-      a: "Zijn locatie is Gelderland, Nederland. Hij studeert in Den Bosch.", l: [["Contact", "/contact"]] },
-    { q: "Wat luistert Jim?", k: ["muziek", "music", "playlist", "luister", "spotify", "nummer"],
-      a: "Op de muziekpagina staat zijn playlist.", l: [["Naar de muziek", "/music"]] }
+      a: "Zijn locatie is Gelderland, Nederland. Hij studeert in Den Bosch.", l: [["Contact", "/contact"]] }
   ];
   var HI = ["hoi", "hallo", "hey", "hi", "goedemorgen", "goedemiddag", "goedenavond", "dag"];
 
   /* extra Engelse trefwoorden, zodat de chat ook Engelse vragen begrijpt */
-  var XK = [["available", "availability", "hire", "freelance", "open", "work together"], ["contact", "mail", "email", "reach", "phone", "message", "touch"], ["work", "projects", "portfolio", "show", "examples"], ["make", "services", "skills", "offer", "design", "packaging"], ["process", "method", "approach", "steps", "workflow"], ["who", "about", "study", "school", "background"], ["where", "location", "live", "based", "city"], ["music", "playlist", "listen", "songs", "spotify"]];
+  var XK = [["available", "availability", "hire", "freelance", "open", "work together"], ["contact", "mail", "email", "reach", "phone", "message", "touch"], ["work", "projects", "portfolio", "show", "examples"], ["make", "services", "skills", "offer", "design", "packaging"], ["process", "method", "approach", "steps", "workflow"], ["who", "about", "study", "school", "background"], ["where", "location", "live", "based", "city"]];
   KB.forEach(function (e, i) { e.k = e.k.concat(XK[i] || []); });
   HI.push("hello", "hey", "hi");
 
